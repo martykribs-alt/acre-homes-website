@@ -1,223 +1,154 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import oregonFinishedExterior from '../assets/oregon-house-finished-exterior.jpeg';
-import oregonBefore from '../assets/oregon-house-demolition-debris.jpeg';
-import oregonAfter from '../assets/oregon-house-patio-detail.jpeg';
-
-const problems = [
-  {
-    href: '/foundation-repair-corvallis/',
-    name: 'Foundations',
-    desc: 'Cracks. Settling. Walls that move.',
-    iconPath: 'M7 20h34v22H7zM7 31h34M18 20v11M30 31v11M24 20V9M19 13l5-5 5 5',
-  },
-  {
-    href: '/pre-listing-repairs/',
-    name: 'Water & Drainage',
-    desc: 'Wet basements. Bad grading. Runoff.',
-    iconPath: 'M24 7c0 0-10 12-10 20a10 10 0 0 0 20 0c0-8-10-20-10-20zM6 40q4-4 8 0t8 0t8 0t8 0',
-  },
-  {
-    href: '/contact/',
-    name: 'Structure',
-    desc: 'Framing, beams, and load problems.',
-    iconPath: 'M24 8L40 38L8 38zM24 8v30M16 23h16',
-  },
-  {
-    href: '/contact/',
-    name: 'Site Work',
-    desc: 'Grading, soil, and dirt work.',
-    iconPath: 'M5 38L18 24L28 32L43 14M43 14l-7 1M43 14l1 7',
-  },
-  {
-    href: '/contact/',
-    name: 'Restoration',
-    desc: 'Fix the damage. Bring it back.',
-    iconPath: 'M9 24L24 11L39 24M13 22V39H35V22M30 30a6 6 0 1 1-2-5M30 22v4h-4',
-  },
-  {
-    href: '/contact/',
-    name: 'Hazard Removal',
-    desc: 'Asbestos, lead, mold. Licensed pros only.',
-    iconPath: 'M24 8L42 39L6 39zM24 20v10',
-  },
-];
-
-const whyUs = [
-  { name: '40 Years', desc: 'Built high-end homes and resorts for four decades.' },
-  { name: 'No Crew of Our Own', desc: 'So we pick the best pro for YOU, not for us.' },
-  { name: 'You See Every Dollar', desc: 'Full money tracking. Clean bills and reports.' },
-  { name: 'Bid Translation', desc: 'We explain what each bid includes and why it is priced that way.' },
-];
+import hero from '../assets/work/avr-residence-dusk.jpg';
+import greatRoom from '../assets/work/avr-great-room.jpg';
+import entryCourt from '../assets/work/avr-entry-court.jpg';
+import terrace from '../assets/work/avr-terrace.jpg';
+import ranchMeadow from '../assets/work/ranch-meadow.jpg';
+import ranchPorch from '../assets/work/ranch-porch.jpg';
+import bath from '../assets/work/avr-bath.jpg';
 ---
 <BaseLayout
-  title="Hard property problems, solved right. | ACRE"
-  description="Foundation cracks. Wet basements. Pre-listing repairs. ACRE is an independent construction advisor with 40 years of experience fixing exactly this. Serving Corvallis, Philomath, Albany, and the Willamette Valley."
+  title="ACRE | Builders for Architect-Designed Homes in the Willamette Valley"
+  description="ACRE builds custom homes and major remodels designed by licensed architects and interior designers in Eugene, Corvallis, and the Willamette Valley. 40 years and roughly $750M of high-end resort and custom residential work in Aspen and Jackson Hole."
 >
-  <section class="container hero hero--split">
-    <div class="hero__text">
-      <div class="eyebrow">Property Problem Specialists</div>
-      <h1>We fix hard property problems.</h1>
-      <p>A bad foundation. Water where it should not be. A house that is not safe to sell. We find the problem, tell you the real cost, and get it fixed right.</p>
-      <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-        <a href="tel:+19709893064" class="btn">Call for same-day diagnostic</a>
-        <a href="/contact/" class="btn btn--ghost">Tell us what's wrong</a>
+  <section class="hero">
+    <div class="hero__img">
+      <Image src={hero} alt="Mountain residence at dusk with reclaimed wood and weathered copper cladding, warm light in every window, Colorado peaks behind." widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero__content">
+      <span class="eyebrow">Custom homes &amp; major remodels &middot; Willamette Valley</span>
+      <h1>We build what architects and designers envision.</h1>
+      <p>ACRE is a construction company that works exclusively with licensed architects and interior designers. We bring forty years of building high-end resort and custom homes in Aspen and Jackson Hole to every project.</p>
+      <div class="btn-row">
+        <a href="/work/" class="btn btn--light">View the Work</a>
+        <a href="/contact/" class="btn btn--outline-light">Start a Conversation</a>
       </div>
     </div>
-    <div class="hero__image">
-      <Image
-        src={oregonFinishedExterior}
-        alt="Finished Philomath, Oregon home. White board-and-batten siding, dark standing-seam metal roof, cedar porch posts, permeable paver walkway, garden plants in pots on the porch. Address number 602 visible."
-        widths={[500, 800, 1200]}
-        sizes="(max-width: 900px) 100vw, 540px"
-        loading="eager"
-        decoding="async"
-      />
+    <span class="hero__credit">Ranch residence, Aspen area</span>
+  </section>
+
+  <section class="proof">
+    <div class="container proof__grid">
+      <div class="proof__item"><div class="proof__num">40+</div><div class="proof__label">Years in high-end residential</div></div>
+      <div class="proof__item"><div class="proof__num">~$750M</div><div class="proof__label">Construction delivered</div></div>
+      <div class="proof__item"><div class="proof__num">Aspen &middot; Jackson</div><div class="proof__label">Resort &amp; custom home markets</div></div>
+      <div class="proof__item"><div class="proof__num">CCB 250993</div><div class="proof__label">Oregon licensed &amp; insured</div></div>
     </div>
   </section>
 
-  <section class="container">
-    <div class="trust-strip">
-      <div class="trust-strip__item"><span class="trust-strip__num">40</span>Years of Experience</div>
-      <div class="trust-strip__item"><span class="trust-strip__num">250993</span>OR CCB · Licensed &amp; Insured</div>
-      <div class="trust-strip__item"><span class="trust-strip__num">$0</span>To Look. Honest Diagnosis.</div>
-      <div class="trust-strip__item"><span class="trust-strip__num">541</span>Mid-Willamette Coverage</div>
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="label sans">Why You Should Hire Marty</div>
-    <div class="grid grid--4">
-      {whyUs.map(item => (
-        <div class="tile">
-          <div class="tile__name">{item.name}</div>
-          <div class="tile__desc">{item.desc}</div>
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Architect-led, by design</span>
+          <h2>The drawings are the client's vision. Our job is to build them faithfully.</h2>
         </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="label sans">Problems We Fix</div>
-    <div class="grid grid--3">
-      {problems.map(p => (
-        <a href={p.href} class="tile">
-          <svg class="tile__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d={p.iconPath}/>
-          </svg>
-          <div class="tile__name">{p.name}</div>
-          <div class="tile__desc">{p.desc}</div>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="label sans">How We Help</div>
-    <div class="steps">
-      <div class="step">
-        <div class="step__num sans">01</div>
-        <svg class="step__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 24C12 14 36 14 43 24C36 34 12 34 5 24Z"/>
-          <circle cx="24" cy="24" r="6"/>
-        </svg>
-        <div class="step__name">Look</div>
-        <div class="step__desc">We come look. We tell you the truth.</div>
-      </div>
-      <div class="step">
-        <div class="step__num sans">02</div>
-        <svg class="step__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M25 6H40V21L22 39L7 24Z"/>
-          <circle cx="33" cy="14" r="2.5"/>
-        </svg>
-        <div class="step__name">Price It</div>
-        <div class="step__desc">You get a real number. No surprises.</div>
-      </div>
-      <div class="step">
-        <div class="step__num sans">03</div>
-        <svg class="step__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="24" cy="20" r="11"/>
-          <path d="M19 20l4 4l7-8"/>
-          <path d="M16 30L13 44L24 39L35 44L32 30"/>
-        </svg>
-        <div class="step__name">Find the Pro</div>
-        <div class="step__desc">We pick the right licensed pro for the job.</div>
-      </div>
-      <div class="step">
-        <div class="step__num sans">04</div>
-        <svg class="step__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="11" y="9" width="26" height="34" rx="2"/>
-          <path d="M19 9V6h10v3"/>
-          <path d="M16 20l3 3l5-5"/>
-          <path d="M16 31l3 3l5-5"/>
-        </svg>
-        <div class="step__name">Watch &amp; Report</div>
-        <div class="step__desc">We watch the work and keep clean records.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="label sans">Two Ways To Work With Us</div>
-    <div class="ways">
-      <div class="way">
-        <div class="way__tag">Owner's Rep</div>
-        <h3>We Guide You</h3>
-        <p>You stay in charge. You hire the pros. We plan the job, advise you, and watch the work. You see every dollar.</p>
-        <a href="/contact/?service=owners-rep" class="way__cta">Hire Marty as Owner's Rep →</a>
-      </div>
-      <div class="way">
-        <div class="way__tag">Your Builder · GC</div>
-        <h3>We Run It For You</h3>
-        <p>Want one person to own the whole job? We take it on as your builder. Licensed and insured.</p>
-        <a href="/contact/?service=gc" class="way__cta">Hire ACRE as your GC →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="before-after">
-      <div class="before-after__pair">
-        <div class="before-after__panel">
-          <span class="before-after__tag">Before</span>
-          <Image
-            src={oregonBefore}
-            alt="The Philomath property mid-demolition. Brown weathered siding, broken concrete and wood debris in a pile in the foreground, Republic Services dumpster, structural openings exposed."
-            widths={[400, 700, 1000]}
-            sizes="(max-width: 700px) 100vw, 590px"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="before-after__panel">
-          <span class="before-after__tag">After</span>
-          <Image
-            src={oregonAfter}
-            alt="The same Philomath property finished. Front porch with weathered Adirondack chairs, hanging basket of purple petunias and white lobelia in full bloom, garden plants in pots, watering can on the patio."
-            widths={[400, 700, 1000]}
-            sizes="(max-width: 700px) 100vw, 590px"
-            loading="lazy"
-            decoding="async"
-          />
+        <div>
+          <p class="lede">We only build projects designed by licensed architects and interior designers. That rule decides which projects we take on.</p>
+          <p>It means we arrive at a project speaking the language of the design team. We read a drawing set the way an architect intends it to be read, and we treat the details as commitments, not suggestions. When the design and the field disagree, we bring it to the architect early as a question. We don't solve it quietly with a field change.</p>
+          <p>The result is the house that was drawn, delivered with the documentation, cost transparency, and steady communication a serious design team expects.</p>
         </div>
       </div>
-      <div class="before-after__caption">
-        <span><b>Foundation Repair and Full Restoration.</b> Philomath, Oregon. From unsellable to a property the owners love.</span>
-        <span>ACRE</span>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar__num">01</div>
+          <h3>Preconstruction that protects the design</h3>
+          <p>Constructability review, design-phase budgeting, and scope clarity before a number is set. Value engineering that keeps the design intact rather than stripping it out.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar__num">02</div>
+          <h3>Supervised, documented execution</h3>
+          <p>A superintendent on site for the duration. Daily logs, a working schedule, and timely RFIs and submittals, so the architect is never surprised in the field.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar__num">03</div>
+          <h3>Open-book cost, every dollar visible</h3>
+          <p>Cost-plus contracting on the AIA A103 form. The owner and the design team see every bid, commitment, invoice, and change as it happens.</p>
+        </div>
       </div>
     </div>
-    <div class="band">
-      <div class="band__head">
-        <span class="band__label">For Real Estate Agents</span>
-        <h2>We help your deals close.</h2>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split split--even">
+        <div>
+          <span class="eyebrow">Selected work</span>
+          <h2>Four decades of architect-designed homes in demanding settings.</h2>
+        </div>
+        <div>
+          <p>Ranch estates, mountain residences, and resort properties built for discerning owners and the design teams who serve them. Altitude, short seasons, complex sites, and exacting finish standards.</p>
+          <a href="/work/" class="text-link">See the portfolio</a>
+        </div>
       </div>
-      <ul>
-        <li>Fast, honest answers the moment a problem shows up.</li>
-        <li>Clean papers for buyers, banks, and inspectors.</li>
-        <li>One less deal that falls apart over a scary repair.</li>
-      </ul>
-      <a href="/for-realtors/" class="band__cta">Refer a deal →</a>
+      <div class="mosaic">
+        <figure class="m-8"><Image src={greatRoom} alt="Double-height great room with timber trusses, floor-to-ceiling stone fireplace wall, ring chandelier, and a glass-railed mezzanine." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /><figcaption>Great room &middot; Aspen area</figcaption></figure>
+        <figure class="m-4"><Image src={bath} alt="Corner soaking tub set against floor-to-ceiling windows overlooking ranch pasture and mountains." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /><figcaption>Primary bath &middot; Aspen area</figcaption></figure>
+        <figure class="m-4"><Image src={entryCourt} alt="Formal entry court with an allée of aspens, linear steel water features, and a limestone walk leading to a stone and timber residence." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /><figcaption>Entry court &middot; Aspen area</figcaption></figure>
+        <figure class="m-8"><Image src={ranchMeadow} alt="Long, low stone and timber ranch house with rusted metal roofs set across a broad meadow beneath autumn mountains." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /><figcaption>Ranch residence &middot; Aspen area</figcaption></figure>
+        <figure class="m-6"><Image src={terrace} alt="Outdoor terrace with curved sectional seating and a cantilever umbrella looking across irrigated pasture to the mountains." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Terrace &middot; Aspen area</figcaption></figure>
+        <figure class="m-6"><Image src={ranchPorch} alt="Heavy-timber covered porch with stone base wrapping a ranch house beside a cottonwood grove." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Timber porch &middot; Aspen area</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="approach">
+    <div class="container">
+      <span class="eyebrow">How we work with your design team</span>
+      <h2 style="max-width: 22ch;">From early design through closeout, one accountable builder.</h2>
+      <div class="process">
+        <div class="process__step"><div class="process__num">I</div><h3>Preconstruction</h3><p>We join during design. We provide budget checkpoints at each phase, constructability input, and early pricing on long-lead and high-risk scope.</p></div>
+        <div class="process__step"><div class="process__num">II</div><h3>Pricing &amp; buyout</h3><p>Competitive bids from vetted trades, leveled and reviewed openly with the owner and architect before any commitment.</p></div>
+        <div class="process__step"><div class="process__num">III</div><h3>Construction</h3><p>Full- or half-time on-site supervision. Regular reports to the owner and design team on cost, schedule, and decisions needed.</p></div>
+        <div class="process__step"><div class="process__num">IV</div><h3>Closeout</h3><p>Disciplined punch, documentation, and warranty. We stay engaged after move-in, because the relationship outlasts the project.</p></div>
+      </div>
+      <div class="btn-row"><a href="/approach/" class="btn btn--outline-light">Our Approach in Detail</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Project fit</span>
+          <h2>The projects we're built for.</h2>
+          <p class="muted">We take on a limited number of projects at a time so each one gets senior attention from start to finish.</p>
+        </div>
+        <div>
+          <ul class="fit">
+            <li><strong>New custom homes and substantial remodels</strong> designed by a licensed architect, an interior designer, or both.</li>
+            <li><strong>Scope that warrants dedicated on-site supervision</strong>, whether half-time or full-time, for the life of the project.</li>
+            <li><strong>Owners who value transparency</strong> and want a builder who works alongside their design team, not against it.</li>
+            <li><strong>Eugene, Corvallis, and the Willamette Valley</strong>, from McMinnville to the Oregon Coast.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div style="text-align:center; max-width: 40rem; margin: 0 auto;">
+        <span class="eyebrow">Begin the conversation</span>
+        <h2>Whether you're drawing it or dreaming it.</h2>
+      </div>
+      <div class="duo">
+        <div class="duo__card">
+          <span class="eyebrow">Architects &amp; interior designers</span>
+          <h3>Bring us in during design.</h3>
+          <p>We provide early budget guidance, constructability input, and a builder who will honor your drawings in the field. Tell us about a project in design, or simply introduce yourself.</p>
+          <div><a href="/contact/?role=design" class="btn">Contact Marty</a></div>
+        </div>
+        <div class="duo__card">
+          <span class="eyebrow">Homeowners</span>
+          <h3>Planning a home or major remodel?</h3>
+          <p>If you have a design team, we'll work alongside them. If you don't yet, we'll introduce you to licensed architects and interior designers whose work fits your vision, and coordinate the team from the first meeting.</p>
+          <div><a href="/contact/?role=owner" class="btn btn--ghost">Tell Us About Your Project</a></div>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -2,7 +2,7 @@
   "name": "acre-homes",
   "type": "module",
   "version": "0.1.0",
-  "description": "acre.homes — Property Problem Specialists. Static Astro site for Netlify.",
+  "description": "acre.homes — Builders for architect-designed homes. Static Astro site for Netlify.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

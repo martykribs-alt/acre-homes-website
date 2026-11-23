@@ -14,3 +14,17 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Retired remediation-era pages (Nov 2026 repositioning)
+[[redirects]]
+  from = "/for-realtors/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/foundation-repair-corvallis/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/pre-listing-repairs/*"
+  to = "/"
+  status = 301

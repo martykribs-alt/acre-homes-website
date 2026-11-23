@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import entryCourt from '../assets/work/avr-entry-court.jpg';
+import familyRoom from '../assets/work/avr-family-room.jpg';
+---
+<BaseLayout
+  title="Approach | ACRE"
+  description="How ACRE works with architects, interior designers, and owners: design-phase preconstruction, open-book AIA A103 cost-plus contracting, dedicated on-site supervision, and disciplined closeout."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Approach</span>
+      <h1>A builder that works the way design teams do.</h1>
+      <p class="lede">The best residential projects come from an owner, a design team, and a builder working as one group with shared information. Everything about how ACRE operates is set up to make that happen.</p>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">I &middot; Preconstruction</span>
+          <h2>Most projects are won or lost before ground is broken.</h2>
+        </div>
+        <div class="prose">
+          <p>We prefer to join during schematic design or design development. Our early role is to give the design team the information it needs to keep the project on course:</p>
+          <ul>
+            <li>Budget checkpoints at each design phase, so cost and design stay aligned and no one is surprised at bid time.</li>
+            <li>Constructability review of details, assemblies, and sequencing, offered as input to the architect, never as a redesign.</li>
+            <li>Early pricing and lead times on long-lead and high-risk scope: windows, structural steel, stone, specialty systems.</li>
+            <li>Site and logistics planning: access, staging, utilities, weather, and the realities of the lot.</li>
+          </ul>
+          <p>When cost and design pull apart, we bring options that protect the design's intent. We don't strip out the details that make the house what it is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">II &middot; Contracting &amp; buyout</span>
+          <h2>Open book, from the first bid to the final invoice.</h2>
+        </div>
+        <div class="prose">
+          <p>We contract on the AIA A103 form: the cost of the work plus a fee. The owner pays what the work actually costs, and every number is visible.</p>
+          <ul>
+            <li>Trade bids are solicited competitively, leveled, and reviewed with the owner and architect before award.</li>
+            <li>Every commitment, invoice, and change order is tracked against the budget and available for review at any time.</li>
+            <li>Allowances are reconciled openly as selections are made, with no hidden markups.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="mosaic" style="margin-top:0;">
+        <figure class="m-6"><Image src={entryCourt} alt="Entry court with aspens and linear steel water features leading to a stone and timber residence." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
+        <figure class="m-6"><Image src={familyRoom} alt="Family room with oak beam, custom millwork, and open stair." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">III &middot; Construction</span>
+          <h2>Senior supervision on site, every working day.</h2>
+        </div>
+        <div class="prose">
+          <p>We only take projects large enough to justify dedicated on-site supervision, either half-time or full-time depending on scope. Someone accountable is on site, every day, for the life of the job.</p>
+          <ul>
+            <li>Daily logs, a working schedule, and photo documentation of concealed conditions before they're covered.</li>
+            <li>RFIs and submittals handled promptly and in writing, so questions reach the architect before they become problems in the field.</li>
+            <li>Regular reporting to the owner and design team on cost, schedule, decisions needed, and risks ahead.</li>
+            <li>Mockups and samples for critical finishes, so the design team approves the standard before production begins.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">IV &middot; Closeout &amp; beyond</span>
+          <h2>Finishing is a discipline, not an afterthought.</h2>
+        </div>
+        <div class="prose">
+          <p>A punch list worked to completion. Operations and maintenance documentation, warranties, and a clear handoff of every system in the house. We stay available after move-in, because owners and architects refer the builders who show up when it counts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container" style="text-align:center;">
+      <h2 style="max-width: 22ch; margin: 0 auto 1rem;">Let's talk about your next project.</h2>
+      <p style="opacity:.85; max-width: 38rem; margin: 0 auto;">Architects, interior designers, and owners are all welcome. Early conversations are the most valuable ones.</p>
+      <div class="btn-row" style="justify-content:center;"><a href="/contact/" class="btn btn--light">Start a Conversation</a></div>
+    </div>
+  </section>
+</BaseLayout>

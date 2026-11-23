@@ -1,20 +1,34 @@
 ---
-// Site header — sticky, with logo + nav + Call CTA.
-// The 970 number is the master line; a 541 number will be added once acquired.
+const path = Astro.url.pathname;
+const links = [
+  { href: '/work/', label: 'Work' },
+  { href: '/approach/', label: 'Approach' },
+  { href: '/about/', label: 'About' },
+];
 ---
 <header class="site-header">
-  <div class="container">
-    <div class="site-header__inner">
-      <a href="/" class="site-logo" aria-label="ACRE acre.homes home">
-        <img src="/ACRE-logo.png" alt="ACRE, Aspen Custom Ranch Enterprises" class="site-logo__img" width="180" height="189" />
-        <span class="site-logo__sub">Property Problem Specialists</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="/about/" class="site-nav__link">About Marty</a>
-        <a href="/for-realtors/" class="site-nav__link">For Realtors</a>
-        <a href="/contact/" class="site-nav__link">Contact</a>
-        <a href="tel:+19709893064" class="site-nav__phone">Call 970.989.3064</a>
-      </nav>
-    </div>
+  <div class="container site-header__inner">
+    <a href="/" class="site-logo" aria-label="ACRE home">
+      <img src="/acre-mark.png" alt="ACRE" width="40" height="52" />
+      <span class="site-logo__text">
+        <span class="site-logo__name">Aspen Custom Ranch Enterprises</span>
+        <span class="site-logo__sub">Builders for architect-designed homes</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      {links.map(l => (
+        <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <a href="/contact/" class="site-nav__cta" aria-current={path.startsWith('/contact') ? 'page' : undefined}>Start a Conversation</a>
+    </nav>
   </div>
 </header>
+<script>
+  const t = document.querySelector('.nav-toggle');
+  const n = document.getElementById('site-nav');
+  t?.addEventListener('click', () => {
+    const open = n?.classList.toggle('is-open');
+    t.setAttribute('aria-expanded', String(!!open));
+  });
+</script>
