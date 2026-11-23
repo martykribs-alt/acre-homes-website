@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getImage } from 'astro:assets';
+
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/{work,gallery}/*.jpg', { eager: true });
+const src = (name: string) => {
+  const k = Object.keys(all).find(p => p.endsWith('/' + name + '.jpg'));
+  if (!k) throw new Error('missing image ' + name);
+  return all[k].default;
+};
+
+type Item = { file: string; project: 'jackson' | 'mountain' | 'ranch'; caption: string; alt: string };
+const items: Item[] = [
+  { file: '3cr-clubhouse-dusk', project: 'jackson', caption: 'Clubhouse at dusk', alt: 'Timber and stone clubhouse glowing at dusk beyond a putting green and a still pond.' },
+  { file: '3cr-great-room-tetons', project: 'jackson', caption: 'Great room, Teton view', alt: 'Great room with leather seating, iron chandelier, and tall timber-framed windows facing the Tetons.' },
+  { file: '3cr-terrace-firepit', project: 'jackson', caption: 'Terrace and fire pit', alt: 'Stone terrace with a fire pit and wooden chairs in front of a lit lodge at twilight.' },
+  { file: '3cr-timber-pavilion', project: 'jackson', caption: 'Heavy-timber pavilion', alt: 'Heavy-timber pavilion with king-post trusses on stone piers.' },
+  { file: '3cr-dining-room', project: 'jackson', caption: 'Dining room', alt: 'Dining room with stone fireplace, timber trusses, and candle chandeliers.' },
+  { file: '3cr-great-hall', project: 'jackson', caption: 'Great hall', alt: 'Two-story great hall with a timber balcony, stone columns, and leather furniture.' },
+  { file: '3cr-lodge-hearth', project: 'jackson', caption: 'Lodge hearth', alt: 'Stone hearth with candelabra and leather club chairs beneath a wrought-iron chandelier.' },
+  { file: '3cr-bar', project: 'jackson', caption: 'Bar', alt: 'Wood-paneled bar with leather chairs and a stone floor.' },
+  { file: '3cr-lodge-reflection', project: 'jackson', caption: 'Lodge across the pond', alt: 'Long stone and timber lodge reflected in a still pond at dawn.' },
+  { file: '3cr-pool', project: 'jackson', caption: 'Pool and pavilion', alt: 'Outdoor pool with a timber pavilion and lodge buildings under a summer sky.' },
+  { file: '3cr-pavilion-autumn', project: 'jackson', caption: 'Pavilion in autumn', alt: 'Open timber pavilion beside a pond surrounded by autumn foliage.' },
+  { file: '3cr-cabins', project: 'jackson', caption: 'Ranch cabins', alt: 'Cluster of small timber cabins in golden grassland with snow-capped mountains beyond.' },
+  { file: '3cr-course-valley', project: 'jackson', caption: 'In the valley', alt: 'Rolling grassland and greens under a big cumulus sky with mountains on the horizon.' },
+  { file: '3cr-teton-sunrise', project: 'jackson', caption: 'Teton sunrise', alt: 'Pink sunrise over the Teton range reflected in a creek.' },
+
+  { file: 'avr-residence-dusk', project: 'mountain', caption: 'Exterior at dusk', alt: 'Mountain residence at dusk with reclaimed wood and weathered copper cladding.' },
+  { file: 'avr-great-room', project: 'mountain', caption: 'Great room', alt: 'Double-height great room with timber trusses and a full-height stone fireplace wall.' },
+  { file: 'avr-terrace', project: 'mountain', caption: 'Terrace', alt: 'Outdoor terrace with curved seating overlooking pasture and mountains.' },
+  { file: 'avr-bath', project: 'mountain', caption: 'Primary bath', alt: 'Soaking tub set against floor-to-ceiling corner windows.' },
+  { file: 'avr-family-room', project: 'mountain', caption: 'Family room', alt: 'Family room with oak beam, custom millwork, and open stair.' },
+
+  { file: 'ranch-meadow', project: 'ranch', caption: 'Meadow elevation', alt: 'Long stone and timber ranch house across a meadow below autumn mountains.' },
+  { file: 'avr-entry-court', project: 'mountain', caption: 'Entry court', alt: 'Entry court with an allée of aspens and linear steel water channels.' },
+  { file: 'ranch-entry', project: 'ranch', caption: 'Entry', alt: 'Reclaimed log entry with rusted metal roof, aspens, and native plantings.' },
+  { file: 'ranch-porch', project: 'ranch', caption: 'Timber porch', alt: 'Heavy-timber porch on a stone base beside cottonwoods.' },
+  { file: 'ranch-hillside', project: 'ranch', caption: 'Guest wing', alt: 'Stone and log wing beneath a hillside of scrub oak.' },
+  { file: 'ranch-valley', project: 'ranch', caption: 'In the landscape', alt: 'Ranch buildings with rusted roofs tucked into trees below snow-dusted peaks.' },
+];
+
+const projects = {
+  jackson: '3 Creek Ranch · Jackson Hole',
+  mountain: 'AVR residences · Aspen area',
+  ranch: 'The Ranch House · AVR',
+} as const;
+
+const shown = await Promise.all(items.map(async it => {
+  const s = src(it.file);
+  const thumb = await getImage({ src: s, width: 800, format: 'webp' });
+  const full = await getImage({ src: s, width: 2000, format: 'webp' });
+  return { ...it, thumb: thumb.src, full: full.src, w: s.width, h: s.height, label: projects[it.project] };
+}));
+---
+<BaseLayout
+  title="Gallery | ACRE"
+  description="Photo gallery of architect-designed resort and residential work: 3 Creek Ranch in Jackson Hole and ranch and mountain residences in the Aspen area."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Gallery</span>
+      <h1>A closer look at the work.</h1>
+      <p class="lede">Photographs from resort and residential work across two of the West's most demanding building markets. Select any image to view it full screen.</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="container">
+      <div class="g-filters" role="toolbar" aria-label="Filter by project">
+        <button class="g-chip is-on" data-f="all" aria-pressed="true">All work <span>{shown.length}</span></button>
+        {Object.entries(projects).map(([k, v]) => (
+          <button class="g-chip" data-f={k} aria-pressed="false">{v} <span>{shown.filter(s => s.project === k).length}</span></button>
+        ))}
+      </div>
+
+      <ul class="g-grid" id="g-grid">
+        {shown.map((s, i) => (
+          <li class="g-item" data-p={s.project} style={`--ar:${s.w}/${s.h}`}>
+            <button class="g-open" data-i={i} aria-label={`View larger: ${s.caption}, ${s.label}`}>
+              <img src={s.thumb} alt={s.alt} width={s.w} height={s.h} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+              <span class="g-cap"><b>{s.label}</b>{s.caption}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="credit">AVR residences photography: Draper White. 3 Creek Ranch: project photography.</p>
+    </div>
+  </section>
+
+  <dialog class="lb" id="lb" aria-label="Image viewer">
+    <figure class="lb__fig">
+      <img id="lb-img" alt="" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb__btn lb__close" id="lb-close" aria-label="Close">Close</button>
+    <button class="lb__btn lb__prev" id="lb-prev" aria-label="Previous image">&larr;</button>
+    <button class="lb__btn lb__next" id="lb-next" aria-label="Next image">&rarr;</button>
+    <span class="lb__count" id="lb-count"></span>
+  </dialog>
+
+  <section class="section section--dark">
+    <div class="container" style="text-align:center;">
+      <h2 style="max-width: 24ch; margin: 0 auto 1rem;">Have a project in design in the Willamette Valley?</h2>
+      <div class="btn-row" style="justify-content:center;"><a href="/contact/" class="btn btn--light">Start a Conversation</a></div>
+    </div>
+  </section>
+
+  <script type="application/json" id="g-data" set:html={JSON.stringify(shown.map(s => ({ full: s.full, alt: s.alt, cap: `${s.label} — ${s.caption}`, p: s.project })))} />
+</BaseLayout>
+
+<style>
+  .g-filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+  .g-chip {
+    font-family: var(--font-sans); font-size: .78rem; letter-spacing: .06em; padding: .7rem 1.1rem; min-height: 44px;
+    background: transparent; border: 1px solid var(--rule); color: var(--chocolate); cursor: pointer; transition: all .2s;
+  }
+  .g-chip span { color: var(--muted); margin-left: .35rem; }
+  .g-chip:hover { border-color: var(--chocolate); }
+  .g-chip.is-on { background: var(--chocolate); border-color: var(--chocolate); color: var(--cream); }
+  .g-chip.is-on span { color: var(--brown-soft); }
+  .g-chip:focus-visible, .g-open:focus-visible, .lb__btn:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+
+  .g-grid { list-style: none; margin: 0; padding: 0; columns: 3 320px; column-gap: 12px; }
+  .g-item { break-inside: avoid; margin-bottom: 12px; }
+  .g-item[hidden] { display: none; }
+  .g-open { display: block; width: 100%; padding: 0; border: 0; background: var(--stone); cursor: zoom-in; position: relative; overflow: hidden; }
+  .g-open img { width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; transition: transform 1s ease, opacity .3s; }
+  .g-open:hover img { transform: scale(1.03); }
+  .g-cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem .85rem; text-align: left; color: var(--cream);
+    font-family: var(--font-serif); font-size: 1rem; background: linear-gradient(180deg, transparent, rgba(20,14,10,.68));
+    opacity: 0; transition: opacity .3s;
+  }
+  .g-cap b { display: block; font-family: var(--font-sans); font-weight: 600; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: #E7CDB8; margin-bottom: .2rem; }
+  .g-open:hover .g-cap, .g-open:focus-visible .g-cap { opacity: 1; }
+  @media (hover: none) { .g-cap { opacity: 1; } }
+
+  .lb { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: rgba(18,12,9,.96); color: var(--cream); }
+  .lb::backdrop { background: rgba(18,12,9,.96); }
+  .lb__fig { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4.5rem 5rem 3.5rem; }
+  .lb__fig img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; }
+  .lb__fig figcaption { margin-top: 1rem; font-size: 1rem; opacity: .9; text-align: center; }
+  .lb__btn { position: absolute; background: transparent; color: var(--cream); border: 1px solid rgba(246,241,234,.45); min-width: 48px; min-height: 48px; font-size: 1.2rem; cursor: pointer; font-family: var(--font-sans); }
+  .lb__btn:hover { background: var(--cream); color: var(--chocolate-deep); }
+  .lb__close { top: 1rem; right: 1rem; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; padding: 0 1rem; }
+  .lb__prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+  .lb__next { right: 1rem; top: 50%; transform: translateY(-50%); }
+  .lb__count { position: absolute; top: 1.6rem; left: 1.25rem; font-family: var(--font-sans); font-size: .75rem; letter-spacing: .12em; opacity: .7; }
+  @media (max-width: 640px) {
+    .lb__fig { padding: 4rem .75rem 5rem; }
+    .lb__prev, .lb__next { top: auto; bottom: 1rem; transform: none; }
+    .lb__prev { left: calc(50% - 56px); } .lb__next { right: calc(50% - 56px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .g-open img { transition: none; } .g-open:hover img { transform: none; } }
+</style>
+
+<script>
+  {
+    const data = JSON.parse(document.getElementById('g-data')!.textContent || '[]') as { full: string; alt: string; cap: string; p: string }[];
+    const items = [...document.querySelectorAll<HTMLLIElement>('.g-item')];
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.g-chip')];
+    const lb = document.getElementById('lb') as HTMLDialogElement;
+    const img = document.getElementById('lb-img') as HTMLImageElement;
+    const cap = document.getElementById('lb-cap')!;
+    const count = document.getElementById('lb-count')!;
+    let filter = 'all';
+    let order: number[] = data.map((_, i) => i);
+    let pos = 0;
+
+    const setFilter = (f: string) => {
+      filter = f;
+      chips.forEach(c => { const on = c.dataset.f === f; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', String(on)); });
+      items.forEach(li => { li.hidden = f !== 'all' && li.dataset.p !== f; });
+      order = data.map((d, i) => i).filter(i => f === 'all' || data[i].p === f);
+    };
+    const show = () => {
+      const d = data[order[pos]];
+      img.src = d.full; img.alt = d.alt; cap.textContent = d.cap;
+      count.textContent = `${pos + 1} / ${order.length}`;
+    };
+    const step = (n: number) => { pos = (pos + n + order.length) % order.length; show(); };
+
+    chips.forEach(c => c.addEventListener('click', () => setFilter(c.dataset.f || 'all')));
+    document.querySelectorAll<HTMLButtonElement>('.g-open').forEach(b => b.addEventListener('click', () => {
+      const i = Number(b.dataset.i);
+      pos = Math.max(0, order.indexOf(i));
+      show();
+      if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+    }));
+    document.getElementById('lb-close')!.addEventListener('click', () => lb.close());
+    document.getElementById('lb-prev')!.addEventListener('click', () => step(-1));
+    document.getElementById('lb-next')!.addEventListener('click', () => step(1));
+    lb.addEventListener('click', e => { if (e.target === lb || (e.target as HTMLElement).classList.contains('lb__fig')) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    let x0 = 0;
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+  }
+</script>
