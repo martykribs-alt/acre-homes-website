@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import hero from '../assets/work/avr-residence-dusk.jpg';
 import greatRoom from '../assets/work/avr-great-room.jpg';
-import entryCourt from '../assets/work/avr-entry-court.jpg';
-import terrace from '../assets/work/avr-terrace.jpg';
+import cFire from '../assets/contemporary/cont-fire-terrace.jpg';
 import ranchMeadow from '../assets/work/ranch-meadow.jpg';
+import lHall from '../assets/log/log-great-hall.jpg';
 import clubhouse from '../assets/gallery/3cr-clubhouse-dusk.jpg';
-import bath from '../assets/work/avr-bath.jpg';
+import cGreat from '../assets/contemporary/cont-great-room.jpg';
 ---
 <BaseLayout
   title="ACRE | Builders for Architect-Designed Homes in the Willamette Valley"
@@ -26,7 +26,6 @@ import bath from '../assets/work/avr-bath.jpg';
         <a href="/contact/" class="btn btn--outline-light">Start a Conversation</a>
       </div>
     </div>
-    <span class="hero__credit">AVR residence, Aspen area &middot; Draper White</span>
   </section>
 
   <section class="proof">
@@ -80,17 +79,17 @@ import bath from '../assets/work/avr-bath.jpg';
           <h2>Four decades of architect-designed homes in demanding settings.</h2>
         </div>
         <div>
-          <p>A private resort club in Jackson Hole, ranch estates, and mountain residences built for discerning owners and the design teams who serve them. Altitude, short seasons, complex sites, and exacting finish standards.</p>
+          <p>Contemporary and log residences, ranch estates, and a private resort club in Jackson Hole, built for discerning owners and the design teams who serve them. Altitude, short seasons, complex sites, and exacting finish standards.</p>
           <a href="/work/" class="text-link">See the portfolio</a>&nbsp;&nbsp;&nbsp;<a href="/gallery/" class="text-link">Open the gallery</a>
         </div>
       </div>
       <div class="mosaic">
-        <figure class="m-8"><Image src={greatRoom} alt="Double-height great room with timber trusses, floor-to-ceiling stone fireplace wall, ring chandelier, and a glass-railed mezzanine." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /><figcaption>Great room &middot; AVR, Aspen area</figcaption></figure>
-        <figure class="m-4"><Image src={bath} alt="Corner soaking tub set against floor-to-ceiling windows overlooking ranch pasture and mountains." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /><figcaption>Primary bath &middot; AVR, Aspen area</figcaption></figure>
-        <figure class="m-4"><Image src={entryCourt} alt="Formal entry court with an allée of aspens, linear steel water features, and a limestone walk leading to a stone and timber residence." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /><figcaption>Entry court &middot; AVR, Aspen area</figcaption></figure>
-        <figure class="m-8"><Image src={ranchMeadow} alt="Long, low stone and timber ranch house with rusted metal roofs set across a broad meadow beneath autumn mountains." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /><figcaption>The Ranch House &middot; AVR</figcaption></figure>
-        <figure class="m-6"><Image src={terrace} alt="Outdoor terrace with curved sectional seating and a cantilever umbrella looking across irrigated pasture to the mountains." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Terrace &middot; AVR, Aspen area</figcaption></figure>
-        <figure class="m-6"><Image src={clubhouse} alt="Timber and stone clubhouse glowing at dusk beyond a green and a still pond." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>3 Creek Ranch clubhouse &middot; Jackson Hole</figcaption></figure>
+        <figure class="m-8"><Image src={greatRoom} alt="Double-height great room with timber trusses, floor-to-ceiling stone fireplace wall, ring chandelier, and a glass-railed mezzanine." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /></figure>
+        <figure class="m-4"><Image src={cGreat} alt="Open great room with wood ceiling, skylight, kitchen island and dining table." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
+        <figure class="m-4"><Image src={lHall} alt="Two-story log great hall with a timber balcony and warm lighting." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
+        <figure class="m-8"><Image src={ranchMeadow} alt="Long, low stone and timber ranch house with rusted metal roofs set across a broad meadow beneath autumn mountains." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /></figure>
+        <figure class="m-6"><Image src={cFire} alt="Contemporary residence at blue hour with a linear fire feature on a stone terrace." widths={[500, 900, 1240]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
+        <figure class="m-6"><Image src={clubhouse} alt="Timber and stone clubhouse glowing at dusk beyond a green and a still pond." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
       </div>
     </div>
   </section>

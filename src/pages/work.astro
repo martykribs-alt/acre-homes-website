@@ -1,6 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+// Contemporary residence, Aspen
+import cFire from '../assets/contemporary/cont-fire-terrace.jpg';
+import cGreat from '../assets/contemporary/cont-great-room.jpg';
+import cLiving from '../assets/contemporary/cont-living-room.jpg';
+import cHearth from '../assets/contemporary/cont-skylit-hearth.jpg';
+import cPavilion from '../assets/contemporary/cont-glass-pavilion.jpg';
+import cEntry from '../assets/contemporary/cont-night-entry.jpg';
+// AVR
 import dusk from '../assets/work/avr-residence-dusk.jpg';
 import greatRoom from '../assets/work/avr-great-room.jpg';
 import entryCourt from '../assets/work/avr-entry-court.jpg';
@@ -12,32 +20,54 @@ import ranchHillside from '../assets/work/ranch-hillside.jpg';
 import ranchEntry from '../assets/work/ranch-entry.jpg';
 import ranchPorch from '../assets/work/ranch-porch.jpg';
 import ranchValley from '../assets/work/ranch-valley.jpg';
-import cr1 from '../assets/gallery/3cr-clubhouse-dusk.jpg';
+// Log residence, Jackson Hole
+import lAerial from '../assets/log/log-aerial-dusk.jpg';
+import lHall from '../assets/log/log-great-hall.jpg';
+import lPatio from '../assets/log/log-patio-tetons.jpg';
+import lKitchen from '../assets/log/log-kitchen.jpg';
+import lHearth from '../assets/log/log-hearth.jpg';
+import lMeadow from '../assets/log/log-estate-meadow.jpg';
+import lDining from '../assets/log/log-dining.jpg';
+// 3 Creek Ranch
+import crPano from '../assets/gallery/3cr-clubhouse-panorama.jpg';
 import cr2 from '../assets/gallery/3cr-great-room-tetons.jpg';
 import cr3 from '../assets/gallery/3cr-terrace-firepit.jpg';
 import cr4 from '../assets/gallery/3cr-timber-pavilion.jpg';
 import cr5 from '../assets/gallery/3cr-dining-room.jpg';
-import retaining from '../assets/aspen-hillside-retaining-wall.jpeg';
-import cistern from '../assets/aspen-cistern-formwork-pour.jpeg';
-import drilling from '../assets/hillside-drilling-rig.jpeg';
-import ranchCistern from '../assets/ranch-cistern-snowy-mountains.jpeg';
+// Field
+import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
+import fWalls from '../assets/field/fiel-concrete-walls.jpg';
+import fStone from '../assets/field/fiel-stone-veneer.jpg';
+import fBoulder from '../assets/field/fiel-boulder-wall.jpg';
+import fSteel from '../assets/field/fiel-steel-fabrication.jpg';
+import fShot from '../assets/field/fiel-shotcrete-excavation.jpg';
+import fValley from '../assets/field/fiel-valley-site.jpg';
+import fFound from '../assets/field/fiel-hillside-foundation.jpg';
 
 const field = [
-  { src: retaining, t: 'Hillside retaining', c: 'Cast-in-place reinforced concrete against a rock cut.', alt: 'Crew at the base of a tall cast-in-place concrete retaining wall against a hillside cut.' },
-  { src: drilling, t: 'Slope stabilization', c: 'Drilled rock anchors and micropiles on a steep lot.', alt: 'Drill rig installing rock anchors on a cut hillside.' },
-  { src: cistern, t: 'Site infrastructure', c: 'Cast-in-place cistern formwork and pour, Pitkin County.', alt: 'Crane truck pouring concrete into circular cistern formwork.' },
-  { src: ranchCistern, t: 'Winter operations', c: 'Precast cistern placement on an Aspen-area ranch.', alt: 'Excavator placing precast cisterns on a snowy ranch with mountains behind.' },
+  { src: fShaft, alt: 'Scaffolding inside a deep cast-in-place concrete shaft.' },
+  { src: fWalls, alt: 'Crew at tall cast-in-place concrete walls against a hillside cut.' },
+  { src: fStone, alt: 'Split-face stone veneer going up on scaffolding in winter.' },
+  { src: fSteel, alt: 'Craftsman fabricating a dark steel planter on site.' },
+  { src: fShot, alt: 'Excavator in a deep excavation with shotcrete-stabilized walls.' },
+  { src: fBoulder, alt: 'Excavator and crew setting a boulder retaining wall.' },
+  { src: fFound, alt: 'Stepped foundation walls and rebar on a cut hillside.' },
+  { src: fValley, alt: 'Ranch building site under construction in a mountain valley.' },
 ];
+const w6 = { widths: [500, 900, 1240], sizes: '(max-width: 960px) 100vw, 600px', loading: 'lazy' as const };
+const w4 = { widths: [500, 800], sizes: '(max-width: 960px) 100vw, 400px', loading: 'lazy' as const };
+const w8 = { widths: [600, 1000, 1400], sizes: '(max-width: 960px) 100vw, 800px', loading: 'lazy' as const };
+const w12 = { widths: [800, 1400, 2000], sizes: '(max-width: 1240px) 100vw, 1200px', loading: 'lazy' as const };
 ---
 <BaseLayout
   title="Work | ACRE"
-  description="Selected architect-designed work: 3 Creek Ranch in Jackson Hole plus ranch estates and mountain homes in the Aspen area, built to the highest finish standards, plus the site work behind them."
+  description="Selected architect-designed work: a contemporary Aspen residence, AVR residences and the Ranch House near Aspen, a log residence and 3 Creek Ranch in Jackson Hole, and the site work behind them."
 >
   <section class="page-head">
     <div class="container">
       <span class="eyebrow">Selected work</span>
       <h1>Architect-designed homes, built as drawn.</h1>
-      <p class="lede">A selection of resort and residential work in Jackson Hole and the Aspen area. Every one was designed by a professional architect and interior design team and delivered to the standard their owners expected.</p>
+      <p class="lede">Resort and residential work in Aspen and Jackson Hole, from contemporary glass and stone to hand-scribed log, each delivered to the standard its owners and design team expected.</p>
     </div>
   </section>
 
@@ -45,24 +75,43 @@ const field = [
     <div class="container">
       <div class="split split--even" style="margin-bottom: 1rem;">
         <div>
-          <span class="eyebrow">AVR residences &middot; Aspen area</span>
-          <h2>Reclaimed timber, weathered copper, and walls of glass.</h2>
+          <span class="eyebrow">Contemporary residence &middot; Aspen</span>
+          <h2>Glass, stone, and steel among the cottonwoods.</h2>
         </div>
-        <p>A collection of custom residences on a private ranch community outside Aspen, delivered during Marty's tenure leading construction there. Exposed timber trusses, full-height stone walls, and steel-framed glazing open to the valley, with millwork-grade carpentry and tight tolerances where stone, wood, and glass meet.</p>
+        <p>A modern residence organized around courtyards and a skylit core. Full-height glazing, dark metal cladding, brick and stone walls, and linear fire features. The work demands precise coordination of structure, glass, concealed lighting and mechanical systems, with tolerances where every joint stays visible.</p>
       </div>
       <div class="mosaic">
-        <figure class="m-12"><Image src={dusk} alt="Mountain residence at dusk with reclaimed wood and weathered copper cladding, warm light in every window." widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /><figcaption>Exterior at dusk</figcaption></figure>
-        <figure class="m-4 m-tall"><Image src={greatRoom} alt="Double-height great room with timber trusses, stone fireplace wall, and ring chandelier." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /><figcaption>Great room</figcaption></figure>
-        <figure class="m-8"><Image src={terrace} alt="Outdoor terrace with curved seating and a cantilever umbrella overlooking pasture and mountains." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /><figcaption>Terrace and spa deck</figcaption></figure>
-        <figure class="m-6"><Image src={bath} alt="Corner soaking tub set against floor-to-ceiling windows overlooking ranch land." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Primary bath</figcaption></figure>
-        <figure class="m-6"><Image src={familyRoom} alt="Family room with timber beam, plaid upholstery, custom shelving, and an open stair." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Family room</figcaption></figure>
-        <figure class="m-12"><Image src={entryCourt} alt="Entry court with an allée of aspens and steel water channels leading to the front door." widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /><figcaption>Entry court</figcaption></figure>
+        <figure class="m-8"><Image src={cFire} alt="Contemporary residence at blue hour with a linear fire feature on a stone terrace." {...w8} /></figure>
+        <figure class="m-4"><Image src={cHearth} alt="Skylit brick wall with a long linear fireplace." {...w4} /></figure>
+        <figure class="m-6"><Image src={cGreat} alt="Open great room with wood ceiling, skylight, kitchen island and dining table." {...w6} /></figure>
+        <figure class="m-6"><Image src={cLiving} alt="Living room opening to a stone courtyard through full-height glass." {...w6} /></figure>
+        <figure class="m-4"><Image src={cEntry} alt="Entry court at night with stone walls, tall glazing and a fire feature." {...w4} /></figure>
+        <figure class="m-8"><Image src={cPavilion} alt="Glass pavilion above a planted terrace among autumn aspens." {...w8} /></figure>
       </div>
-      <p class="credit">Photography: Draper White</p>
     </div>
   </section>
 
   <section class="section section--stone">
+    <div class="container">
+      <div class="split split--even" style="margin-bottom: 1rem;">
+        <div>
+          <span class="eyebrow">AVR residences &middot; Aspen area</span>
+          <h2>Reclaimed timber, weathered copper, and walls of glass.</h2>
+        </div>
+        <p>A collection of custom residences on a private ranch community outside Aspen. Exposed timber trusses, full-height stone walls, and steel-framed glazing open to the valley, with millwork-grade carpentry and tight tolerances where stone, wood, and glass meet.</p>
+      </div>
+      <div class="mosaic">
+        <figure class="m-12"><Image src={dusk} alt="Mountain residence at dusk with reclaimed wood and weathered copper cladding, warm light in every window." {...w12} /></figure>
+        <figure class="m-4 m-tall"><Image src={greatRoom} alt="Double-height great room with timber trusses, stone fireplace wall, and ring chandelier." {...w4} /></figure>
+        <figure class="m-8"><Image src={terrace} alt="Outdoor terrace with curved seating and a cantilever umbrella overlooking pasture and mountains." {...w8} /></figure>
+        <figure class="m-6"><Image src={bath} alt="Corner soaking tub set against floor-to-ceiling windows overlooking ranch land." {...w6} /></figure>
+        <figure class="m-6"><Image src={familyRoom} alt="Family room with timber beam, custom shelving, and an open stair." {...w6} /></figure>
+        <figure class="m-12"><Image src={entryCourt} alt="Entry court with an allée of aspens and steel water channels leading to the front door." {...w12} /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <div class="split split--even" style="margin-bottom: 1rem;">
         <div>
@@ -72,11 +121,32 @@ const field = [
         <p>A long, low residence of reclaimed logs and stone set across a broad meadow below the mountains. Stone masonry, hand-hewn timber, and rusted corrugated roofing give it the feel of a historic ranch, with the systems and finish of a modern estate inside and deep timber porches opening to the cottonwoods.</p>
       </div>
       <div class="mosaic">
-        <figure class="m-8"><Image src={ranchMeadow} alt="Long stone and timber ranch house with rusted roofs across a meadow beneath autumn mountains." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /><figcaption>Meadow elevation</figcaption></figure>
-        <figure class="m-4"><Image src={ranchHillside} alt="Stone and log wing of the ranch house beneath a hillside of autumn scrub oak." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /><figcaption>Guest wing</figcaption></figure>
-        <figure class="m-6"><Image src={ranchPorch} alt="Heavy-timber covered porch with a stone base beside a cottonwood grove." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Timber porch</figcaption></figure>
-        <figure class="m-6"><Image src={ranchEntry} alt="Reclaimed log entry with rusted metal roof, stone base, aspens, and native plantings." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Entry</figcaption></figure>
-        <figure class="m-12"><Image src={ranchValley} alt="Ranch buildings with rusted roofs tucked into trees below snow-dusted peaks." widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /><figcaption>In the landscape</figcaption></figure>
+        <figure class="m-8"><Image src={ranchMeadow} alt="Long stone and timber ranch house with rusted roofs across a meadow beneath autumn mountains." {...w8} /></figure>
+        <figure class="m-4"><Image src={ranchHillside} alt="Stone and log wing of the ranch house beneath a hillside of autumn scrub oak." {...w4} /></figure>
+        <figure class="m-6"><Image src={ranchPorch} alt="Heavy-timber covered porch with a stone base beside a cottonwood grove." {...w6} /></figure>
+        <figure class="m-6"><Image src={ranchEntry} alt="Reclaimed log entry with rusted metal roof, stone base, aspens, and native plantings." {...w6} /></figure>
+        <figure class="m-12"><Image src={ranchValley} alt="Ranch buildings with rusted roofs tucked into trees below snow-dusted peaks." {...w12} /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split split--even" style="margin-bottom: 1rem;">
+        <div>
+          <span class="eyebrow">Log residence &middot; Jackson Hole</span>
+          <h2>Hand-scribed log and stone below the Tetons.</h2>
+        </div>
+        <p>A large log estate set among aspens, ponds, and meadows facing the Teton range. Full-scribe log walls and trusses, massive stone chimneys, hand-built cabinetry and ironwork throughout, and outdoor living oriented to the mountains.</p>
+      </div>
+      <div class="mosaic">
+        <figure class="m-12"><Image src={lAerial} alt="Aerial view of a log estate in trees beside a creek at dusk." {...w12} /></figure>
+        <figure class="m-6"><Image src={lHall} alt="Two-story log great hall with a timber balcony and warm lighting." {...w6} /></figure>
+        <figure class="m-6"><Image src={lPatio} alt="Stone patio with a fire pit facing the Teton range." {...w6} /></figure>
+        <figure class="m-4"><Image src={lHearth} alt="Stone fireplace in a log-walled sitting room." {...w4} /></figure>
+        <figure class="m-8"><Image src={lMeadow} alt="Log and stone residence among aspens above a Jackson Hole valley." {...w8} /></figure>
+        <figure class="m-6"><Image src={lKitchen} alt="Log kitchen with a copper hood, timber posts and custom cabinetry." {...w6} /></figure>
+        <figure class="m-6"><Image src={lDining} alt="Dining room with an iron chandelier and carved wood hutch." {...w6} /></figure>
       </div>
     </div>
   </section>
@@ -89,16 +159,16 @@ const field = [
           <h2>A private resort community at the foot of the Tetons.</h2>
         </div>
         <div>
-          <p>Marty served as Project Director for 3 Creek Ranch, a private club and residential community south of Jackson. The work included a timber-and-stone clubhouse with great rooms framed on the Teton range, heavy-timber pavilions, outdoor living spaces, and the site and water infrastructure behind them.</p>
+          <p>A private club and residential community south of Jackson: a timber-and-stone clubhouse with great rooms framed on the Teton range, heavy-timber pavilions, outdoor living spaces, and the site and water infrastructure behind them.</p>
           <p class="muted" style="font-size:1rem;">The golf course was recognized among the best new courses in the country by Travel + Leisure Golf and Golfweek.</p>
         </div>
       </div>
       <div class="mosaic">
-        <figure class="m-12"><Image src={cr1} alt="Timber and stone clubhouse glowing at dusk beyond a green and a still pond." widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /><figcaption>Clubhouse at dusk</figcaption></figure>
-        <figure class="m-6"><Image src={cr2} alt="Great room with leather seating and tall timber-framed windows facing the Tetons." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Great room</figcaption></figure>
-        <figure class="m-6"><Image src={cr3} alt="Stone terrace with a fire pit in front of a lit lodge at twilight." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Terrace and fire pit</figcaption></figure>
-        <figure class="m-6"><Image src={cr4} alt="Heavy-timber pavilion with king-post trusses on stone piers." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Timber pavilion</figcaption></figure>
-        <figure class="m-6"><Image src={cr5} alt="Dining room with stone fireplace, timber trusses, and candle chandeliers." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /><figcaption>Dining room</figcaption></figure>
+        <figure class="m-12" style="aspect-ratio: 12 / 5;"><Image src={crPano} alt="Panorama of the timber and stone clubhouse at dusk beyond a pond." {...w12} /></figure>
+        <figure class="m-6"><Image src={cr2} alt="Great room with leather seating and tall timber-framed windows facing the Tetons." {...w6} /></figure>
+        <figure class="m-6"><Image src={cr3} alt="Stone terrace with a fire pit in front of a lit lodge at twilight." {...w6} /></figure>
+        <figure class="m-6"><Image src={cr4} alt="Heavy-timber pavilion with king-post trusses on stone piers." {...w6} /></figure>
+        <figure class="m-6"><Image src={cr5} alt="Dining room with stone fireplace, timber trusses, and candle chandeliers." {...w6} /></figure>
       </div>
       <div class="btn-row"><a href="/gallery/" class="btn btn--ghost">See the full gallery</a></div>
     </div>
@@ -113,14 +183,13 @@ const field = [
         </div>
         <div>
           <p class="lede">Every beautiful mountain home starts with hard engineering: steep lots, rock cuts, water, and short building seasons.</p>
-          <p>Before he served as general manager on large ranch projects, Marty owned and ran a site development and landscape company in Aspen. That background is why the parts of a project hidden in the ground, the ones that decide whether the finished house performs for decades, get the same attention as the millwork.</p>
+          <p>Marty began in site development, owning and running his own site and landscape company in Aspen. That background is why the parts of a project hidden in the ground, the ones that decide whether the finished house performs for decades, get the same attention as the millwork.</p>
         </div>
       </div>
       <div class="field">
         {field.map(f => (
           <figure>
             <Image src={f.src} alt={f.alt} widths={[400, 700]} sizes="(max-width: 960px) 50vw, 300px" loading="lazy" />
-            <figcaption><b>{f.t}</b>{f.c}</figcaption>
           </figure>
         ))}
       </div>

@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import entryCourt from '../assets/work/avr-entry-court.jpg';
-import familyRoom from '../assets/work/avr-family-room.jpg';
+import fWalls from '../assets/field/fiel-concrete-walls.jpg';
+import fStone from '../assets/field/fiel-stone-veneer.jpg';
+import fSod from '../assets/field/fiel-sod-crew.jpg';
+import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
 ---
 <BaseLayout
   title="Approach | ACRE"
@@ -59,8 +61,10 @@ import familyRoom from '../assets/work/avr-family-room.jpg';
   <section>
     <div class="container">
       <div class="mosaic" style="margin-top:0;">
-        <figure class="m-6"><Image src={entryCourt} alt="Entry court with aspens and linear steel water features leading to a stone and timber residence." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
-        <figure class="m-6"><Image src={familyRoom} alt="Family room with oak beam, custom millwork, and open stair." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
+        <figure class="m-8"><Image src={fWalls} alt="Crew at tall cast-in-place concrete walls against a hillside cut." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /></figure>
+        <figure class="m-4"><Image src={fStone} alt="Split-face stone veneer going up on scaffolding in winter." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
+        <figure class="m-6"><Image src={fShaft} alt="Scaffolding inside a deep cast-in-place concrete shaft." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
+        <figure class="m-6"><Image src={fSod} alt="Landscape crew laying sod along a new paver walk." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
       </div>
     </div>
   </section>

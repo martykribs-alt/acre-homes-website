@@ -2,55 +2,102 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getImage } from 'astro:assets';
 
-const all = import.meta.glob<{ default: ImageMetadata }>('../assets/{work,gallery}/*.jpg', { eager: true });
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/{work,gallery,contemporary,log,field}/*.jpg', { eager: true });
 const src = (name: string) => {
   const k = Object.keys(all).find(p => p.endsWith('/' + name + '.jpg'));
   if (!k) throw new Error('missing image ' + name);
   return all[k].default;
 };
 
-type Item = { file: string; project: 'jackson' | 'mountain' | 'ranch'; caption: string; alt: string };
+type P = 'contemporary' | 'log' | 'jackson' | 'mountain' | 'ranch' | 'field';
+type Item = { file: string; project: P; alt: string };
 const items: Item[] = [
-  { file: '3cr-clubhouse-dusk', project: 'jackson', caption: 'Clubhouse at dusk', alt: 'Timber and stone clubhouse glowing at dusk beyond a putting green and a still pond.' },
-  { file: '3cr-great-room-tetons', project: 'jackson', caption: 'Great room, Teton view', alt: 'Great room with leather seating, iron chandelier, and tall timber-framed windows facing the Tetons.' },
-  { file: '3cr-terrace-firepit', project: 'jackson', caption: 'Terrace and fire pit', alt: 'Stone terrace with a fire pit and wooden chairs in front of a lit lodge at twilight.' },
-  { file: '3cr-timber-pavilion', project: 'jackson', caption: 'Heavy-timber pavilion', alt: 'Heavy-timber pavilion with king-post trusses on stone piers.' },
-  { file: '3cr-dining-room', project: 'jackson', caption: 'Dining room', alt: 'Dining room with stone fireplace, timber trusses, and candle chandeliers.' },
-  { file: '3cr-great-hall', project: 'jackson', caption: 'Great hall', alt: 'Two-story great hall with a timber balcony, stone columns, and leather furniture.' },
-  { file: '3cr-lodge-hearth', project: 'jackson', caption: 'Lodge hearth', alt: 'Stone hearth with candelabra and leather club chairs beneath a wrought-iron chandelier.' },
-  { file: '3cr-bar', project: 'jackson', caption: 'Bar', alt: 'Wood-paneled bar with leather chairs and a stone floor.' },
-  { file: '3cr-lodge-reflection', project: 'jackson', caption: 'Lodge across the pond', alt: 'Long stone and timber lodge reflected in a still pond at dawn.' },
-  { file: '3cr-pool', project: 'jackson', caption: 'Pool and pavilion', alt: 'Outdoor pool with a timber pavilion and lodge buildings under a summer sky.' },
-  { file: '3cr-pavilion-autumn', project: 'jackson', caption: 'Pavilion in autumn', alt: 'Open timber pavilion beside a pond surrounded by autumn foliage.' },
-  { file: '3cr-cabins', project: 'jackson', caption: 'Ranch cabins', alt: 'Cluster of small timber cabins in golden grassland with snow-capped mountains beyond.' },
-  { file: '3cr-course-valley', project: 'jackson', caption: 'In the valley', alt: 'Rolling grassland and greens under a big cumulus sky with mountains on the horizon.' },
-  { file: '3cr-teton-sunrise', project: 'jackson', caption: 'Teton sunrise', alt: 'Pink sunrise over the Teton range reflected in a creek.' },
+  { file: 'cont-fire-terrace', project: 'contemporary', alt: 'Contemporary residence at blue hour with a linear fire feature on a stone terrace.' },
+  { file: 'cont-great-room', project: 'contemporary', alt: 'Open great room with wood ceiling, skylight, kitchen island and dining table.' },
+  { file: 'cont-dusk-terrace', project: 'contemporary', alt: 'Glass and dark-metal residence lit at dusk above a terrace with a fire feature.' },
+  { file: 'cont-living-room', project: 'contemporary', alt: 'Living room opening to a stone courtyard through full-height glass.' },
+  { file: 'cont-skylit-hearth', project: 'contemporary', alt: 'Skylit brick wall with a long linear fireplace.' },
+  { file: 'cont-glass-pavilion', project: 'contemporary', alt: 'Glass pavilion above a planted terrace among autumn aspens.' },
+  { file: 'cont-night-entry', project: 'contemporary', alt: 'Entry court at night with stone walls, tall glazing and a fire feature.' },
+  { file: 'cont-courtyard-autumn', project: 'contemporary', alt: 'Stone courtyard framed by glass walls and autumn cottonwoods.' },
+  { file: 'cont-blue-hour', project: 'contemporary', alt: 'Two-level residence of glass and stone at blue hour.' },
+  { file: 'cont-roof-fire', project: 'contemporary', alt: 'Roof terrace with a fire table at dusk among evergreens.' },
 
-  { file: 'avr-residence-dusk', project: 'mountain', caption: 'Exterior at dusk', alt: 'Mountain residence at dusk with reclaimed wood and weathered copper cladding.' },
-  { file: 'avr-great-room', project: 'mountain', caption: 'Great room', alt: 'Double-height great room with timber trusses and a full-height stone fireplace wall.' },
-  { file: 'avr-terrace', project: 'mountain', caption: 'Terrace', alt: 'Outdoor terrace with curved seating overlooking pasture and mountains.' },
-  { file: 'avr-bath', project: 'mountain', caption: 'Primary bath', alt: 'Soaking tub set against floor-to-ceiling corner windows.' },
-  { file: 'avr-family-room', project: 'mountain', caption: 'Family room', alt: 'Family room with oak beam, custom millwork, and open stair.' },
+  { file: 'log-estate-meadow', project: 'log', alt: 'Log and stone residence among aspens on a hillside above a Jackson Hole valley.' },
+  { file: 'log-lodge-exterior', project: 'log', alt: 'Log residence with timber gables and stone chimney above a creek garden.' },
+  { file: 'log-great-hall', project: 'log', alt: 'Two-story log great hall with a timber balcony and warm lighting.' },
+  { file: 'log-patio-tetons', project: 'log', alt: 'Stone patio with a fire pit facing the Teton range.' },
+  { file: 'log-kitchen', project: 'log', alt: 'Log kitchen with a copper hood, timber posts and custom cabinetry.' },
+  { file: 'log-aerial-dusk', project: 'log', alt: 'Aerial view of a log estate in trees beside a creek at dusk.' },
+  { file: 'log-hearth', project: 'log', alt: 'Stone fireplace in a log-walled sitting room.' },
+  { file: 'log-great-room', project: 'log', alt: 'Great room with a stone chimney, log trusses and tall windows.' },
+  { file: 'log-dining', project: 'log', alt: 'Dining room with an iron chandelier and carved wood hutch.' },
+  { file: 'log-living-room', project: 'log', alt: 'Wood-paneled living room with leather seating and stone columns.' },
+  { file: 'log-kitchen-galley', project: 'log', alt: 'Galley kitchen with a farmhouse sink and hand-built cabinetry.' },
+  { file: 'log-bedroom', project: 'log', alt: 'Log bedroom with a carved bed and timber corner notching.' },
+  { file: 'log-bath', project: 'log', alt: 'Stone-surround soaking tub beneath a timber-framed window.' },
+  { file: 'log-aerial-tetons', project: 'log', alt: 'Aerial view of the estate, ponds and meadows below the Tetons.' },
 
-  { file: 'ranch-meadow', project: 'ranch', caption: 'Meadow elevation', alt: 'Long stone and timber ranch house across a meadow below autumn mountains.' },
-  { file: 'avr-entry-court', project: 'mountain', caption: 'Entry court', alt: 'Entry court with an allée of aspens and linear steel water channels.' },
-  { file: 'ranch-entry', project: 'ranch', caption: 'Entry', alt: 'Reclaimed log entry with rusted metal roof, aspens, and native plantings.' },
-  { file: 'ranch-porch', project: 'ranch', caption: 'Timber porch', alt: 'Heavy-timber porch on a stone base beside cottonwoods.' },
-  { file: 'ranch-hillside', project: 'ranch', caption: 'Guest wing', alt: 'Stone and log wing beneath a hillside of scrub oak.' },
-  { file: 'ranch-valley', project: 'ranch', caption: 'In the landscape', alt: 'Ranch buildings with rusted roofs tucked into trees below snow-dusted peaks.' },
+  { file: '3cr-clubhouse-panorama', project: 'jackson', alt: 'Panorama of the timber and stone clubhouse at dusk beyond a pond.' },
+  { file: '3cr-clubhouse-dusk', project: 'jackson', alt: 'Timber and stone clubhouse glowing at dusk beyond a putting green and a still pond.' },
+  { file: '3cr-great-room-tetons', project: 'jackson', alt: 'Great room with leather seating, iron chandelier, and tall timber-framed windows facing the Tetons.' },
+  { file: '3cr-terrace-firepit', project: 'jackson', alt: 'Stone terrace with a fire pit and wooden chairs in front of a lit lodge at twilight.' },
+  { file: '3cr-entrance-panorama', project: 'jackson', alt: 'Panorama of the timber entrance pavilion beside a pond among autumn foliage.' },
+  { file: '3cr-timber-pavilion', project: 'jackson', alt: 'Heavy-timber pavilion with king-post trusses on stone piers.' },
+  { file: '3cr-dining-room', project: 'jackson', alt: 'Dining room with stone fireplace, timber trusses, and candle chandeliers.' },
+  { file: '3cr-great-hall', project: 'jackson', alt: 'Two-story great hall with a timber balcony, stone columns, and leather furniture.' },
+  { file: '3cr-lodge-hearth', project: 'jackson', alt: 'Stone hearth with candelabra and leather club chairs beneath a wrought-iron chandelier.' },
+  { file: '3cr-bar', project: 'jackson', alt: 'Wood-paneled bar with leather chairs and a stone floor.' },
+  { file: '3cr-lodge-reflection', project: 'jackson', alt: 'Long stone and timber lodge reflected in a still pond at dawn.' },
+  { file: '3cr-pool', project: 'jackson', alt: 'Outdoor pool with a timber pavilion and lodge buildings under a summer sky.' },
+  { file: '3cr-pavilion-autumn', project: 'jackson', alt: 'Open timber pavilion beside a pond surrounded by autumn foliage.' },
+  { file: '3cr-cabins', project: 'jackson', alt: 'Cluster of small timber cabins in golden grassland with snow-capped mountains beyond.' },
+
+  { file: 'avr-residence-dusk', project: 'mountain', alt: 'Mountain residence at dusk with reclaimed wood and weathered copper cladding.' },
+  { file: 'avr-great-room', project: 'mountain', alt: 'Double-height great room with timber trusses and a full-height stone fireplace wall.' },
+  { file: 'avr-terrace', project: 'mountain', alt: 'Outdoor terrace with curved seating overlooking pasture and mountains.' },
+  { file: 'avr-bath', project: 'mountain', alt: 'Soaking tub set against floor-to-ceiling corner windows.' },
+  { file: 'avr-family-room', project: 'mountain', alt: 'Family room with timber beam, custom shelving, and open stair.' },
+  { file: 'avr-entry-court', project: 'mountain', alt: 'Entry court with an allée of aspens and linear steel water channels.' },
+
+  { file: 'ranch-meadow', project: 'ranch', alt: 'Long stone and timber ranch house across a meadow below autumn mountains.' },
+  { file: 'ranch-entry', project: 'ranch', alt: 'Reclaimed log entry with rusted metal roof, aspens, and native plantings.' },
+  { file: 'ranch-porch', project: 'ranch', alt: 'Heavy-timber porch on a stone base beside cottonwoods.' },
+  { file: 'ranch-hillside', project: 'ranch', alt: 'Stone and log wing beneath a hillside of scrub oak.' },
+  { file: 'ranch-valley', project: 'ranch', alt: 'Ranch buildings with rusted roofs tucked into trees below snow-dusted peaks.' },
+
+  { file: 'fiel-shaft-scaffold', project: 'field', alt: 'Scaffolding inside a deep cast-in-place concrete shaft.' },
+  { file: 'fiel-valley-site', project: 'field', alt: 'Ranch building site under construction in a mountain valley.' },
+  { file: 'fiel-concrete-walls', project: 'field', alt: 'Crew working at tall cast-in-place concrete walls against a hillside cut.' },
+  { file: 'fiel-stone-veneer', project: 'field', alt: 'Split-face stone veneer going up on scaffolding in winter.' },
+  { file: 'fiel-shotcrete-excavation', project: 'field', alt: 'Excavator in a deep excavation with shotcrete-stabilized walls.' },
+  { file: 'fiel-boulder-wall', project: 'field', alt: 'Excavator and crew setting a boulder retaining wall beside a concrete truck.' },
+  { file: 'fiel-steel-fabrication', project: 'field', alt: 'Craftsman fabricating a dark steel planter on site.' },
+  { file: 'fiel-round-form', project: 'field', alt: 'Circular concrete formwork set against a shotcrete wall.' },
+  { file: 'fiel-dozer-grading', project: 'field', alt: 'Dozer grading a large ranch site with mountains behind.' },
+  { file: 'fiel-hillside-foundation', project: 'field', alt: 'Stepped foundation walls and rebar on a cut hillside.' },
+  { file: 'fiel-barn-earthwork', project: 'field', alt: 'Earthwork and foundation trenches beside a historic barn.' },
+  { file: 'fiel-sod-crew', project: 'field', alt: 'Landscape crew laying sod along a new paver walk.' },
+  { file: 'fiel-conduit-bank', project: 'field', alt: 'Electricians setting a bank of utility conduit in a trench.' },
+  { file: 'fiel-precast-structures', project: 'field', alt: 'Excavator placing precast concrete structures in a deep excavation.' },
+  { file: 'fiel-arena-fence', project: 'field', alt: 'New riding arena with dark post-and-rail fencing below the mountains.' },
+  { file: 'fiel-vault-mechanical', project: 'field', alt: 'Pump and valve equipment installed in a concrete vault.' },
 ];
 
-const projects = {
+const projects: Record<P, string> = {
+  contemporary: 'Contemporary residence · Aspen',
+  log: 'Log residence · Jackson Hole',
   jackson: '3 Creek Ranch · Jackson Hole',
   mountain: 'AVR residences · Aspen area',
   ranch: 'The Ranch House · AVR',
-} as const;
+  field: 'In the field',
+};
 
 const shown = await Promise.all(items.map(async it => {
   const s = src(it.file);
   const thumb = await getImage({ src: s, width: 800, format: 'webp' });
   const full = await getImage({ src: s, width: 2000, format: 'webp' });
-  return { ...it, thumb: thumb.src, full: full.src, w: s.width, h: s.height, label: projects[it.project] };
+  return { ...it, thumb: thumb.src, full: full.src, w: s.width, h: s.height };
 }));
 ---
 <BaseLayout
@@ -61,7 +108,7 @@ const shown = await Promise.all(items.map(async it => {
     <div class="container">
       <span class="eyebrow">Gallery</span>
       <h1>A closer look at the work.</h1>
-      <p class="lede">Photographs from resort and residential work across two of the West's most demanding building markets. Select any image to view it full screen.</p>
+      <p class="lede">Resort, residential, and field work from two of the West's most demanding building markets. Select any image to view it full screen.</p>
     </div>
   </section>
 
@@ -69,7 +116,7 @@ const shown = await Promise.all(items.map(async it => {
     <div class="container">
       <div class="g-filters" role="toolbar" aria-label="Filter by project">
         <button class="g-chip is-on" data-f="all" aria-pressed="true">All work <span>{shown.length}</span></button>
-        {Object.entries(projects).map(([k, v]) => (
+        {(Object.entries(projects) as [P, string][]).map(([k, v]) => (
           <button class="g-chip" data-f={k} aria-pressed="false">{v} <span>{shown.filter(s => s.project === k).length}</span></button>
         ))}
       </div>
@@ -77,21 +124,18 @@ const shown = await Promise.all(items.map(async it => {
       <ul class="g-grid" id="g-grid">
         {shown.map((s, i) => (
           <li class="g-item" data-p={s.project} style={`--ar:${s.w}/${s.h}`}>
-            <button class="g-open" data-i={i} aria-label={`View larger: ${s.caption}, ${s.label}`}>
+            <button class="g-open" data-i={i} aria-label="View larger">
               <img src={s.thumb} alt={s.alt} width={s.w} height={s.h} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
-              <span class="g-cap"><b>{s.label}</b>{s.caption}</span>
             </button>
           </li>
         ))}
       </ul>
-      <p class="credit">AVR residences photography: Draper White. 3 Creek Ranch: project photography.</p>
     </div>
   </section>
 
   <dialog class="lb" id="lb" aria-label="Image viewer">
     <figure class="lb__fig">
       <img id="lb-img" alt="" />
-      <figcaption id="lb-cap"></figcaption>
     </figure>
     <button class="lb__btn lb__close" id="lb-close" aria-label="Close">Close</button>
     <button class="lb__btn lb__prev" id="lb-prev" aria-label="Previous image">&larr;</button>
@@ -106,7 +150,7 @@ const shown = await Promise.all(items.map(async it => {
     </div>
   </section>
 
-  <script type="application/json" id="g-data" set:html={JSON.stringify(shown.map(s => ({ full: s.full, alt: s.alt, cap: `${s.label} — ${s.caption}`, p: s.project })))} />
+  <script type="application/json" id="g-data" set:html={JSON.stringify(shown.map(s => ({ full: s.full, alt: s.alt, p: s.project })))} />
 </BaseLayout>
 
 <style>
@@ -127,19 +171,11 @@ const shown = await Promise.all(items.map(async it => {
   .g-open { display: block; width: 100%; padding: 0; border: 0; background: var(--stone); cursor: zoom-in; position: relative; overflow: hidden; }
   .g-open img { width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; transition: transform 1s ease, opacity .3s; }
   .g-open:hover img { transform: scale(1.03); }
-  .g-cap {
-    position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem .85rem; text-align: left; color: var(--cream);
-    font-family: var(--font-serif); font-size: 1rem; background: linear-gradient(180deg, transparent, rgba(20,14,10,.68));
-    opacity: 0; transition: opacity .3s;
-  }
-  .g-cap b { display: block; font-family: var(--font-sans); font-weight: 600; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: #E7CDB8; margin-bottom: .2rem; }
-  .g-open:hover .g-cap, .g-open:focus-visible .g-cap { opacity: 1; }
-  @media (hover: none) { .g-cap { opacity: 1; } }
 
   .lb { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: rgba(18,12,9,.96); color: var(--cream); }
   .lb::backdrop { background: rgba(18,12,9,.96); }
   .lb__fig { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4.5rem 5rem 3.5rem; }
-  .lb__fig img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; }
+  .lb__fig img { max-width: 100%; max-height: calc(100vh - 8rem); object-fit: contain; }
   .lb__fig figcaption { margin-top: 1rem; font-size: 1rem; opacity: .9; text-align: center; }
   .lb__btn { position: absolute; background: transparent; color: var(--cream); border: 1px solid rgba(246,241,234,.45); min-width: 48px; min-height: 48px; font-size: 1.2rem; cursor: pointer; font-family: var(--font-sans); }
   .lb__btn:hover { background: var(--cream); color: var(--chocolate-deep); }
@@ -157,12 +193,11 @@ const shown = await Promise.all(items.map(async it => {
 
 <script>
   {
-    const data = JSON.parse(document.getElementById('g-data')!.textContent || '[]') as { full: string; alt: string; cap: string; p: string }[];
+    const data = JSON.parse(document.getElementById('g-data')!.textContent || '[]') as { full: string; alt: string; p: string }[];
     const items = [...document.querySelectorAll<HTMLLIElement>('.g-item')];
     const chips = [...document.querySelectorAll<HTMLButtonElement>('.g-chip')];
     const lb = document.getElementById('lb') as HTMLDialogElement;
     const img = document.getElementById('lb-img') as HTMLImageElement;
-    const cap = document.getElementById('lb-cap')!;
     const count = document.getElementById('lb-count')!;
     let filter = 'all';
     let order: number[] = data.map((_, i) => i);
@@ -176,7 +211,7 @@ const shown = await Promise.all(items.map(async it => {
     };
     const show = () => {
       const d = data[order[pos]];
-      img.src = d.full; img.alt = d.alt; cap.textContent = d.cap;
+      img.src = d.full; img.alt = d.alt;
       count.textContent = `${pos + 1} / ${order.length}`;
     };
     const step = (n: number) => { pos = (pos + n + order.length) % order.length; show(); };
