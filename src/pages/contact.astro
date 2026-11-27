@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
   title="Contact | ACRE"
-  description="Start a conversation with ACRE about a custom home or major remodel designed by a licensed architect or interior designer in Eugene, Corvallis, or the Willamette Valley."
+  description="Start a conversation with ACRE about a custom home or major remodel in Eugene, Corvallis, or the Willamette Valley."
 >
   <section class="page-head">
     <div class="container">
       <span class="eyebrow">Contact</span>
       <h1>Start a conversation.</h1>
-      <p class="lede">Whether you're an architect with a project in design, an interior designer, or an owner planning a home, I'd welcome the chance to talk. I read and answer every inquiry personally.</p>
+      <p class="lede">Planning a new home or a major remodel? Tell me a little about it. I read and answer every inquiry personally, usually the same business day. Architects and designers are welcome too.</p>
     </div>
   </section>
 
@@ -28,7 +28,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
           <div class="contact-aside" style="margin-top: 2rem;">
             <h3>Helpful to share</h3>
-            <p>Project location, design team, current design phase, approximate construction budget, and target start. Drawings or a site plan are welcome once we're in touch.</p>
+            <p>Where the project is, what you have in mind, whether you have a designer yet, a rough budget, and when you'd like to start. Photos, sketches, or plans are welcome once we're in touch.</p>
           </div>
         </aside>
 
@@ -45,9 +45,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <label for="role">I am</label>
             <select id="role" name="role" required>
               <option value="">Select one</option>
+              <option value="Owner" data-group="owner">A homeowner</option>
               <option value="Architect" data-group="design">An architect</option>
               <option value="Interior designer" data-group="design">An interior designer</option>
-              <option value="Owner" data-group="owner">A homeowner / owner</option>
               <option value="Owner's representative">An owner's representative</option>
               <option value="Other">Other</option>
             </select>
@@ -68,7 +68,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <label for="phase">Design status</label>
             <select id="phase" name="design-status">
               <option value="">Select one</option>
-              <option>No design team yet</option>
+              <option>Just an idea, no designer yet</option>
               <option>Concept / schematic design</option>
               <option>Design development</option>
               <option>Construction documents</option>

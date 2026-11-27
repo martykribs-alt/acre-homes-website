@@ -2,38 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import hero from '../assets/work/avr-residence-dusk.jpg';
-import greatRoom from '../assets/work/avr-great-room.jpg';
-import cFire from '../assets/contemporary/cont-fire-terrace.jpg';
-import ranchMeadow from '../assets/work/ranch-meadow.jpg';
-import lHall from '../assets/log/log-great-hall.jpg';
-import clubhouse from '../assets/gallery/3cr-clubhouse-dusk.jpg';
-import cGreat from '../assets/contemporary/cont-great-room.jpg';
+import seeIt from '../assets/contemporary/cont-great-room.jpg';
+import budget from '../assets/log/log-kitchen.jpg';
+import comms from '../assets/field/fiel-steel-fabrication.jpg';
+import w1 from '../assets/contemporary/cont-fire-terrace.jpg';
+import w2 from '../assets/log/log-great-hall.jpg';
+import w3 from '../assets/gallery/3cr-clubhouse-dusk.jpg';
 ---
 <BaseLayout
-  title="ACRE | Builders for Architect-Designed Homes in the Willamette Valley"
-  description="ACRE builds custom homes and major remodels designed by licensed architects and interior designers in Eugene, Corvallis, and the Willamette Valley. 40 years and roughly $750M of high-end resort and custom residential work in Aspen and Jackson Hole."
+  title="ACRE | Custom Homes & Remodels in the Willamette Valley"
+  description="ACRE builds custom homes and major remodels in Eugene, Corvallis, and the Willamette Valley. See your home in 3D before it's built, get a budget priced at every stage of design, and always know where your project stands."
 >
   <section class="hero">
     <div class="hero__img">
-      <Image src={hero} alt="Mountain residence at dusk with reclaimed wood and weathered copper cladding, warm light in every window, Colorado peaks behind." widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <Image src={hero} alt="A home at dusk with warm light in every window." widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
     </div>
     <div class="container hero__content">
-      <span class="eyebrow">Custom homes &amp; major remodels &middot; Willamette Valley</span>
-      <h1>We build what architects and designers envision.</h1>
-      <p>ACRE is a construction company that works exclusively with licensed architects and interior designers. We bring forty years of building high-end resort and custom homes in Aspen and Jackson Hole to every project.</p>
+      <span class="eyebrow">Custom homes &amp; remodels &middot; Willamette Valley</span>
+      <h1>The home you pictured. The budget you were promised.</h1>
+      <p>Building or remodeling a home shouldn't feel like a leap of faith. ACRE is built around three things owners care about most: seeing exactly what they're getting, knowing what it will cost, and never having to wonder what's happening.</p>
       <div class="btn-row">
-        <a href="/work/" class="btn btn--light">View the Work</a>
-        <a href="/contact/" class="btn btn--outline-light">Start a Conversation</a>
+        <a href="/contact/" class="btn btn--light">Start a Conversation</a>
+        <a href="#how" class="btn btn--outline-light">How It Works</a>
       </div>
-    </div>
-  </section>
-
-  <section class="proof">
-    <div class="container proof__grid">
-      <div class="proof__item"><div class="proof__num">40+</div><div class="proof__label">Years in high-end residential</div></div>
-      <div class="proof__item"><div class="proof__num">~$750M</div><div class="proof__label">Construction delivered</div></div>
-      <div class="proof__item"><div class="proof__num">Aspen &middot; Jackson</div><div class="proof__label">Resort &amp; custom home markets</div></div>
-      <div class="proof__item"><div class="proof__num">CCB 250993</div><div class="proof__label">Oregon licensed &amp; insured</div></div>
     </div>
   </section>
 
@@ -41,31 +32,99 @@ import cGreat from '../assets/contemporary/cont-great-room.jpg';
     <div class="container">
       <div class="split">
         <div>
-          <span class="eyebrow">Architect-led, by design</span>
-          <h2>The drawings are the client's vision. Our job is to build them faithfully.</h2>
+          <span class="eyebrow">What owners actually worry about</span>
+          <h2>Most construction stress has nothing to do with construction.</h2>
         </div>
         <div>
-          <p class="lede">We only build projects designed by licensed architects and interior designers. That rule decides which projects we take on.</p>
-          <p>It means we arrive at a project speaking the language of the design team. We read a drawing set the way an architect intends it to be read, and we treat the details as commitments, not suggestions. When the design and the field disagree, we bring it to the architect early as a question. We don't solve it quietly with a field change.</p>
-          <p>The result is the house that was drawn, delivered with the documentation, cost transparency, and steady communication a serious design team expects.</p>
+          <p class="lede">It comes from not knowing. Not knowing what it will really cost. Not knowing what's going on this week. Not knowing whether the finished room will match the one in your head.</p>
+          <p>Contractors tend to answer those worries with resumes and promises. We answer them with a process designed to make the not-knowing go away.</p>
         </div>
       </div>
+      <div class="worries">
+        <div class="worry"><span class="worry__q">&ldquo;Will it cost what they said?&rdquo;</span><span class="worry__a">A budget priced at every stage of design, before you commit to build.</span></div>
+        <div class="worry"><span class="worry__q">&ldquo;Will it look like I imagined?&rdquo;</span><span class="worry__a">A 3D model of your home you can walk through before anything is built.</span></div>
+        <div class="worry"><span class="worry__q">&ldquo;What's going on with my project?&rdquo;</span><span class="worry__a">One accountable person and regular updates, so you never have to chase anyone.</span></div>
+      </div>
+    </div>
+  </section>
 
-      <div class="pillars">
-        <div class="pillar">
-          <div class="pillar__num">01</div>
-          <h3>Preconstruction that protects the design</h3>
-          <p>Constructability review, design-phase budgeting, and scope clarity before a number is set. Value engineering that keeps the design intact rather than stripping it out.</p>
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split split--even promise">
+        <figure class="promise__img"><Image src={seeIt} alt="An open great room with a wood ceiling, skylight, and kitchen." widths={[600, 1000, 1240]} sizes="(max-width: 960px) 100vw, 560px" loading="lazy" /></figure>
+        <div>
+          <span class="eyebrow">01 &middot; See it before you build it</span>
+          <h2>Walk through your home before the first nail.</h2>
+          <p>We scan your existing home or site and build a detailed 3D model of the project. You can walk through it in virtual reality and stand in the kitchen, look out the window, and feel the height of the ceiling.</p>
+          <p>Move a wall, widen a window, try a different floor. In the model, a change costs nothing. In the framing, it costs a great deal. So the decisions get made where they're cheap, and the surprises get found before they're built.</p>
         </div>
-        <div class="pillar">
-          <div class="pillar__num">02</div>
-          <h3>Supervised, documented execution</h3>
-          <p>A superintendent on site for the duration. Daily logs, a working schedule, and timely RFIs and submittals, so the architect is never surprised in the field.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split split--even promise promise--flip">
+        <div>
+          <span class="eyebrow">02 &middot; A budget you can count on</span>
+          <h2>Priced at every step, not guessed at the end.</h2>
+          <p>Most budgets are a single number given before the design is done, then revised upward for the rest of the project. Ours grows up alongside the design.</p>
+          <ul class="ticks">
+            <li>We start by sorting your must-haves from your nice-to-haves and choosing a finish level, good, better, or best, for each part of the house.</li>
+            <li>We price the project at concept, at schematic design, and at design development. Every number is total project cost: construction, design, consultants, and fees.</li>
+            <li>You approve the design and the budget together, before construction begins.</li>
+            <li>Once we build, the books stay open. Every bid, invoice, and change is visible to you.</li>
+          </ul>
         </div>
-        <div class="pillar">
-          <div class="pillar__num">03</div>
-          <h3>Open-book cost, every dollar visible</h3>
-          <p>Cost-plus contracting on the AIA A103 form. The owner and the design team see every bid, commitment, invoice, and change as it happens.</p>
+        <figure class="promise__img"><Image src={budget} alt="A kitchen with a copper hood, timber posts, and hand-built cabinetry." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 560px" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split split--even promise">
+        <figure class="promise__img"><Image src={comms} alt="A craftsman fabricating steel on site." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 560px" loading="lazy" /></figure>
+        <div>
+          <span class="eyebrow">03 &middot; You'll never have to wonder</span>
+          <h2>Knowing where things stand is half of a good experience.</h2>
+          <p>Being told your car is three minutes away doesn't make it arrive any faster, but it makes the wait easy. Construction works the same way. Most frustration comes from silence, not from delays.</p>
+          <ul class="ticks">
+            <li>One person accountable from the first meeting to the final walkthrough.</li>
+            <li>A written update every week, with photos: what got done, what's next, decisions we need from you, and where the budget stands.</li>
+            <li>Questions answered the same business day.</li>
+            <li>Bad news delivered early and in person, along with options.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="how">
+    <div class="container">
+      <span class="eyebrow">How it works</span>
+      <h2 style="max-width: 22ch;">Five steps from first conversation to keys in hand.</h2>
+      <div class="process process--5">
+        <div class="process__step"><div class="process__num">I</div><h3>Listen</h3><p>A conversation about how you live, what you want, what you need, and what it will realistically take. This happens before anyone draws a line.</p></div>
+        <div class="process__step"><div class="process__num">II</div><h3>Scan &amp; model</h3><p>We capture your home or site in 3D and build the model you'll walk through.</p></div>
+        <div class="process__step"><div class="process__num">III</div><h3>Design &amp; price</h3><p>Concept, schematic, and design development, each with an updated total project cost.</p></div>
+        <div class="process__step"><div class="process__num">IV</div><h3>Build</h3><p>The approved design and budget, built with daily supervision, open books, and weekly updates.</p></div>
+        <div class="process__step"><div class="process__num">V</div><h3>Stay</h3><p>A careful finish, a clear handoff of every system, and a builder who still answers the phone after move-in.</p></div>
+      </div>
+      <div class="btn-row"><a href="/approach/" class="btn btn--outline-light">The Process in Detail</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split split--even">
+        <div>
+          <span class="eyebrow">Your design team, or ours</span>
+          <h2>Bring your architect. Or don't.</h2>
+        </div>
+        <div>
+          <p>If you already have an architect or interior designer, we'll work alongside them and price their design as it develops.</p>
+          <p>If you don't, we'll assemble the right team for the project from architects and designers we trust, and handle the modeling, pricing, and planning ourselves. Either way, you have one builder accountable for the whole thing.</p>
         </div>
       </div>
     </div>
@@ -75,79 +134,51 @@ import cGreat from '../assets/contemporary/cont-great-room.jpg';
     <div class="container">
       <div class="split split--even">
         <div>
-          <span class="eyebrow">Selected work</span>
-          <h2>Four decades of architect-designed homes in demanding settings.</h2>
+          <span class="eyebrow">Behind the promise</span>
+          <h2>Forty years of building for people who notice everything.</h2>
         </div>
         <div>
-          <p>Contemporary and log residences, ranch estates, and a private resort club in Jackson Hole, built for discerning owners and the design teams who serve them. Altitude, short seasons, complex sites, and exacting finish standards.</p>
-          <a href="/work/" class="text-link">See the portfolio</a>&nbsp;&nbsp;&nbsp;<a href="/gallery/" class="text-link">Open the gallery</a>
+          <p>This process comes from four decades of building homes and resort properties for some of the most demanding owners in Aspen and Jackson Hole. On those jobs, a missed detail or a surprise invoice was never an option.</p>
+          <div class="btn-row" style="margin-top:1.25rem;"><a href="/work/" class="text-link">See the work</a>&nbsp;&nbsp;&nbsp;<a href="/about/" class="text-link">Meet Marty</a></div>
         </div>
       </div>
       <div class="mosaic">
-        <figure class="m-8"><Image src={greatRoom} alt="Double-height great room with timber trusses, floor-to-ceiling stone fireplace wall, ring chandelier, and a glass-railed mezzanine." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /></figure>
-        <figure class="m-4"><Image src={cGreat} alt="Open great room with wood ceiling, skylight, kitchen island and dining table." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
-        <figure class="m-4"><Image src={lHall} alt="Two-story log great hall with a timber balcony and warm lighting." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
-        <figure class="m-8"><Image src={ranchMeadow} alt="Long, low stone and timber ranch house with rusted metal roofs set across a broad meadow beneath autumn mountains." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /></figure>
-        <figure class="m-6"><Image src={cFire} alt="Contemporary residence at blue hour with a linear fire feature on a stone terrace." widths={[500, 900, 1240]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
-        <figure class="m-6"><Image src={clubhouse} alt="Timber and stone clubhouse glowing at dusk beyond a green and a still pond." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
+        <figure class="m-4"><Image src={w1} alt="A contemporary residence at blue hour with a linear fire feature." widths={[500, 800, 1240]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
+        <figure class="m-4"><Image src={w2} alt="A two-story log great hall with a timber balcony." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
+        <figure class="m-4"><Image src={w3} alt="A timber and stone clubhouse glowing at dusk beyond a pond." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
       </div>
     </div>
   </section>
 
-  <section class="section section--dark" id="approach">
-    <div class="container">
-      <span class="eyebrow">How we work with your design team</span>
-      <h2 style="max-width: 22ch;">From early design through closeout, one accountable builder.</h2>
-      <div class="process">
-        <div class="process__step"><div class="process__num">I</div><h3>Preconstruction</h3><p>We join during design. We provide budget checkpoints at each phase, constructability input, and early pricing on long-lead and high-risk scope.</p></div>
-        <div class="process__step"><div class="process__num">II</div><h3>Pricing &amp; buyout</h3><p>Competitive bids from vetted trades, leveled and reviewed openly with the owner and architect before any commitment.</p></div>
-        <div class="process__step"><div class="process__num">III</div><h3>Construction</h3><p>Full- or half-time on-site supervision. Regular reports to the owner and design team on cost, schedule, and decisions needed.</p></div>
-        <div class="process__step"><div class="process__num">IV</div><h3>Closeout</h3><p>Disciplined punch, documentation, and warranty. We stay engaged after move-in, because the relationship outlasts the project.</p></div>
-      </div>
-      <div class="btn-row"><a href="/approach/" class="btn btn--outline-light">Our Approach in Detail</a></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="eyebrow">Project fit</span>
-          <h2>The projects we're built for.</h2>
-          <p class="muted">We take on a limited number of projects at a time so each one gets senior attention from start to finish.</p>
-        </div>
-        <div>
-          <ul class="fit">
-            <li><strong>New custom homes and substantial remodels</strong> designed by a licensed architect, an interior designer, or both.</li>
-            <li><strong>Scope that warrants dedicated on-site supervision</strong>, whether half-time or full-time, for the life of the project.</li>
-            <li><strong>Owners who value transparency</strong> and want a builder who works alongside their design team, not against it.</li>
-            <li><strong>Eugene, Corvallis, and the Willamette Valley</strong>, from McMinnville to the Oregon Coast.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--stone">
-    <div class="container">
-      <div style="text-align:center; max-width: 40rem; margin: 0 auto;">
-        <span class="eyebrow">Begin the conversation</span>
-        <h2>Whether you're drawing it or dreaming it.</h2>
-      </div>
-      <div class="duo">
-        <div class="duo__card">
-          <span class="eyebrow">Architects &amp; interior designers</span>
-          <h3>Bring us in during design.</h3>
-          <p>We provide early budget guidance, constructability input, and a builder who will honor your drawings in the field. Tell us about a project in design, or simply introduce yourself.</p>
-          <div><a href="/contact/?role=design" class="btn">Contact Marty</a></div>
-        </div>
-        <div class="duo__card">
-          <span class="eyebrow">Homeowners</span>
-          <h3>Planning a home or major remodel?</h3>
-          <p>If you have a design team, we'll work alongside them. If you don't yet, we'll introduce you to licensed architects and interior designers whose work fits your vision, and coordinate the team from the first meeting.</p>
-          <div><a href="/contact/?role=owner" class="btn btn--ghost">Tell Us About Your Project</a></div>
-        </div>
-      </div>
+  <section class="section section--dark">
+    <div class="container" style="text-align:center; max-width: 46rem;">
+      <span class="eyebrow">Start here</span>
+      <h2 style="margin: 0 auto 1rem;">Start with a conversation.</h2>
+      <p style="opacity:.88;">No pitch and no obligation. Just an honest conversation about your project, your priorities, and what it will realistically take. If we're not the right fit, we'll tell you, and point you toward someone who is.</p>
+      <div class="btn-row" style="justify-content:center;"><a href="/contact/" class="btn btn--light">Start a Conversation</a><a href="tel:+19709893064" class="btn btn--outline-light">970.989.3064</a></div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .worries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin-top: 3.5rem; }
+  .worry { background: var(--paper); padding: 2rem 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
+  .worry__q { font-size: 1.45rem; line-height: 1.3; color: var(--chocolate-deep); font-style: italic; }
+  .worry__a { font-family: var(--font-sans); font-size: .92rem; line-height: 1.55; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .promise { gap: clamp(2rem, 6vw, 5rem); }
+  .promise__img { margin: 0; }
+  .promise__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .ticks { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .ticks li { position: relative; padding: .7rem 0 .7rem 1.75rem; border-top: 1px solid var(--rule); font-size: 1.02rem; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 1.25rem; width: 12px; height: 1px; background: var(--brown); }
+  .process--5 { grid-template-columns: repeat(5, 1fr); }
+  .process--5 .process__step { padding-right: 1.25rem; }
+  .process--5 .process__step + .process__step { padding-left: 1.25rem; }
+  @media (max-width: 960px) {
+    .worries { grid-template-columns: 1fr; }
+    .promise--flip > :first-child { order: 2; }
+    .process--5 { grid-template-columns: 1fr 1fr; }
+    .process--5 .process__step:nth-child(odd) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 640px) { .process--5 { grid-template-columns: 1fr; } .process--5 .process__step { padding-left: 0 !important; border-left: 0 !important; } }
+</style>
