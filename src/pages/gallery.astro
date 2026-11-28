@@ -9,9 +9,15 @@ const src = (name: string) => {
   return all[k].default;
 };
 
-type P = 'contemporary' | 'log' | 'jackson' | 'mountain' | 'ranch' | 'field';
+type P = 'cooper' | 'contemporary' | 'log' | 'jackson' | 'mountain' | 'ranch' | 'field';
 type Item = { file: string; project: P; alt: string };
 const items: Item[] = [
+  { file: 'cooper-dusk-exterior', project: 'cooper', alt: 'Board-and-batten duplex at sunset with cedar decks, a glass studio door at ground level, and warm light in every window.' },
+  { file: 'cooper-101-living', project: 'cooper', alt: 'Bright vaulted living room with tall black-framed windows and a slider to the deck.' },
+  { file: 'cooper-101-kitchen', project: 'cooper', alt: 'Kitchen with sage-green and walnut cabinetry, a waterfall granite island, and green pendant lights.' },
+  { file: 'cooper-103-living', project: 'cooper', alt: 'Sunlit loft living area with a wide window onto willows and a walnut kitchen beyond.' },
+  { file: 'cooper-103-kitchen', project: 'cooper', alt: 'Compact walnut kitchen with a granite backsplash, brass pulls, and a window into the pines.' },
+
   { file: 'cont-fire-terrace', project: 'contemporary', alt: 'Contemporary residence at blue hour with a linear fire feature on a stone terrace.' },
   { file: 'cont-great-room', project: 'contemporary', alt: 'Open great room with wood ceiling, skylight, kitchen island and dining table.' },
   { file: 'cont-dusk-terrace', project: 'contemporary', alt: 'Glass and dark-metal residence lit at dusk above a terrace with a fire feature.' },
@@ -85,6 +91,7 @@ const items: Item[] = [
 ];
 
 const projects: Record<P, string> = {
+  cooper: 'Cooper Lane duplex · Philomath',
   contemporary: 'Contemporary residence · Aspen',
   log: 'Log residence · Jackson Hole',
   jackson: '3 Creek Ranch · Jackson Hole',
@@ -102,13 +109,13 @@ const shown = await Promise.all(items.map(async it => {
 ---
 <BaseLayout
   title="Gallery | ACRE"
-  description="Photo gallery of architect-designed resort and residential work: 3 Creek Ranch in Jackson Hole and ranch and mountain residences in the Aspen area."
+  description="Photo gallery of residential and resort work: the Cooper Lane duplex in Philomath, Oregon, 3 Creek Ranch in Jackson Hole, and ranch and mountain residences in the Aspen area."
 >
   <section class="page-head">
     <div class="container">
       <span class="eyebrow">Gallery</span>
       <h1>A closer look at the work.</h1>
-      <p class="lede">Resort, residential, and field work from two of the West's most demanding building markets. Select any image to view it full screen.</p>
+      <p class="lede">Homes in the Willamette Valley, and resort, residential, and field work from two of the West's most demanding building markets. Select any image to view it full screen.</p>
     </div>
   </section>
 
