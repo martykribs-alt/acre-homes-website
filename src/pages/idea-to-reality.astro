@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import rApproach from '../assets/adu/adu-render-approach.jpg';
+import rDusk from '../assets/adu/adu-render-dusk.jpg';
+import rInterior from '../assets/adu/adu-render-interior.jpg';
+import hBefore from '../assets/oregon-house-foundation-extension.jpeg';
+import hFraming from '../assets/oregon-interior-framing-surgery.jpeg';
+import hFinished from '../assets/oregon-house-finished-exterior.jpeg';
+import hGarden from '../assets/oregon-house-after-landscaped.jpeg';
+
+const swatches = [
+  { color: '#2E302C', label: 'Black-stained cedar shingle' },
+  { color: '#A9663F', label: 'Clear vertical cedar' },
+  { color: '#3A3C38', label: 'Dark bronze standing seam' },
+  { color: '#CFCBC0', label: 'Warm-grey fiber cement' },
+  { color: '#C79E70', label: 'Douglas fir ceiling' },
+  { color: '#D9C7A6', label: 'White-oak floor' },
+  { color: '#2F5E5A', label: 'Moss-green glazed tile' },
+];
+---
+<BaseLayout
+  title="From Idea to Reality | ACRE"
+  description="How ACRE turns an idea into a concept, a 3D model you can see and walk through, and then a finished home, shown with a real ADU concept and a finished Willamette Valley renovation."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">From idea to reality</span>
+      <h1>See it before it's built.</h1>
+      <p class="lede">Most people are asked to sign a contract based on a few drawings and a hope. We work the other way: an idea becomes a concept, the concept becomes a 3D model you can see and walk through, and only then does it become a building. Here's what that looks like on a real project.</p>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Stage I &middot; The idea</span>
+          <h2>Start with a few clear decisions.</h2>
+        </div>
+        <div class="prose">
+          <p>Our example is a 600 square foot, one-bedroom accessory dwelling unit we're developing for a lot in the Willamette Valley floodplain. The idea fits on one page:</p>
+          <ul>
+            <li><strong>A quiet, dark box in the trees,</strong> with one warm cedar volume marking the way in.</li>
+            <li><strong>Warm and bright inside:</strong> a Douglas fir ceiling, white walls, windows that frame the canopy.</li>
+            <li><strong>The floodplain handled from day one:</strong> the living floor lifted over a usable studio level, instead of fighting the site.</li>
+          </ul>
+          <p>Those choices, a materials palette, and a first look at cost are where every project starts.</p>
+        </div>
+      </div>
+
+      <figure class="idea-board">
+        <svg viewBox="0 0 680 420" role="img" aria-label="Concept sketch: a dark shingle living floor under a low shed roof, a warm cedar stair volume, and a light grey studio level below, set among trees">
+          <defs>
+            <pattern id="shingle" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#2E302C"/><path d="M0 9.5H14M7 0V9.5" stroke="#3B3E38" stroke-width="1"/></pattern>
+            <pattern id="cedar" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#A9663F"/><path d="M8.5 0V20" stroke="#8C5233" stroke-width="1"/></pattern>
+          </defs>
+          <circle cx="70" cy="200" r="90" fill="#9CB08A" opacity="0.55"/>
+          <circle cx="40" cy="290" r="70" fill="#7F9870" opacity="0.6"/>
+          <circle cx="620" cy="180" r="100" fill="#9CB08A" opacity="0.5"/>
+          <circle cx="655" cy="290" r="70" fill="#7F9870" opacity="0.55"/>
+          <rect x="0" y="380" width="680" height="40" fill="#D6CCBF"/>
+          <rect x="120" y="268" width="420" height="112" fill="#CFCBC0"/>
+          <rect x="160" y="288" width="190" height="92" fill="#33362F"/>
+          <path d="M160 311H350M160 334H350M160 357H350M223 288V380M287 288V380" stroke="#59605A" stroke-width="2"/>
+          <rect x="392" y="300" width="40" height="80" fill="#A9663F"/>
+          <polygon points="120,268 120,196 440,166 440,268" fill="url(#shingle)"/>
+          <polygon points="440,166 540,157 540,268 440,268" fill="url(#cedar)"/>
+          <polygon points="98,190 562,148 562,158 98,200" fill="#1F201D"/>
+          <rect x="150" y="206" width="44" height="56" fill="#9FB4B6" stroke="#141513" stroke-width="5"/>
+          <rect x="214" y="202" width="44" height="60" fill="#9FB4B6" stroke="#141513" stroke-width="5"/>
+          <rect x="300" y="196" width="112" height="66" fill="#9FB4B6" stroke="#141513" stroke-width="5"/>
+          <rect x="470" y="182" width="40" height="80" fill="#9FB4B6" stroke="#141513" stroke-width="5"/>
+          <path d="M540 268L624 380" stroke="#2A2118" stroke-width="5"/>
+          <path d="M540 236L624 348M624 348V380" stroke="#2A2118" stroke-width="2.5"/>
+        </svg>
+        <ul class="swatches" aria-label="Materials palette">
+          {swatches.map(s => (
+            <li><span style={`background:${s.color}`}></span>{s.label}</li>
+          ))}
+        </ul>
+        <figcaption>Concept sketch and materials palette, ACRE Studio ADU.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Stage II &middot; The model</span>
+          <h2>Picture it, then stand inside it.</h2>
+        </div>
+        <div class="prose">
+          <p>Next the concept becomes something you can actually see. Visualizations like these show the look, the light, and the feel of the place at different times of day.</p>
+          <p>Then we build an accurate 3D model, from a scan of your home or site, that you can walk through in virtual reality at true scale. You'll know how high the ceiling feels and what you see from the kitchen sink before anyone orders lumber. Every change is tested in the model and priced as total project cost, so the design and the budget move together.</p>
+        </div>
+      </div>
+
+      <div class="mosaic">
+        <figure class="m-12"><Image src={rApproach} alt="Concept rendering of the ADU by day: a dark shingle upper floor with a cedar stair volume over a light grey studio level, among Douglas firs." widths={[800, 1400, 2000]} sizes="(max-width: 960px) 100vw, 1240px" loading="lazy" /><figcaption>The approach</figcaption></figure>
+        <figure class="m-6"><Image src={rDusk} alt="Concept rendering at dusk, warm light glowing through the windows and the studio below." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Dusk from the garden</figcaption></figure>
+        <figure class="m-6"><Image src={rInterior} alt="Concept rendering of the living room with a sloped Douglas fir ceiling, white walls, oak floor and a wood stove." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The living room</figcaption></figure>
+      </div>
+      <p class="credit">Concept renderings, illustrative. Final design, finishes, and site will differ.</p>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Stage III &middot; Reality</span>
+          <h2>Then we build it, on the same ground.</h2>
+        </div>
+        <div class="prose">
+          <p>This is the lot the ADU is planned for. The existing 1940s house there was an ACRE project: we opened it up, extended the foundation, rebuilt the structure inside, and finished it as a bright, durable home with a garden to match.</p>
+          <p>It went through the same steps: decide what matters, see it, price it, build it. The ADU is the next chapter on the same lot.</p>
+        </div>
+      </div>
+
+      <div class="mosaic">
+        <figure class="m-6"><Image src={hBefore} alt="The original house opened up, with new foundation forms set for the extension." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Opened up, foundation extended</figcaption></figure>
+        <figure class="m-6"><Image src={hFraming} alt="Rebuilding floor framing inside the house." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Structure rebuilt</figcaption></figure>
+        <figure class="m-6"><Image src={hFinished} alt="The finished house: white board-and-batten siding, a dark metal roof, and a covered front porch." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Finished</figcaption></figure>
+        <figure class="m-6"><Image src={hGarden} alt="The garden and patio behind the finished house, in full summer bloom." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Lived in</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container" style="text-align:center;">
+      <h2 style="max-width: 22ch; margin: 0 auto 1rem;">Have an idea? Let's make it visible.</h2>
+      <p style="opacity:.85; max-width: 38rem; margin: 0 auto;">Bring a sketch, a photo, or just a list of what you want. We'll show you what it could be and what it will realistically take.</p>
+      <div class="btn-row" style="justify-content:center;"><a href="/contact/" class="btn btn--light">Start a Conversation</a> <a href="/approach/" class="btn btn--outline-light">How It Works</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .idea-board { margin: 3rem 0 0; background: var(--paper); border: 1px solid var(--rule); padding: clamp(1rem, 3vw, 2rem); }
+  .idea-board svg { width: 100%; height: auto; display: block; }
+  .swatches { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
+  .swatches li { display: flex; flex-direction: column; gap: .4rem; }
+  .swatches span { display: block; height: 48px; border: 1px solid var(--rule); }
+  .idea-board figcaption { margin-top: 1rem; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
+</style>
