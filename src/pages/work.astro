@@ -1,6 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+// Cooper Lane, Philomath
+import coDusk from '../assets/work/cooper-dusk-exterior.jpg';
+import co101k from '../assets/work/cooper-101-kitchen.jpg';
+import co101l from '../assets/work/cooper-101-living.jpg';
+import co103l from '../assets/work/cooper-103-living.jpg';
+import co103k from '../assets/work/cooper-103-kitchen.jpg';
 // Contemporary residence, Aspen
 import cFire from '../assets/contemporary/cont-fire-terrace.jpg';
 import cGreat from '../assets/contemporary/cont-great-room.jpg';
@@ -61,17 +67,36 @@ const w12 = { widths: [800, 1400, 2000], sizes: '(max-width: 1240px) 100vw, 1200
 ---
 <BaseLayout
   title="Work | ACRE"
-  description="Selected architect-designed work: a contemporary Aspen residence, AVR residences and the Ranch House near Aspen, a log residence and 3 Creek Ranch in Jackson Hole, and the site work behind them."
+  description="Selected work: the Cooper Lane duplex in Philomath, Oregon, a contemporary Aspen residence, AVR residences and the Ranch House near Aspen, a log residence and 3 Creek Ranch in Jackson Hole, and the site work behind them."
 >
   <section class="page-head">
     <div class="container">
       <span class="eyebrow">Selected work</span>
       <h1>Architect-designed homes, built as drawn.</h1>
-      <p class="lede">Resort and residential work in Aspen and Jackson Hole, from contemporary glass and stone to hand-scribed log, each delivered to the standard its owners and design team expected.</p>
+      <p class="lede">From a two-unit home in Philomath to resort and residential work in Aspen and Jackson Hole, each delivered to the standard its owners and design team expected.</p>
     </div>
   </section>
 
-  <section style="padding-bottom: var(--section);">
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split split--even" style="margin-bottom: 1rem;">
+        <div>
+          <span class="eyebrow">Cooper Lane duplex &middot; Philomath, Oregon</span>
+          <h2>Two small homes, built right in the Willamette Valley.</h2>
+        </div>
+        <p>A board-and-batten duplex on a floodplain lot in Philomath: two light-filled, vaulted homes, each with its own cedar deck, lifted over a finished, flood-compliant ground level that works as a studio or workshop. Simple forms, durable materials, and careful finishes, from sage-and-walnut cabinetry to a waterfall granite island, at a scale most of our clients will recognize.</p>
+      </div>
+      <div class="mosaic">
+        <figure class="m-12"><Image src={coDusk} alt="Board-and-batten duplex at sunset with cedar decks, a glass studio door at ground level, and warm light in every window." widths={[800, 1200]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /></figure>
+        <figure class="m-6"><Image src={co101l} alt="Bright vaulted living room with tall black-framed windows and a slider to the deck." {...w6} /></figure>
+        <figure class="m-6"><Image src={co101k} alt="Kitchen with sage-green and walnut cabinetry, a waterfall granite island, and green pendant lights." {...w6} /></figure>
+        <figure class="m-8"><Image src={co103l} alt="Sunlit loft living area with a wide window onto willows and a walnut kitchen beyond." {...w8} /></figure>
+        <figure class="m-4"><Image src={co103k} alt="Compact walnut kitchen with a granite backsplash, brass pulls, and a window into the pines." {...w4} /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <div class="split split--even" style="margin-bottom: 1rem;">
         <div>
