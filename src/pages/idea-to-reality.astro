@@ -4,12 +4,22 @@ import { Image } from 'astro:assets';
 import rApproach from '../assets/adu/adu-render-approach.jpg';
 import rDusk from '../assets/adu/adu-render-dusk.jpg';
 import rInterior from '../assets/adu/adu-render-interior.jpg';
+import hDemo from '../assets/oregon-house-demolition-debris.jpeg';
 import hBefore from '../assets/oregon-house-foundation-extension.jpeg';
 import hFraming from '../assets/oregon-interior-framing-surgery.jpeg';
 import hFinished from '../assets/oregon-house-finished-exterior.jpeg';
+import hPorch from '../assets/oregon-house-patio-detail.jpeg';
 import hGarden from '../assets/oregon-house-after-landscaped.jpeg';
 
-const swatches = [
+const remodelSwatches = [
+  { color: '#F4F3EE', label: 'White board-and-batten' },
+  { color: '#2F3130', label: 'Charcoal standing-seam roof' },
+  { color: '#6B4A32', label: 'Stained timber posts & beam' },
+  { color: '#141513', label: 'Black window frames' },
+  { color: '#B07A4F', label: 'Cedar gate & screen' },
+  { color: '#B9B6AC', label: 'Turf-block paving' },
+];
+const aduSwatches = [
   { color: '#2E302C', label: 'Black-stained cedar shingle' },
   { color: '#A9663F', label: 'Clear vertical cedar' },
   { color: '#3A3C38', label: 'Dark bronze standing seam' },
@@ -21,13 +31,25 @@ const swatches = [
 ---
 <BaseLayout
   title="From Idea to Reality | ACRE"
-  description="How ACRE turns an idea into a concept, a 3D model you can see and walk through, and then a finished home, shown with a real ADU concept and a finished Willamette Valley renovation."
+  description="How ACRE turns an idea into a concept, a model you can see, and a finished home. Two examples: a 1940s house remodel taken from concept to completion, and a new ADU taken from idea to 3D model and plan."
 >
   <section class="page-head">
     <div class="container">
       <span class="eyebrow">From idea to reality</span>
       <h1>See it before it's built.</h1>
-      <p class="lede">Most people are asked to sign a contract based on a few drawings and a hope. We work the other way: an idea becomes a concept, the concept becomes a 3D model you can see and walk through, and only then does it become a building. Here's what that looks like on a real project.</p>
+      <p class="lede">Most people are asked to sign a contract based on a few drawings and a hope. We work the other way: an idea becomes a concept, the concept becomes something you can see and price, and only then does it become a building. Two examples, one finished and one on the way.</p>
+      <div class="case-nav">
+        <a href="#remodel" class="case-nav__item"><span>01 &middot; Remodel</span>A 1940s house, rebuilt</a>
+        <a href="#adu" class="case-nav__item"><span>02 &middot; New build</span>The Studio ADU</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASE STUDY 01: REMODEL ============ -->
+  <section class="section section--dark case-head" id="remodel">
+    <div class="container">
+      <span class="eyebrow">Case study 01 &middot; Remodel &middot; Willamette Valley</span>
+      <h2>A tired 1940s house, rebuilt from the foundation up.</h2>
     </div>
   </section>
 
@@ -35,17 +57,118 @@ const swatches = [
     <div class="container">
       <div class="split">
         <div>
-          <span class="eyebrow">Stage I &middot; The idea</span>
-          <h2>Start with a few clear decisions.</h2>
+          <span class="eyebrow">Step 1 &middot; Where it started</span>
+          <h2>Good bones, a long list of problems.</h2>
         </div>
         <div class="prose">
-          <p>Our example is a 600 square foot, one-bedroom accessory dwelling unit we're developing for a lot in the Willamette Valley floodplain. The idea fits on one page:</p>
+          <p>The house had stood since the 1940s. It had a sound shape and a great lot, but the siding, roof, foundation, and much of the structure had reached the end of their life. The question wasn't whether to fix it. It was how far to go, and what the finished house should be.</p>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="m-6"><Image src={hDemo} alt="The original house during demolition, siding stripped and debris in the yard." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Opened up</figcaption></figure>
+        <figure class="m-6"><Image src={hBefore} alt="New foundation forms set along the house for the extension." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Foundation extended</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Step 2 &middot; The concept</span>
+          <h2>Keep the shape. Change everything else.</h2>
+        </div>
+        <div class="prose">
+          <p>Before construction, the project came down to a handful of decisions:</p>
           <ul>
-            <li><strong>A quiet, dark box in the trees,</strong> with one warm cedar volume marking the way in.</li>
+            <li><strong>Keep the simple gable form</strong> the house always had, and extend the foundation to give it room.</li>
+            <li><strong>A crisp, low-maintenance shell:</strong> white board-and-batten siding under a charcoal standing-seam metal roof.</li>
+            <li><strong>A deep covered porch</strong> on stained timber posts, so the house lives outdoors through an Oregon spring.</li>
+            <li><strong>Rebuild the structure inside</strong> rather than patch it, so the finishes go onto something solid.</li>
+            <li><strong>Finish the site with the house:</strong> permeable paving, a cedar gate, and a garden.</li>
+          </ul>
+          <p>Those decisions set the scope, the look, and the budget before the first wall was framed.</p>
+        </div>
+      </div>
+
+      <figure class="idea-board">
+        <svg viewBox="0 0 680 400" role="img" aria-label="Concept sketch of the remodel: a single-story gable house with white board-and-batten siding, a charcoal metal roof, black windows, and a deep covered porch on timber posts">
+          <defs>
+            <pattern id="batten" width="18" height="10" patternUnits="userSpaceOnUse"><rect width="18" height="10" fill="#F4F3EE"/><path d="M17 0V10" stroke="#DCD8CE" stroke-width="2"/></pattern>
+            <pattern id="seam" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#2F3130"/><path d="M13 0V10" stroke="#454846" stroke-width="1.5"/></pattern>
+          </defs>
+          <circle cx="60" cy="190" r="80" fill="#9CB08A" opacity="0.55"/>
+          <circle cx="630" cy="170" r="90" fill="#9CB08A" opacity="0.5"/>
+          <circle cx="650" cy="280" r="60" fill="#7F9870" opacity="0.55"/>
+          <rect x="0" y="360" width="680" height="40" fill="#D6CCBF"/>
+          <polygon points="140,130 520,130 562,214 98,214" fill="url(#seam)"/>
+          <rect x="452" y="96" width="7" height="36" fill="#2F3130"/>
+          <rect x="120" y="212" width="420" height="148" fill="url(#batten)"/>
+          <polygon points="104,240 420,240 420,250 92,258" fill="#2F3130"/>
+          <rect x="100" y="256" width="320" height="9" fill="#6B4A32"/>
+          <rect x="104" y="264" width="10" height="96" fill="#6B4A32"/>
+          <rect x="256" y="264" width="10" height="96" fill="#6B4A32"/>
+          <rect x="408" y="264" width="10" height="96" fill="#6B4A32"/>
+          <rect x="140" y="282" width="62" height="56" fill="#9FB4B6" stroke="#141513" stroke-width="5"/>
+          <rect x="300" y="282" width="62" height="56" fill="#9FB4B6" stroke="#141513" stroke-width="5"/>
+          <rect x="216" y="276" width="34" height="84" fill="#3A3C38"/>
+          <rect x="456" y="246" width="48" height="66" fill="#9FB4B6" stroke="#141513" stroke-width="5"/>
+          <rect x="560" y="300" width="70" height="60" fill="#B07A4F"/>
+          <path d="M560 312H630M560 324H630M560 336H630M560 348H630" stroke="#94643E" stroke-width="2"/>
+          <path d="M120 372H420" stroke="#B9B6AC" stroke-width="10" stroke-dasharray="14 6"/>
+        </svg>
+        <ul class="swatches" aria-label="Remodel materials palette">
+          {remodelSwatches.map(s => (
+            <li><span style={`background:${s.color}`}></span>{s.label}</li>
+          ))}
+        </ul>
+        <figcaption>Concept sketch and materials palette for the remodel.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Step 3 &middot; Reality</span>
+          <h2>Built the way it was drawn.</h2>
+        </div>
+        <div class="prose">
+          <p>The structure was rebuilt from the floor framing up. Then the shell, the porch, and the site went on exactly as planned: white siding, the dark roof, timber posts, black windows, a cedar gate, and a garden that now looks like it's always been there.</p>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="m-4"><Image src={hFraming} alt="Rebuilding floor framing inside the house." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /><figcaption>Structure rebuilt</figcaption></figure>
+        <figure class="m-8"><Image src={hFinished} alt="The finished house: white board-and-batten siding, a dark metal roof, and a covered front porch on timber posts." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /><figcaption>Finished</figcaption></figure>
+        <figure class="m-6"><Image src={hPorch} alt="The covered porch with chairs, cushions, and hanging flowers." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The porch, in use</figcaption></figure>
+        <figure class="m-6"><Image src={hGarden} alt="The garden and patio behind the finished house in full summer bloom." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Lived in</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASE STUDY 02: ADU ============ -->
+  <section class="section section--dark case-head" id="adu">
+    <div class="container">
+      <span class="eyebrow">Case study 02 &middot; New build &middot; In design</span>
+      <h2>The Studio ADU: a small home designed for the floodplain.</h2>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Step 1 &middot; The idea</span>
+          <h2>A quiet box in the trees.</h2>
+        </div>
+        <div class="prose">
+          <p>A 600 square foot, one-bedroom accessory dwelling unit for a lot in the Willamette Valley floodplain. The idea fits on one page:</p>
+          <ul>
+            <li><strong>Dark and quiet outside,</strong> with one warm cedar volume marking the way in.</li>
             <li><strong>Warm and bright inside:</strong> a Douglas fir ceiling, white walls, windows that frame the canopy.</li>
             <li><strong>The floodplain handled from day one:</strong> the living floor lifted over a usable studio level, instead of fighting the site.</li>
           </ul>
-          <p>Those choices, a materials palette, and a first look at cost are where every project starts.</p>
         </div>
       </div>
 
@@ -74,8 +197,8 @@ const swatches = [
           <path d="M540 268L624 380" stroke="#2A2118" stroke-width="5"/>
           <path d="M540 236L624 348M624 348V380" stroke="#2A2118" stroke-width="2.5"/>
         </svg>
-        <ul class="swatches" aria-label="Materials palette">
-          {swatches.map(s => (
+        <ul class="swatches" aria-label="ADU materials palette">
+          {aduSwatches.map(s => (
             <li><span style={`background:${s.color}`}></span>{s.label}</li>
           ))}
         </ul>
@@ -88,15 +211,14 @@ const swatches = [
     <div class="container">
       <div class="split">
         <div>
-          <span class="eyebrow">Stage II &middot; The model</span>
+          <span class="eyebrow">Step 2 &middot; The model</span>
           <h2>Picture it, then stand inside it.</h2>
         </div>
         <div class="prose">
-          <p>Next the concept becomes something you can actually see. Visualizations like these show the look, the light, and the feel of the place at different times of day.</p>
-          <p>Then we build an accurate 3D model, from a scan of your home or site, that you can walk through in virtual reality at true scale. You'll know how high the ceiling feels and what you see from the kitchen sink before anyone orders lumber. Every change is tested in the model and priced as total project cost, so the design and the budget move together.</p>
+          <p>Next the concept becomes something you can see: the look, the light, and the feel of the place at different times of day.</p>
+          <p>From there we build an accurate 3D model you can walk through in virtual reality at true scale. You'll know how high the ceiling feels and what you see from the kitchen before anyone orders lumber.</p>
         </div>
       </div>
-
       <div class="mosaic">
         <figure class="m-12"><Image src={rApproach} alt="Concept rendering of the ADU by day: a dark shingle upper floor with a cedar stair volume over a light grey studio level, among Douglas firs." widths={[800, 1400, 2000]} sizes="(max-width: 960px) 100vw, 1240px" loading="lazy" /><figcaption>The approach</figcaption></figure>
         <figure class="m-6"><Image src={rDusk} alt="Concept rendering at dusk, warm light glowing through the windows and the studio below." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Dusk from the garden</figcaption></figure>
@@ -110,21 +232,75 @@ const swatches = [
     <div class="container">
       <div class="split">
         <div>
-          <span class="eyebrow">Stage III &middot; Reality</span>
-          <h2>Then we build it, on the same ground.</h2>
+          <span class="eyebrow">Step 3 &middot; Plan &amp; price</span>
+          <h2>Every room laid out. Every option priced.</h2>
         </div>
         <div class="prose">
-          <p>This is the lot the ADU is planned for. The existing 1940s house there was an ACRE project: we opened it up, extended the foundation, rebuilt the structure inside, and finished it as a bright, durable home with a garden to match.</p>
-          <p>It went through the same steps: decide what matters, see it, price it, build it. The ADU is the next chapter on the same lot.</p>
+          <p>The plan puts a full kitchen, living room, bedroom, and a curbless bath inside 600 square feet, with wide doors and no thresholds so it works at any age.</p>
+          <p>The site sets the big choice. Version A lifts the living floor over a flood-vented studio. Version B, if the flood elevation allows, sits on a single level just above grade with a gentle ramp. Each version is priced as total project cost, so the decision is made with real numbers, not guesses.</p>
         </div>
       </div>
 
-      <div class="mosaic">
-        <figure class="m-6"><Image src={hBefore} alt="The original house opened up, with new foundation forms set for the extension." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Opened up, foundation extended</figcaption></figure>
-        <figure class="m-6"><Image src={hFraming} alt="Rebuilding floor framing inside the house." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Structure rebuilt</figcaption></figure>
-        <figure class="m-6"><Image src={hFinished} alt="The finished house: white board-and-batten siding, a dark metal roof, and a covered front porch." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Finished</figcaption></figure>
-        <figure class="m-6"><Image src={hGarden} alt="The garden and patio behind the finished house, in full summer bloom." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Lived in</figcaption></figure>
+      <div class="plan-pair">
+        <figure class="idea-board">
+          <svg viewBox="0 0 560 360" role="img" aria-label="Floor plan, 20 by 30 feet: open kitchen, living and dining on the left; bedroom front right; curbless bath and laundry back right; entry through the cedar volume on the right">
+            <rect x="60" y="30" width="420" height="280" fill="#FBF8F3" stroke="#2A2118" stroke-width="6"/>
+            <path d="M312 30V310M312 184H480M424 184V310" stroke="#2A2118" stroke-width="3"/>
+            <rect x="72" y="42" width="196" height="26" fill="#E8E0D4" stroke="#8D8A80"/>
+            <rect x="140" y="110" width="110" height="34" fill="#E8E0D4" stroke="#8D8A80"/>
+            <circle cx="96" cy="250" r="14" fill="#33362F"/>
+            <rect x="324" y="200" width="56" height="56" fill="#2F5E5A" opacity="0.85"/>
+            <rect x="384" y="42" width="84" height="104" fill="#EFE9DD" stroke="#8D8A80"/>
+            <path d="M100 310H200M232 310H292M340 310H400M60 120V220M370 30H450" stroke="#9FB4B6" stroke-width="8"/>
+            <rect x="480" y="200" width="56" height="110" fill="#A9663F" opacity="0.85"/>
+            <path d="M480 236V274" stroke="#FBF8F3" stroke-width="7"/>
+            <g font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#2A2118">
+              <text x="110" y="60">Kitchen</text>
+              <text x="160" y="132">Island</text>
+              <text x="140" y="214" font-weight="700">Living / dining</text>
+              <text x="140" y="232" fill="#6E5E55">18 × 20 ft</text>
+              <text x="330" y="100" font-weight="700">Bedroom</text>
+              <text x="330" y="118" fill="#6E5E55">12 × 11 ft</text>
+              <text x="384" y="232" font-weight="700">Bath</text>
+              <text x="432" y="252" font-size="11" fill="#6E5E55">W/D</text>
+              <text x="484" y="332" font-size="11" fill="#6E5E55">Entry</text>
+            </g>
+          </svg>
+          <figcaption>Living-level plan · 20 × 30 ft · 600 sq ft · 1 bed, 1 bath.</figcaption>
+        </figure>
+        <figure class="idea-board">
+          <svg viewBox="0 0 320 360" role="img" aria-label="Two sections: A lifts the living floor above a flood-vented studio; B sets one level about 1.5 feet above graded fill with a ramp">
+            <g font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#6E5E55">
+              <rect x="0" y="160" width="320" height="8" fill="#D6CCBF"/>
+              <rect x="40" y="104" width="200" height="56" fill="#CFCBC0"/>
+              <rect x="40" y="96" width="200" height="8" fill="#8D8A80"/>
+              <polygon points="40,96 40,40 240,22 240,96" fill="#FBF8F3" stroke="#2A2118" stroke-width="3"/>
+              <path d="M0 124H320" stroke="#2F6FA8" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="276" y="118" fill="#2F6FA8">Flood</text>
+              <text x="50" y="142">Studio · vented</text>
+              <text x="96" y="72" fill="#2A2118" font-weight="700">Living</text>
+              <text x="0" y="190" fill="#2A2118" font-weight="700">A · Lifted</text>
+              <rect x="0" y="330" width="320" height="8" fill="#D6CCBF"/>
+              <polygon points="20,330 20,318 220,318 300,330" fill="#BDB9AE"/>
+              <rect x="30" y="310" width="190" height="8" fill="#8D8A80"/>
+              <polygon points="30,310 30,246 220,228 220,310" fill="#FBF8F3" stroke="#2A2118" stroke-width="3"/>
+              <path d="M0 316H320" stroke="#2F6FA8" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="84" y="280" fill="#2A2118" font-weight="700">Living</text>
+              <text x="228" y="306">Ramp</text>
+              <text x="0" y="356" fill="#2A2118" font-weight="700">B · Grounded</text>
+            </g>
+          </svg>
+          <figcaption>Two ways to meet the flood elevation.</figcaption>
+        </figure>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <span class="eyebrow">Step 4 &middot; Build</span>
+      <h2>Next on our list.</h2>
+      <p>The Studio ADU is moving through design and approvals now. When it breaks ground, this page will follow it from foundation to finished home, just like the remodel above.</p>
     </div>
   </section>
 
@@ -138,10 +314,19 @@ const swatches = [
 </BaseLayout>
 
 <style>
+  .case-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2.5rem; max-width: 760px; }
+  .case-nav__item { display: flex; flex-direction: column; gap: .25rem; padding: 1.25rem 1.5rem; border: 1px solid var(--rule); background: var(--paper); text-decoration: none; font-size: 1.25rem; color: var(--chocolate); transition: border-color .2s; }
+  .case-nav__item:hover { border-color: var(--brown); }
+  .case-nav__item span { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brown); }
+  .case-head { padding-block: clamp(3rem, 6vw, 5rem); scroll-margin-top: 80px; }
+  .case-head h2 { max-width: 26ch; margin: .5rem 0 0; }
   .idea-board { margin: 3rem 0 0; background: var(--paper); border: 1px solid var(--rule); padding: clamp(1rem, 3vw, 2rem); }
   .idea-board svg { width: 100%; height: auto; display: block; }
   .swatches { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
   .swatches li { display: flex; flex-direction: column; gap: .4rem; }
   .swatches span { display: block; height: 48px; border: 1px solid var(--rule); }
   .idea-board figcaption { margin-top: 1rem; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
+  .plan-pair { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; align-items: stretch; }
+  .plan-pair .idea-board { display: flex; flex-direction: column; justify-content: space-between; }
+  @media (max-width: 860px) { .plan-pair { grid-template-columns: 1fr; } }
 </style>
