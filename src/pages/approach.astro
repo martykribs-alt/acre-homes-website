@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import fWalls from '../assets/field/fiel-concrete-walls.jpg';
-import fStone from '../assets/field/fiel-stone-veneer.jpg';
-import fSod from '../assets/field/fiel-sod-crew.jpg';
-import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
+import iListen from '../assets/process-listen.jpg';
+import iScan from '../assets/process-scan.jpg';
+import iDesign from '../assets/process-design.jpg';
+import iBuild from '../assets/process-build.jpg';
+import iStay from '../assets/process-stay.jpg';
 ---
 <BaseLayout
   title="How It Works | ACRE"
@@ -24,6 +25,7 @@ import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
         <div>
           <span class="eyebrow">Step I &middot; Listen</span>
           <h2>Before anyone draws, we get clear on what matters.</h2>
+          <figure class="step-img"><Image src={iListen} alt="A homeowner couple and an ACRE builder talking at a kitchen table over a notebook, inspiration photos, and finish samples." widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 480px" loading="lazy" /></figure>
         </div>
         <div class="prose">
           <p>Our first real meeting is about you: how you live, what you want the house to do, and what you're willing to spend to get it. Together we work through:</p>
@@ -44,6 +46,7 @@ import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
         <div>
           <span class="eyebrow">Step II &middot; Scan &amp; model</span>
           <h2>Your home, in 3D, before anything changes.</h2>
+          <figure class="step-img"><Image src={iScan} alt="A homeowner in a VR headset exploring a 3D model of her living room while the builder shows the model on a tablet, a scanner on a tripod nearby." widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 480px" loading="lazy" /></figure>
         </div>
         <div class="prose">
           <p>We capture your existing home or site with 3D scanning and build an accurate digital model of it. Every design idea is tested in that model, and you can walk through it in virtual reality to see the space at true scale.</p>
@@ -60,6 +63,7 @@ import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
         <div>
           <span class="eyebrow">Step III &middot; Design &amp; price</span>
           <h2>A budget that grows up with the design.</h2>
+          <figure class="step-img"><Image src={iDesign} alt="Plans, a 3D model on a laptop, a one-page budget summary and material samples on a worktable as client and builder weigh a trade-off." widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 480px" loading="lazy" /></figure>
         </div>
         <div class="prose">
           <p>Design moves through three stages, and the project is priced at each one:</p>
@@ -75,16 +79,6 @@ import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <div class="mosaic" style="margin-top:0;">
-        <figure class="m-8"><Image src={fWalls} alt="Crew at tall cast-in-place concrete walls against a hillside cut." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /></figure>
-        <figure class="m-4"><Image src={fStone} alt="Split-face stone veneer going up on scaffolding in winter." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
-        <figure class="m-6"><Image src={fShaft} alt="Scaffolding inside a deep cast-in-place concrete shaft." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
-        <figure class="m-6"><Image src={fSod} alt="Landscape crew laying sod along a new paver walk." widths={[500, 900, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
-      </div>
-    </div>
-  </section>
 
   <section class="section">
     <div class="container">
@@ -92,6 +86,7 @@ import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
         <div>
           <span class="eyebrow">Step IV &middot; Build</span>
           <h2>Open books, daily supervision, and no silence.</h2>
+          <figure class="step-img"><Image src={iBuild} alt="A homeowner and the site lead reviewing a weekly progress update on a tablet in a tidy remodel, with a finish mockup panel beside them." widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 480px" loading="lazy" /></figure>
         </div>
         <div class="prose">
           <p>We build on a cost-plus basis with open books. You pay what the work actually costs plus our stated fee, and you can see every number.</p>
@@ -113,6 +108,7 @@ import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
         <div>
           <span class="eyebrow">Step V &middot; Stay</span>
           <h2>The relationship doesn't end at the walkthrough.</h2>
+          <figure class="step-img"><Image src={iStay} alt="The builder handing a homeowner couple the keys and a home manual at the front door of their finished home." widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 480px" loading="lazy" /></figure>
         </div>
         <div class="prose">
           <p>We work the punch list to completion and hand over every warranty, manual, and system with a walkthrough. After move-in, we still answer the phone.</p>
@@ -141,3 +137,8 @@ import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .step-img { margin: 2rem 0 0; }
+  .step-img img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+</style>
