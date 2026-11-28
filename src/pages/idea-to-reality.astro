@@ -8,8 +8,14 @@ import hDemo from '../assets/oregon-house-demolition-debris.jpeg';
 import hBefore from '../assets/oregon-house-foundation-extension.jpeg';
 import hFraming from '../assets/oregon-interior-framing-surgery.jpeg';
 import hFinished from '../assets/oregon-house-finished-exterior.jpeg';
-import hPorch from '../assets/oregon-house-patio-detail.jpeg';
 import hGarden from '../assets/oregon-house-after-landscaped.jpeg';
+import mExterior from '../assets/remodel/render-exterior.jpg';
+import mLiving from '../assets/remodel/render-living.jpg';
+import mKitchen from '../assets/remodel/render-kitchen.jpg';
+import mDining from '../assets/remodel/render-dining.jpg';
+import pLiving from '../assets/remodel/photo-living.jpg';
+import pKitchen from '../assets/remodel/photo-kitchen.jpg';
+import pDining from '../assets/remodel/photo-dining.jpg';
 
 const remodelSwatches = [
   { color: '#F4F3EE', label: 'White board-and-batten' },
@@ -127,21 +133,45 @@ const aduSwatches = [
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Step 3 &middot; The model</span>
+          <h2>Walk through it before the first wall comes down.</h2>
+        </div>
+        <div class="prose">
+          <p>The concept became renderings and a model the owner could walk through: the new porch from the street, the vaulted great room with its exposed fir rafters, the kitchen under the big gable window, and the dining room opening to the garden.</p>
+          <p>Seeing the rooms first settled the important questions early: how tall the ceiling should feel, where the wood stove sits, how much glass the kitchen wall gets, and which finishes carry through the house. Each choice was priced before it was built.</p>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="m-6"><Image src={mExterior} alt="Rendering of the remodeled house: white board-and-batten siding, charcoal metal roof, deep porch on timber posts, paver walk." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The street view</figcaption></figure>
+        <figure class="m-6"><Image src={mLiving} alt="Rendering of the vaulted great room with exposed fir rafters, a black wood stove on a tiled hearth, and oak shelving." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The great room</figcaption></figure>
+        <figure class="m-6"><Image src={mKitchen} alt="Rendering of the kitchen under a large black-framed gable window, oak cabinets, zellige tile, and terracotta floor." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The kitchen</figcaption></figure>
+        <figure class="m-6"><Image src={mDining} alt="Rendering of the dining room with a wide black sliding door to the garden, a wood table, and terracotta tile." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The dining room</figcaption></figure>
+      </div>
+      <p class="credit">Concept renderings, illustrative.</p>
+    </div>
+  </section>
+
   <section class="section section--stone">
     <div class="container">
       <div class="split">
         <div>
-          <span class="eyebrow">Step 3 &middot; Reality</span>
+          <span class="eyebrow">Step 4 &middot; Reality</span>
           <h2>Built the way it was drawn.</h2>
         </div>
         <div class="prose">
-          <p>The structure was rebuilt from the floor framing up. Then the shell, the porch, and the site went on exactly as planned: white siding, the dark roof, timber posts, black windows, a cedar gate, and a garden that now looks like it's always been there.</p>
+          <p>The structure was rebuilt from the floor framing up. Then the shell, the rooms, and the site went on as planned: white siding and a dark roof outside; fir rafters, the wood stove, the gable window, and terracotta floors inside; and a garden that now looks like it's always been there.</p>
         </div>
       </div>
       <div class="mosaic">
         <figure class="m-4"><Image src={hFraming} alt="Rebuilding floor framing inside the house." widths={[500, 800]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /><figcaption>Structure rebuilt</figcaption></figure>
         <figure class="m-8"><Image src={hFinished} alt="The finished house: white board-and-batten siding, a dark metal roof, and a covered front porch on timber posts." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" /><figcaption>Finished</figcaption></figure>
-        <figure class="m-6"><Image src={hPorch} alt="The covered porch with chairs, cushions, and hanging flowers." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The porch, in use</figcaption></figure>
+        <figure class="m-6"><Image src={pLiving} alt="The finished great room: exposed fir rafters, sage sectional, wood stove, and the kitchen beyond." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The great room</figcaption></figure>
+        <figure class="m-6"><Image src={pKitchen} alt="The finished kitchen under the gable window, oak cabinets and terracotta tile floor." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The kitchen</figcaption></figure>
+        <figure class="m-6"><Image src={pDining} alt="The finished dining room with a black sliding door opening to the patio and garden." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>The dining room</figcaption></figure>
         <figure class="m-6"><Image src={hGarden} alt="The garden and patio behind the finished house in full summer bloom." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 620px" loading="lazy" /><figcaption>Lived in</figcaption></figure>
       </div>
     </div>
