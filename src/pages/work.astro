@@ -5,7 +5,6 @@
 // Images marked conceptual are AI illustrations; all others are real project photographs.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import portrait from '../assets/marty-kribs-headshot.jpg';
 import craft from '../assets/field/fiel-stone-veneer.jpg';
 import vaTeam from '../assets/hp003/va-005-team.jpg';
 import vaOwner from '../assets/hp003/va-009-selections.jpg';
@@ -46,7 +45,7 @@ const record = [
 >
   <!-- Hero: the experience behind ACRE -->
   <section class="ex-hero">
-    <div class="container ex-hero__grid">
+    <div class="container ex-hero__grid ex-hero__grid--solo">
       <div class="ex-hero__text">
         <span class="eyebrow">The experience behind ACRE</span>
         <h1>40 years of learning. Applied to your project.</h1>
@@ -57,9 +56,6 @@ const record = [
         <p class="ex-hero__close">What I've learned over a lifetime in construction is what I bring to your project.</p>
         <p class="sig">Marty Kribs</p>
       </div>
-      <figure class="ex-hero__portrait">
-        <Image src={portrait} alt="Marty Kribs outdoors in autumn, wearing glasses and a dark sweater." widths={[400, 700, 1024]} sizes="(max-width: 960px) 80vw, 440px" loading="eager" fetchpriority="high" />
-      </figure>
     </div>
   </section>
 
@@ -209,8 +205,7 @@ const record = [
   .ex-hero__text p { max-width: 38rem; }
   .ex-hero__close { font-style: italic; color: var(--chocolate); font-size: 1.15rem; }
   .sig { font-family: var(--font-sans); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); }
-  .ex-hero__portrait { margin: 0; }
-  .ex-hero__portrait img { width: 100%; height: auto; display: block; }
+  .ex-hero__grid--solo { grid-template-columns: minmax(0, 46rem); }
   .ex-h2 { max-width: 26ch; margin-bottom: 2.5rem; }
 
   .chapters { display: flex; flex-direction: column; gap: clamp(3rem, 6vw, 5rem); }
@@ -259,7 +254,6 @@ const record = [
 
   @media (max-width: 960px) {
     .ex-hero__grid { grid-template-columns: 1fr; }
-    .ex-hero__portrait { max-width: 420px; order: -1; }
     .chapter, .case { grid-template-columns: 1fr; }
     .chapter--flip .chapter__img, .case--flip .case__gallery { order: 0; }
     .themes { grid-template-columns: 1fr; }
