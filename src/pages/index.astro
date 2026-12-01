@@ -1,136 +1,236 @@
 ---
+// Homepage: HP-003 integrated narrative (Creative Artifact Library), preview revision.
+// Visuals VA-001 to VA-013 are conceptual AI illustrations, labeled on the page.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import hero from '../assets/work/avr-residence-dusk.jpg';
-import seeIt from '../assets/home-see-it.jpg';
-import budget from '../assets/home-budget.jpg';
-import comms from '../assets/field/fiel-steel-fabrication.jpg';
+import va001 from '../assets/hp003/va-001-aspiration.jpg';
+import va002 from '../assets/hp003/va-002-model-to-reality.jpg';
+import va003 from '../assets/hp003/va-003-interior.jpg';
+import va004 from '../assets/hp003/va-004-craft.jpg';
+import va005 from '../assets/hp003/va-005-team.jpg';
+import va007 from '../assets/hp003/va-007-capture.jpg';
+import va008 from '../assets/hp003/va-008-walkthrough.jpg';
+import va009 from '../assets/hp003/va-009-selections.jpg';
+import va010 from '../assets/hp003/va-010-documents.jpg';
+import va011 from '../assets/hp003/va-011-model.jpg';
+import va012 from '../assets/hp003/va-012-design.jpg';
+import va013 from '../assets/hp003/va-013-hub.jpg';
 import w1 from '../assets/contemporary/cont-fire-terrace.jpg';
 import w2 from '../assets/work/lundy-lower-level-living.jpg';
 import w3 from '../assets/work/cooper-dusk-exterior.jpg';
+
+const steps = [
+  { img: va007, title: 'Capture existing conditions', text: 'We scan the home or site as it stands, so design starts from what is really there.', alt: 'A technician walking an open timber-framed room with a handheld laser scanner while a point cloud of the room forms on screen.' },
+  { img: va011, title: 'Develop the digital model', text: 'The scan becomes an accurate model of the building and its systems.', alt: 'An owner and a builder at a desk studying a model that blends the scanned room with framing and mechanical runs.' },
+  { img: va012, title: 'Give the architect real ground to design on', text: 'Your architect designs from measured conditions instead of assumptions.', alt: 'An architect sketching a floor plan on a tablet beside a monitor showing a site scan, a design model and a rendered house.' },
+  { img: va008, title: 'Walk through it together', text: 'Owner, designer and builders walk the same rooms before anything is built.', alt: 'An owner, a designer and two builders at a table watching a large screen walkthrough of a timber great room.' },
+  { img: va009, title: 'Choose selections in context', text: 'Finishes and fixtures are chosen where you can see them in place.', alt: 'A homeowner touching stone and wood samples while a designer points to a rendered kitchen and its elevation drawing.' },
+  { img: va010, title: 'Coordinate the documents', text: 'Drawings, specifications and contract scope come from the same coordinated model.', alt: 'An owner and a builder reviewing a drawing set beside a monitor showing a framed model with mechanical systems.' },
+  { img: va002, title: 'Build it for real', text: 'The virtual building becomes the physical one, with the questions answered first.', alt: 'A house at dusk that is half wireframe model and half finished building, the model dissolving into the real porch and chimney.' },
+];
 ---
 <BaseLayout
   title="ACRE | Custom Homes & Remodels in the Willamette Valley"
-  description="ACRE builds custom homes and major remodels in Eugene, Corvallis, and the Willamette Valley. See your home in 3D before it's built, get a budget priced at every stage of design, and always know where your project stands."
+  description="ACRE builds custom homes and major remodels in Eugene, Corvallis and the Willamette Valley. Shared understanding, a coordinated digital model, and an owner who never has to manage the contractor."
 >
+  <!-- Hero: aspiration (HP-001 / HP-003) -->
   <section class="hero">
     <div class="hero__img">
-      <Image src={hero} alt="A home at dusk with warm light in every window." widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <Image src={va001} alt="A board-and-batten and stone home glowing at golden hour among grasses and boulders." widths={[800, 1200, 1536]} sizes="100vw" loading="eager" fetchpriority="high" />
     </div>
     <div class="container hero__content">
       <span class="eyebrow">Custom homes &amp; remodels &middot; Willamette Valley</span>
-      <h1>The home you pictured. The budget you were promised.</h1>
-      <p>Building or remodeling a home shouldn't feel like a leap of faith. ACRE is built around three things owners care about most: seeing exactly what they're getting, knowing what it will cost, and never having to wonder what's happening.</p>
+      <h1>What if building your home was as rewarding as living in it?</h1>
+      <p>We believe the experience of creating a home deserves as much attention as the home itself.</p>
       <div class="btn-row">
-        <a href="/book/" class="btn btn--light">Book a Call</a>
-        <a href="/contact/" class="btn btn--outline-light">Start a Conversation</a>
+        <a href="/contact/" class="btn btn--light">Let's explore your project</a>
+        <a href="/book/" class="btn btn--outline-light">Book a Call</a>
       </div>
     </div>
+    <span class="concept-tag concept-tag--hero">Conceptual illustration</span>
   </section>
 
+  <!-- 01: the interesting problem (RE-001) -->
   <section class="section">
     <div class="container">
       <div class="split">
         <div>
-          <span class="eyebrow">What owners actually worry about</span>
-          <h2>Most construction stress has nothing to do with construction.</h2>
+          <span class="eyebrow">01 &middot; What we learned</span>
+          <h2>The construction industry has an interesting problem.</h2>
         </div>
         <div>
-          <p class="lede">It comes from not knowing. Not knowing what it will really cost. Not knowing what's going on this week. Not knowing whether the finished room will match the one in your head.</p>
-          <p>Contractors tend to answer those worries with resumes and promises. We answer them with a process designed to make the not-knowing go away.</p>
+          <p class="lede">We analyzed negative customer reviews involving a select group of high quality builders. Research shows problems arise from how the projects were managed and communicated.</p>
         </div>
       </div>
-      <div class="worries">
-        <div class="worry"><span class="worry__q">&ldquo;Will it cost what they said?&rdquo;</span><span class="worry__a">A budget priced at every stage of design, before you commit to build.</span></div>
-        <div class="worry"><span class="worry__q">&ldquo;Will it look like I imagined?&rdquo;</span><span class="worry__a">A 3D model of your home you can walk through before anything is built.</span></div>
-        <div class="worry"><span class="worry__q">&ldquo;What's going on with my project?&rdquo;</span><span class="worry__a">One accountable person and regular updates, so you never have to chase anyone.</span></div>
-      </div>
+      <figure class="evidence" aria-labelledby="evidence-cap">
+        <div class="evidence__row">
+          <span class="evidence__label">Management and communication</span>
+          <span class="evidence__bar" style="--v:227"><span class="evidence__num">227</span></span>
+        </div>
+        <div class="evidence__row">
+          <span class="evidence__label">Craftsmanship</span>
+          <span class="evidence__bar evidence__bar--craft" style="--v:51"><span class="evidence__num">51</span></span>
+        </div>
+        <figcaption id="evidence-cap">
+          <strong>About four to one.</strong> Review mentions from 290 negative customer records across 67 high quality builders and remodelers, July 2026. The pattern points to communication and management being the primary source of friction.
+        </figcaption>
+      </figure>
+      <p class="pivot">What if we approached building a home with that knowledge from the very beginning?</p>
     </div>
   </section>
 
+  <!-- 02: people (ED-001, VC-002) -->
   <section class="section section--stone">
     <div class="container">
-      <div class="split split--even promise">
-        <figure class="promise__img"><Image src={seeIt} alt="A homeowner in a VR headset standing in her dated kitchen, exploring the new design while her husband watches the 3D model on a laptop." widths={[600, 1000, 1280]} sizes="(max-width: 960px) 100vw, 560px" loading="lazy" /></figure>
+      <div class="split split--even feature">
+        <figure class="feature__img concept"><Image src={va004} alt="A craftsman's hands fitting an oak mortise-and-tenon joint on a workbench." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 560px" loading="lazy" /><span class="concept-tag">Conceptual illustration</span></figure>
         <div>
-          <span class="eyebrow">01 &middot; See it before you build it</span>
-          <h2>Walk through your home before the first nail.</h2>
-          <p>We scan your existing home or site and build a detailed 3D model of the project. You can walk through it in virtual reality and stand in the kitchen, look out the window, and feel the height of the ceiling.</p>
-          <p>Move a wall, widen a window, try a different floor. In the model, a change costs nothing. In the framing, it costs a great deal. So the decisions get made where they're cheap, and the surprises get found before they're built.</p>
+          <span class="eyebrow">02 &middot; The people</span>
+          <h2>Give good people the opportunity to do great work.</h2>
+          <p>Construction brings together remarkably talented people. Architects, engineers, craftspeople and specialists who have spent years developing their expertise.</p>
+          <p>Yet on many projects, an extraordinary amount of their time and energy is consumed by things that have little to do with their talents.</p>
+          <p class="litany">Chasing information. Resolving misunderstandings. Waiting for decisions. Doing work that shouldn't have to be done twice.</p>
         </div>
+      </div>
+
+      <div class="capacity">
+        <h3 class="capacity__q">What if we gave that time back?</h3>
+        <figure class="capacity__fig" aria-labelledby="capacity-cap">
+          <div class="capacity__row">
+            <span class="capacity__name">A team working without shared understanding</span>
+            <div class="capacity__bar" role="img" aria-label="Most of the team's time goes to chasing information, resolving conflicts, rework and administration; a smaller share goes to creating value.">
+              <span class="seg seg--friction" style="flex:20">Chasing information</span>
+              <span class="seg seg--friction" style="flex:15">Resolving conflicts</span>
+              <span class="seg seg--friction" style="flex:15">Rework</span>
+              <span class="seg seg--admin" style="flex:15">Admin</span>
+              <span class="seg seg--value" style="flex:35">Creating value</span>
+            </div>
+          </div>
+          <div class="capacity__row">
+            <span class="capacity__name">The same team, working from the same understanding</span>
+            <div class="capacity__bar" role="img" aria-label="With friction removed, most of the same team's time goes to creating value, with a small share for coordination and administration.">
+              <span class="seg seg--admin" style="flex:12.5">Admin</span>
+              <span class="seg seg--coord" style="flex:12.5">Coordination</span>
+              <span class="seg seg--value" style="flex:75">Creating value</span>
+            </div>
+          </div>
+          <p class="capacity__legend"><span class="sw sw--friction"></span>Chasing information, conflicts, rework <span class="sw sw--admin"></span>Admin and coordination <span class="sw sw--value"></span>Creating value</p>
+          <figcaption id="capacity-cap">Conceptual illustration, not measured data. Same people, same hours; the difference is where the attention goes.</figcaption>
+        </figure>
+      </div>
+
+      <div class="split split--even feature feature--flip">
+        <div>
+          <p class="lede">Because great projects are the product of people doing their best work together.</p>
+          <p>Better communication doesn't replace skill, resources or careful execution. It gives skilled people the conditions to use them.</p>
+        </div>
+        <figure class="feature__img concept"><Image src={va005} alt="Owners, a builder, an architect and trades gathered around plans and material samples at a timber table." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 560px" loading="lazy" /><span class="concept-tag">Conceptual illustration</span></figure>
       </div>
     </div>
   </section>
 
+  <!-- 03: build it twice (VC-004, VA sequence) -->
   <section class="section">
     <div class="container">
-      <div class="split split--even promise promise--flip">
+      <p class="bridge">There is one thing worth doing twice.</p>
+      <div class="split">
         <div>
-          <span class="eyebrow">02 &middot; A budget you can count on</span>
-          <h2>Priced at every step so you stay in control of your project.</h2>
-          <p>Most budgets are a single number given before the design is done, then revised upward for the rest of the project. Ours tracks with the design.</p>
-          <ul class="ticks">
-            <li>We start by sorting your must-haves from your nice-to-haves and choosing a finish level, good, better, or best, for each part of the house.</li>
-            <li>We price the project at concept, at schematic design, and at design development. Every number is total project cost: construction, design, consultants, and fees.</li>
-            <li>You approve the design and the budget together, before construction begins.</li>
-            <li>Once we build, the books stay open. Every bid, invoice, and change is visible to you.</li>
+          <span class="eyebrow">03 &middot; A new possibility</span>
+          <h2>Build it twice. Once virtually.</h2>
+        </div>
+        <div>
+          <p>For much of our industry's history, construction conflicts were discovered during construction. Today, coordinated digital models can help us explore a building, understand its systems and resolve potential conflicts before installation.</p>
+          <p>The technology is remarkable. But what it means for you is even more interesting. You can experience the spaces, understand the decisions and participate in the development of your home with greater confidence.</p>
+        </div>
+      </div>
+      <ol class="journey">
+        {steps.map((s, i) => (
+          <li class="journey__step">
+            <figure class="concept"><Image src={s.img} alt={s.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 380px" loading="lazy" /><span class="concept-tag">Conceptual illustration</span></figure>
+            <span class="journey__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="hub">
+        <div class="hub__text">
+          <span class="journey__num">08</span>
+          <h3>One place for the whole conversation</h3>
+          <p>Throughout the project, ACRE coordinates the flow of information, written and visual, so the owner, architect, engineers, trades and suppliers all work from the same understanding from first meeting through project completion.</p>
+          <ul class="hub__list">
+            <li><strong>Visual:</strong> site and existing-condition scans, the 3D model and walkthroughs, selections and finishes, construction drawings.</li>
+            <li><strong>Written:</strong> contract and scope, schedule, budget and changes, RFIs and decisions, reports and tracking.</li>
           </ul>
         </div>
-        <figure class="promise__img"><Image src={budget} alt="A couple at their dining table reviewing a one-page budget by design stage while comparing finish samples." widths={[600, 1000, 1280]} sizes="(max-width: 960px) 100vw, 560px" loading="lazy" /></figure>
+        <figure class="hub__img concept"><Image src={va013} alt="Diagram titled ACRE: The Communication Hub. ACRE sits at the center connecting the owner, architect, engineer, preconstruction, construction team, trade partners and design and selections, above a single source of truth of visual records and written records." widths={[800, 1200, 1672]} sizes="(max-width: 960px) 100vw, 760px" loading="lazy" /><span class="concept-tag">Conceptual illustration</span></figure>
       </div>
     </div>
   </section>
 
+  <!-- 04: you shouldn't have to manage your contractor (CE-001) -->
   <section class="section section--stone">
     <div class="container">
-      <div class="split split--even promise">
-        <figure class="promise__img"><Image src={comms} alt="A craftsman fabricating steel on site." widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 560px" loading="lazy" /></figure>
+      <div class="split split--even feature">
         <div>
-          <span class="eyebrow">03 &middot; You'll never have to wonder</span>
-          <h2>Knowing where things stand is half of a good experience.</h2>
-          <p>Being told your car is three minutes away doesn't make it arrive any faster, but it makes the wait easy. Construction works the same way. Most frustration comes from silence, not from delays.</p>
-          <ul class="ticks">
-            <li>One person accountable from the first meeting to the final walkthrough.</li>
-            <li>A written update every week, with photos: what got done, what's next, decisions we need from you, and where the budget stands.</li>
-            <li>Questions answered the same business day.</li>
-            <li>Bad news delivered early and in person, along with options.</li>
-          </ul>
+          <span class="eyebrow">04 &middot; A better way to build</span>
+          <h2>You shouldn't have to manage your contractor.</h2>
+          <p>Construction generates enormous amounts of information: drawings, estimates, schedules, selections, purchase orders and thousands of decisions. Our responsibility is to manage that complexity, not transfer it to you.</p>
+          <p>We organize your involvement around decisions that matter, while keeping you informed about your investment and the progress of your home.</p>
         </div>
+        <figure class="report" aria-label="Illustrative owner report for a fictional project">
+          <div class="report__head">
+            <span class="report__tag">Illustrative example &middot; fictional project and figures</span>
+            <h3>Willamette Residence &middot; Owner brief</h3>
+          </div>
+          <dl class="report__grid">
+            <div><dt>Approved budget</dt><dd>$485,000</dd></div>
+            <div><dt>Current forecast</dt><dd>$482,500</dd></div>
+            <div><dt>Variance</dt><dd class="ok">$2,500 under</dd></div>
+            <div><dt>Schedule</dt><dd class="ok">On track</dd></div>
+            <div><dt>Design coordination</dt><dd>Reviewed this week</dd></div>
+            <div><dt>Your decisions due</dt><dd>2</dd></div>
+          </dl>
+          <div class="report__block">
+            <h4>Decisions we need from you</h4>
+            <ul>
+              <li>Confirm the kitchen window size, so the order can be placed.</li>
+              <li>Choose the exterior stain from the two samples on site.</li>
+            </ul>
+          </div>
+          <div class="report__block report__block--flag">
+            <h4>Exception</h4>
+            <p>Long-lead window delivery may affect sequencing. Your project manager is checking alternate suppliers and resequencing interior work so the crew stays productive.</p>
+          </div>
+          <div class="report__block">
+            <h4>Caught early, in design</h4>
+            <p>The program grew 180 sq ft at schematic design. The updated estimate showed the cost before drawings went further, while the choice was still inexpensive.</p>
+          </div>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="section section--dark" id="how">
-    <div class="container">
-      <span class="eyebrow">How it works</span>
-      <h2 style="max-width: 22ch;">Five steps from first conversation to keys in hand.</h2>
-      <div class="process process--5">
-        <div class="process__step"><div class="process__num">I</div><h3>Listen</h3><p>A conversation about how you live, what you want, what you need, and what it will realistically take. This happens before anyone draws a line.</p></div>
-        <div class="process__step"><div class="process__num">II</div><h3>Scan &amp; model</h3><p>We capture your home or site in 3D and build the model you'll walk through.</p></div>
-        <div class="process__step"><div class="process__num">III</div><h3>Design &amp; price</h3><p>Concept, schematic, and design development, each with an updated total project cost.</p></div>
-        <div class="process__step"><div class="process__num">IV</div><h3>Build</h3><p>The approved design and budget, built with daily supervision, open books, and weekly updates.</p></div>
-        <div class="process__step"><div class="process__num">V</div><h3>Stay</h3><p>A careful finish, a clear handoff of every system, and a builder who still answers the phone after move-in.</p></div>
-      </div>
-      <div class="btn-row"><a href="/approach/" class="btn btn--outline-light">The Process in Detail</a></div>
+  <!-- 05: the experience -->
+  <section class="section experience">
+    <div class="experience__img concept"><Image src={va003} alt="A sunlit living room with a stone fireplace and timber beams, opening through a dining room to a garden." widths={[800, 1200, 1536]} sizes="100vw" loading="lazy" /><span class="concept-tag">Conceptual illustration</span></div>
+    <div class="container narrow experience__text">
+      <span class="eyebrow">05 &middot; The experience</span>
+      <h2>More creativity. Less uncertainty.</h2>
+      <p>Imagine spending your time exploring architectural ideas, choosing beautiful materials and watching your vision become reality, rather than chasing information and worrying about what might go wrong.</p>
+      <p>That's the experience we're working to create at ACRE.</p>
     </div>
   </section>
 
+  <!-- Purpose (ratified cultural thesis) -->
+  <section class="section section--dark purpose">
+    <div class="container narrow">
+      <p class="purpose__line">We are not just trying to build a better construction company. We are trying to create a better environment in which to build.</p>
+    </div>
+  </section>
+
+  <!-- Real work (photographs of completed projects) -->
   <section class="section">
-    <div class="container">
-      <div class="split split--even">
-        <div>
-          <span class="eyebrow">Your design team, or ours</span>
-          <h2>Bring your architect. Or don't.</h2>
-        </div>
-        <div>
-          <p>If you already have an architect or interior designer, we'll work alongside them and price their design as it develops.</p>
-          <p>If you don't, we'll assemble the right team for the project from architects and designers we trust, and handle the modeling, pricing, and planning ourselves. Either way, you have one builder accountable for the whole thing.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--stone">
     <div class="container">
       <div class="split split--even">
         <div>
@@ -138,8 +238,8 @@ import w3 from '../assets/work/cooper-dusk-exterior.jpg';
           <h2>Forty years of building for people who notice everything.</h2>
         </div>
         <div>
-          <p>This process comes from four decades of building homes and resort properties for some of the most demanding owners in Aspen and Jackson Hole. On those jobs, a missed detail or a surprise invoice was never an option.</p>
-          <div class="btn-row" style="margin-top:1.25rem;"><a href="/work/" class="text-link">See the work</a>&nbsp;&nbsp;&nbsp;<a href="/about/" class="text-link">Meet Marty</a></div>
+          <p>This approach comes from four decades of building homes and resort properties for demanding owners in Aspen and Jackson Hole. Today ACRE builds custom homes and major remodels across the Willamette Valley.</p>
+          <div class="btn-row" style="margin-top:1.25rem;"><a href="/work/" class="text-link">See the work</a>&nbsp;&nbsp;&nbsp;<a href="/approach/" class="text-link">How it works</a>&nbsp;&nbsp;&nbsp;<a href="/about/" class="text-link">Meet Marty</a></div>
         </div>
       </div>
       <div class="mosaic">
@@ -147,38 +247,106 @@ import w3 from '../assets/work/cooper-dusk-exterior.jpg';
         <figure class="m-4"><Image src={w2} alt="A contemporary lower-level living room opening fully to a stone-walled courtyard with aspens." widths={[500, 800, 1240]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
         <figure class="m-4"><Image src={w3} alt="The Cooper Lane duplex in Philomath at sunset, white board-and-batten with cedar decks." widths={[500, 800, 1200]} sizes="(max-width: 960px) 100vw, 400px" loading="lazy" /></figure>
       </div>
+      <p class="muted real-note">Photographs of completed projects.</p>
     </div>
   </section>
 
+  <!-- CTA -->
   <section class="section section--dark">
     <div class="container" style="text-align:center; max-width: 46rem;">
       <span class="eyebrow">Start here</span>
-      <h2 style="margin: 0 auto 1rem;">Start with a conversation.</h2>
-      <p style="opacity:.88;">No pitch and no obligation. Just an honest conversation about your project, your priorities, and what it will realistically take. If we're not the right fit, we'll tell you, and point you toward someone who is.</p>
-      <div class="btn-row" style="justify-content:center;"><a href="/book/" class="btn btn--light">Book a Call</a><a href="/contact/" class="btn btn--outline-light">Start a Conversation</a><a href="tel:+15412865416" class="btn btn--outline-light">541.286.5416</a></div>
+      <h2 style="margin: 0 auto 1rem;">Let's explore your project.</h2>
+      <p style="opacity:.88;">An honest conversation about your project, your priorities and what it will realistically take. If we're not the right fit, we'll tell you.</p>
+      <div class="btn-row" style="justify-content:center;"><a href="/contact/" class="btn btn--light">Start a Conversation</a><a href="/book/" class="btn btn--outline-light">Book a Call</a><a href="tel:+15412865416" class="btn btn--outline-light">541.286.5416</a></div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .worries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin-top: 3.5rem; }
-  .worry { background: var(--paper); padding: 2rem 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
-  .worry__q { font-size: 1.45rem; line-height: 1.3; color: var(--chocolate-deep); font-style: italic; }
-  .worry__a { font-family: var(--font-sans); font-size: .92rem; line-height: 1.55; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
-  .promise { gap: clamp(2rem, 6vw, 5rem); }
-  .promise__img { margin: 0; }
-  .promise__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .ticks { list-style: none; padding: 0; margin: 1.25rem 0 0; }
-  .ticks li { position: relative; padding: .7rem 0 .7rem 1.75rem; border-top: 1px solid var(--rule); font-size: 1.02rem; }
-  .ticks li::before { content: ""; position: absolute; left: 0; top: 1.25rem; width: 12px; height: 1px; background: var(--brown); }
-  .process--5 { grid-template-columns: repeat(5, 1fr); }
-  .process--5 .process__step { padding-right: 1.25rem; }
-  .process--5 .process__step + .process__step { padding-left: 1.25rem; }
+  .hero { position: relative; }
+  .concept { position: relative; margin: 0; }
+  .concept-tag { position: absolute; right: .6rem; bottom: .6rem; font-family: var(--font-sans); font-size: .7rem; letter-spacing: .04em; color: #fff; background: rgba(34, 36, 31, .62); padding: .25rem .5rem; border-radius: 4px; pointer-events: none; }
+  .concept-tag--hero { right: 1rem; bottom: 1rem; z-index: 2; }
+
+  .evidence { margin: 3rem 0 0; padding: 2rem; background: var(--paper); border: 1px solid var(--rule); }
+  .evidence__row { display: grid; grid-template-columns: 14rem 1fr; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .evidence__label { font-family: var(--font-sans); font-size: .95rem; color: var(--chocolate); }
+  .evidence__bar { display: block; height: 2.4rem; width: calc(var(--v) / 227 * 100%); background: var(--brown); position: relative; min-width: 3rem; }
+  .evidence__bar--craft { background: var(--brown-soft); }
+  .evidence__num { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); color: #fff; font-family: var(--font-sans); font-weight: 600; }
+  .evidence figcaption { font-family: var(--font-sans); font-size: .88rem; color: var(--muted); margin-top: 1.25rem; max-width: 60ch; line-height: 1.55; }
+  .pivot { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-style: italic; color: var(--chocolate); margin: 3rem 0 0; max-width: 34ch; }
+
+  .feature { gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .feature + .capacity, .capacity + .feature { margin-top: clamp(3rem, 6vw, 5rem); }
+  .feature__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .litany { font-style: italic; color: var(--chocolate); border-left: 2px solid var(--brown); padding-left: 1rem; }
+
+  .capacity { margin-top: clamp(3rem, 6vw, 5rem); }
+  .capacity__q { font-size: clamp(1.7rem, 3.4vw, 2.5rem); color: var(--chocolate-deep); margin: 0 0 1.5rem; }
+  .capacity__fig { margin: 0; background: var(--paper); border: 1px solid var(--rule); padding: 1.75rem; }
+  .capacity__row { margin-bottom: 1.25rem; }
+  .capacity__name { display: block; font-family: var(--font-sans); font-size: .9rem; color: var(--chocolate); margin-bottom: .45rem; }
+  .capacity__bar { display: flex; height: 3rem; gap: 2px; }
+  .seg { display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--font-sans); font-size: .72rem; line-height: 1.1; padding: 0 .3rem; overflow: hidden; }
+  .seg--friction { background: #D8D6CD; color: #22241F; }
+  .seg--admin { background: #E9E4DA; color: #22241F; }
+  .seg--coord { background: #B98A6E; color: #fff; }
+  .seg--value { background: #A16C4D; color: #fff; font-weight: 600; }
+  .capacity__legend { display: none; font-family: var(--font-sans); font-size: .8rem; color: var(--chocolate); line-height: 1.9; }
+  .sw { display: inline-block; width: .8rem; height: .8rem; margin: 0 .3rem 0 .6rem; vertical-align: -1px; }
+  .sw:first-child { margin-left: 0; }
+  .sw--friction { background: #D8D6CD; } .sw--admin { background: #E9E4DA; border: 1px solid #D8D6CD; } .sw--value { background: #A16C4D; }
+  .capacity__fig figcaption { font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
+
+  .bridge { font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-style: italic; color: var(--brown); margin: 0 0 2.5rem; }
+  .journey { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; }
+  .journey__step img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .journey__num { display: block; font-family: var(--font-sans); font-size: .8rem; letter-spacing: .12em; color: var(--brown); margin: 1rem 0 .3rem; }
+  .journey__step h3 { font-size: 1.2rem; margin: 0 0 .4rem; color: var(--chocolate-deep); }
+  .journey__step p { margin: 0; font-size: .98rem; color: var(--ink); }
+  .hub { margin-top: 4rem; display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; border-top: 1px solid var(--rule); padding-top: 3rem; }
+  .hub h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--chocolate-deep); margin: 0 0 .75rem; }
+  .hub__list { padding-left: 1.1rem; font-size: .98rem; }
+  .hub__list li { margin-bottom: .5rem; }
+  .hub__img img { width: 100%; height: auto; display: block; }
+
+  .report { margin: 0; background: #fff; border: 1px solid var(--rule); box-shadow: 0 2px 8px rgba(34,36,31,.10); font-family: var(--font-sans); font-size: .92rem; }
+  .report__head { background: var(--chocolate); color: #fff; padding: 1rem 1.25rem; }
+  .report__tag { display: inline-block; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; background: #C08A3E; color: #22241F; padding: .15rem .45rem; border-radius: 3px; margin-bottom: .5rem; }
+  .report__head h3 { font-family: var(--font-sans); font-size: 1.05rem; color: #fff; margin: 0; }
+  .report__grid { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-bottom: 1px solid var(--rule); }
+  .report__grid div { padding: .85rem 1.25rem; border-right: 1px solid var(--rule); border-top: 1px solid var(--rule); }
+  .report__grid dt { color: var(--muted); font-size: .76rem; }
+  .report__grid dd { margin: .2rem 0 0; font-weight: 600; color: #22241F; }
+  .report__grid dd.ok { color: #5C7A52; }
+  .report__block { padding: .9rem 1.25rem; border-bottom: 1px solid var(--rule); }
+  .report__block:last-child { border-bottom: 0; }
+  .report__block h4 { font-family: var(--font-sans); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--chocolate); margin: 0 0 .4rem; }
+  .report__block ul { margin: 0; padding-left: 1.1rem; }
+  .report__block p { margin: 0; }
+  .report__block--flag { background: #F2F1EC; border-left: 3px solid #C08A3E; }
+
+  .experience { padding-top: 0; }
+  .experience__img img { width: 100%; height: clamp(320px, 55vw, 640px); object-fit: cover; display: block; }
+  .experience__text { padding-top: clamp(3rem, 6vw, 5rem); }
+  .purpose__line { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.35; text-align: center; margin: 0; }
+  .real-note { font-family: var(--font-sans); font-size: .8rem; margin-top: .75rem; }
+
+  .journey__step:last-child { grid-column: span 2; }
+  .journey__step:last-child h3 { font-size: 1.45rem; }
+  @media (max-width: 1100px) { .journey { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 960px) {
-    .worries { grid-template-columns: 1fr; }
-    .promise--flip > :first-child { order: 2; }
-    .process--5 { grid-template-columns: 1fr 1fr; }
-    .process--5 .process__step:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .feature--flip > :first-child { order: 2; }
+    .hub { grid-template-columns: 1fr; }
+    .report__grid { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 640px) { .process--5 { grid-template-columns: 1fr; } .process--5 .process__step { padding-left: 0 !important; border-left: 0 !important; } }
+  @media (max-width: 760px) {
+    .journey { grid-template-columns: 1fr; }
+    .journey__step:last-child { grid-column: auto; }
+    .evidence__row { grid-template-columns: 1fr; gap: .35rem; }
+    .seg { font-size: 0; }
+    .capacity__legend { display: block; }
+    .capacity__bar { height: 2rem; }
+  }
 </style>
