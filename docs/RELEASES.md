@@ -5,6 +5,8 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 | #17 | 04ff122 | 2 | Work page: EX-001 "40 Years of Learning" (career chapters, 3 Creek Ranch and Aspen Valley Ranch case studies, career record, Built by ACRE). Approved by Marty. Production deploy `6b0f0abb0feb36b6e017c599` |
+| 2026-12-01 | #16 | 2ee4da4 | 2 | Homepage: HP-003 integrated narrative with conceptual visuals VA-001..013. Approved by Marty |
 | 2026-12-01 | #14 | | 1 | Add CLAUDE.md operating card, this release log; rewrite README for the current site |
 | 2026-11-28 | #13 | ace81fa | n/a | Home page promise 02 heading: "Priced at every step so you stay in control of your project." Production deploy `6b0b93814448522ad24127f8` |
 | 2026-11-28 | #12 | e26cd4e | n/a | How It Works step IV heading: you in the conversation |
