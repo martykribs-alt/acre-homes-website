@@ -55,8 +55,10 @@ When unsure which lane applies, use Lane 2.
 git clone --depth 1 https://github.com/martykribs-alt/acre-homes-website
 npm install && npm run build          # must pass before any PR
 git -c push.negotiate=true push -u origin <branch>
-gh pr create --base main --head <branch> --title "..." --body "..."
-gh pr merge <PR#> --squash --delete-branch
+# gh's GraphQL commands (gh pr create / gh pr merge) are blocked in Claude sessions; use REST:
+gh api repos/martykribs-alt/acre-homes-website/pulls -f title='...' -f head='<branch>' -f base='main' -f body='...'
+gh api -X PUT repos/martykribs-alt/acre-homes-website/pulls/<PR#>/merge -f merge_method=squash
+gh api -X DELETE repos/martykribs-alt/acre-homes-website/git/refs/heads/<branch>
 ```
 
 The session needs GitHub access to this repository (attach it when the session starts). Previews and production status: Netlify MCP `get-project` on the site ID above.
