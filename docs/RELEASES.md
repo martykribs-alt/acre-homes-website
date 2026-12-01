@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 | #20 | | 1 | Work page: hero text spans full width in two columns, tighter spacing |
 | 2026-12-01 | #19 | | 1 | Work page: remove headshot from the hero (it duplicated the About page) |
 | 2026-12-01 | #17 | 04ff122 | 2 | Work page: EX-001 "40 Years of Learning" (career chapters, 3 Creek Ranch and Aspen Valley Ranch case studies, career record, Built by ACRE). Approved by Marty. Production deploy `6b0f0abb0feb36b6e017c599` |
 | 2026-12-01 | #16 | 2ee4da4 | 2 | Homepage: HP-003 integrated narrative with conceptual visuals VA-001..013. Approved by Marty |
