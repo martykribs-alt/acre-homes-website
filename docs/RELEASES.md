@@ -5,7 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
-| 2026-12-01 | (this PR) | | 1 | Add CLAUDE.md operating card, this release log; rewrite README for the current site |
+| 2026-12-01 | #14 | | 1 | Add CLAUDE.md operating card, this release log; rewrite README for the current site |
 | 2026-11-28 | #13 | ace81fa | n/a | Home page promise 02 heading: "Priced at every step so you stay in control of your project." Production deploy `6b0b93814448522ad24127f8` |
 | 2026-11-28 | #12 | e26cd4e | n/a | How It Works step IV heading: you in the conversation |
 | 2026-11-28 | #11 | 7409642 | n/a | Budget wording: tracks with the design |
