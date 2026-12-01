@@ -41,6 +41,22 @@ These look like the site but are superseded. Never build from or deploy them.
 
 When unsure which lane applies, use Lane 2.
 
+## Creative Artifact Library (Google Drive)
+
+Creative resources for briefs: retrieve by artifact ID when implementing an approved Notion brief.
+
+- Library: https://drive.google.com/drive/folders/1jH7z85e0G8iwe6EI8PeYjGP7uLKl0Hnk
+- Index and production guide (00): https://docs.google.com/document/d/1Px1V7DZosq18GFE8WbEmk6KsNQ6RNcyg0Bqkdwr9WFU/edit
+- ID prefixes: HP homepage concepts, ED editorial features, VC visual communication, ID interactive demonstrations, CE customer experience, RE research and evidence, CO commercial offerings. `08 — Visual Assets` holds cleared imagery only.
+
+How to use it:
+
+- Preserve each artifact's substance, emotional intent, visual storytelling and interactive concept. Layout can change; the idea can't be silently dropped.
+- Artifacts are resources, not templates, approvals or strategic constraints. Notion holds the approved brief and wins on copy. If an artifact and the brief disagree, raise it in the review packet.
+- Track status: exploratory, selected for preview, approved for release, published, superseded. Add revisions; never overwrite an artifact.
+- Conceptual figures stay labeled as conceptual. Evidence figures need their original source checked before release, not an AI summary of them.
+- Storing an artifact in the library does not authorize publishing it. Editorial work from the library is Lane 2.
+
 ## Content rules that apply to every change
 
 - Phone 541.286.5416 (`tel:+15412865416`), email marty@acre.homes, Oregon CCB #250993.
