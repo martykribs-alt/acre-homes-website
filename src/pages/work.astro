@@ -50,11 +50,13 @@ const record = [
         <span class="eyebrow">The experience behind ACRE</span>
         <h1>40 years of learning. Applied to your project.</h1>
         <p class="lede">Every construction project teaches you something.</p>
-        <p>Over four decades, I've had the opportunity to build homes, develop extraordinary properties, lead complex construction programs and work alongside remarkably talented people.</p>
-        <p>I've seen what makes projects succeed. I've also seen how even the most ambitious projects can struggle when people, information and decisions aren't aligned.</p>
-        <p>ACRE is the culmination of that experience.</p>
-        <p class="ex-hero__close">What I've learned over a lifetime in construction is what I bring to your project.</p>
-        <p class="sig">Marty Kribs</p>
+        <div class="ex-hero__body">
+          <p>Over four decades, I've had the opportunity to build homes, develop extraordinary properties, lead complex construction programs and work alongside remarkably talented people.</p>
+          <p>I've seen what makes projects succeed. I've also seen how even the most ambitious projects can struggle when people, information and decisions aren't aligned.</p>
+          <p>ACRE is the culmination of that experience.</p>
+          <p class="ex-hero__close">What I've learned over a lifetime in construction is what I bring to your project.</p>
+          <p class="sig">Marty Kribs</p>
+        </div>
       </div>
     </div>
   </section>
@@ -199,13 +201,15 @@ const record = [
 </BaseLayout>
 
 <style>
-  .ex-hero { padding: clamp(3rem, 7vw, 6rem) 0; background: var(--paper); }
+  .ex-hero { padding: clamp(2.25rem, 4.5vw, 3.75rem) 0; background: var(--paper); }
   .ex-hero__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .ex-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.08; margin: .5rem 0 1.5rem; color: var(--chocolate-deep); }
-  .ex-hero__text p { max-width: 38rem; }
+  .ex-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.08; margin: .5rem 0 1rem; color: var(--chocolate-deep); }
+  .ex-hero__text .lede { margin-bottom: 1.25rem; }
+  .ex-hero__body { columns: 2; column-gap: clamp(2rem, 5vw, 4rem); }
+  .ex-hero__body p { margin: 0 0 1rem; break-inside: avoid; }
   .ex-hero__close { font-style: italic; color: var(--chocolate); font-size: 1.15rem; }
   .sig { font-family: var(--font-sans); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); }
-  .ex-hero__grid--solo { grid-template-columns: minmax(0, 46rem); }
+  .ex-hero__grid--solo { grid-template-columns: 1fr; }
   .ex-h2 { max-width: 26ch; margin-bottom: 2.5rem; }
 
   .chapters { display: flex; flex-direction: column; gap: clamp(3rem, 6vw, 5rem); }
@@ -254,6 +258,7 @@ const record = [
 
   @media (max-width: 960px) {
     .ex-hero__grid { grid-template-columns: 1fr; }
+    .ex-hero__body { columns: 1; }
     .chapter, .case { grid-template-columns: 1fr; }
     .chapter--flip .chapter__img, .case--flip .case__gallery { order: 0; }
     .themes { grid-template-columns: 1fr; }
