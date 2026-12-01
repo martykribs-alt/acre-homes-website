@@ -1,97 +1,41 @@
 # acre.homes
 
-Static Astro site for **ACRE — Property Problem Specialists**. The consumer-facing brand layer of **Aspen Custom Ranch Enterprises, LLC** in the Mid-Willamette Valley.
+Website for **ACRE**, custom homes and major remodels in Eugene, Corvallis and the Willamette Valley. ACRE is the construction brand of **Aspen Custom Ranch Enterprises, LLC** (Oregon CCB #250993).
 
-Built to ship on Netlify. Designed to be edited by Marty without a build engineer in the room.
+Static Astro 4 site, hosted on Netlify. Merging to `main` publishes to https://acre.homes.
 
-## Stack
+- **How changes get made and released:** `CLAUDE.md`
+- **What has shipped, and how to roll it back:** `docs/RELEASES.md`
 
-- **[Astro 4](https://astro.build)** — static site generator, no client-side framework
-- **Vanilla CSS** with CSS variables — no Tailwind, no preprocessor, easy to edit
-- **Netlify** for hosting, form handling, DNS, and CI
-- **Netlify Forms** for the diagnostic-request lead capture (no backend)
-- **JSON-LD schema** on the homepage and SEO landing pages for rich-result eligibility
+## Pages
+
+| Page | File |
+| --- | --- |
+| Home | `src/pages/index.astro` |
+| Work | `src/pages/work.astro` |
+| Gallery | `src/pages/gallery.astro` |
+| How It Works | `src/pages/approach.astro` |
+| Idea to Reality | `src/pages/idea-to-reality.astro` |
+| About | `src/pages/about.astro` |
+| Contact (Netlify form `project-inquiry`) | `src/pages/contact.astro` |
+| Book a Call | `src/pages/book.astro` |
+| Thank you | `src/pages/thank-you.astro` |
+
+Header and footer: `src/components/`. Shared layout and structured data: `src/layouts/BaseLayout.astro`. Design tokens: `src/styles/`.
+
+Retired 2026 remediation-era pages (`/for-realtors/`, `/foundation-repair-corvallis/`, `/pre-listing-repairs/`) redirect to the home page via `netlify.toml`.
 
 ## Running locally
 
-You need Node 20 or higher. Install it from [nodejs.org](https://nodejs.org/) or with Homebrew (`brew install node@20`).
+Node 20 or later.
 
 ```bash
-cd acre-homes-website
 npm install
-npm run dev
+npm run dev       # http://localhost:4321
+npm run build     # produces ./dist, the same build Netlify runs
+npm run preview   # serves ./dist
 ```
 
-The dev server runs at `http://localhost:4321`. Edits to `.astro` files hot-reload.
+## Forms
 
-```bash
-npm run build       # produces ./dist
-npm run preview     # serves ./dist locally to sanity-check production output
-```
-
-## Deploying to Netlify
-
-1. Push this directory to a Git repo (GitHub, GitLab, or Bitbucket).
-2. In the [Netlify dashboard](https://app.netlify.com), choose **Add new site → Import an existing project**.
-3. Point it at the repo. Netlify auto-detects the `netlify.toml` and uses `npm run build` / `dist`.
-4. Add `acre.homes` as a custom domain in **Site Settings → Domain Management**. Netlify will walk you through the DNS records.
-5. Once DNS resolves and SSL provisions (~5 minutes), the new site is live.
-
-**Forms:** the contact form in `/contact/` uses Netlify Forms. Submissions appear in **Forms** in the Netlify dashboard. To get email notifications, set up form notifications in **Site Settings → Forms → Form notifications** with `marty@acre.homes` as the recipient.
-
-## Placeholders to fill in before launch
-
-Search the codebase for these tokens and replace with real values:
-
-| Token | Where | What to replace with |
-|---|---|---|
-| `541.000.0000` / `+15410000000` | Footer | Oregon-local phone number once acquired |
-| `/og-default.png` | BaseLayout | Add an Open Graph preview image (1200×630px) to `public/` |
-
-CCB# 250993 is already wired in across the site (footer, about page, homepage trust strip, pre-listing FAQ).
-
-You can grep remaining placeholders fast:
-
-```bash
-grep -rn '541\.000\.0000\|og-default' src/
-```
-
-## Editing content
-
-- **Homepage:** `src/pages/index.astro`
-- **About Marty:** `src/pages/about.astro`
-- **For Realtors:** `src/pages/for-realtors.astro`
-- **Contact / Same-Day Diagnostic:** `src/pages/contact.astro`
-- **SEO landing — Foundation Repair Corvallis:** `src/pages/foundation-repair-corvallis.astro`
-- **SEO landing — Pre-Listing Repairs:** `src/pages/pre-listing-repairs.astro`
-- **Header / Footer / Sticky CTA:** `src/components/`
-- **Design tokens (colors, fonts, spacing):** `src/styles/global.css` — change the values in `:root` and they propagate everywhere
-
-## What to ship in v2
-
-These were intentionally cut from v1 to ship fast. Add when you're ready:
-
-- Additional SEO landing pages: drainage, structural, mold/hazmat, hillside retaining walls, septic
-- Project gallery / case studies (need photos)
-- Owner's Rep dedicated page (currently rolled into homepage `/contact/?service=owners-rep` link)
-- General Contractor dedicated page (currently rolled into homepage `/contact/?service=gc` link)
-- A Buzzwood Village section — *or, more likely, a separate buzzwoodvillage.com property*
-- Calendly embed for self-serve diagnostic booking
-- Plausible or Fathom analytics
-
-## Brand notes
-
-- **acre.homes** = consumer-facing brand. The site you're looking at.
-- **acre-mgt.com** = ACRE Consulting (B2B fractional COO / AI ops for builders). Separate audience, separate URL, separate site. Do not cross-link from this site without thought.
-- **Aspen Custom Ranch Enterprises, LLC** = the legal entity that holds the contractor license and insurance. Appears in the footer and about page.
-- **MK Interiors + Grounds (martinkribs.com)** = retired. Set up a 301 redirect from `martinkribs.com` → `acre.homes` once you take down the Squarespace.
-
-## Repo discipline
-
-- Branch off `main` for content changes; merge via PR to keep a clean history.
-- Don't commit `.env` files or `node_modules` — `.gitignore` handles both.
-- Image assets: drop into `public/` and reference as `/filename.ext` from `.astro` files.
-
----
-
-Last updated: 2026-06-25
+Submissions to the contact form appear in Netlify under Forms for the `acre-homes` project. Email notifications to marty@acre.homes are configured in Netlify, not in this code.

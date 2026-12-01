@@ -1,0 +1,29 @@
+# acre.homes release log
+
+Newest first. Every merge to `main` publishes to https://acre.homes and gets a row here.
+Rollback: revert the PR on GitHub, or republish an earlier production deploy in Netlify (see `CLAUDE.md`).
+
+| Date (PT) | PR | Commit | Lane | Change |
+| --- | --- | --- | --- | --- |
+| 2026-12-01 | (this PR) | | 1 | Add CLAUDE.md operating card, this release log; rewrite README for the current site |
+| 2026-11-28 | #13 | ace81fa | n/a | Home page promise 02 heading: "Priced at every step so you stay in control of your project." Production deploy `6b0b93814448522ad24127f8` |
+| 2026-11-28 | #12 | e26cd4e | n/a | How It Works step IV heading: you in the conversation |
+| 2026-11-28 | #11 | 7409642 | n/a | Budget wording: tracks with the design |
+| 2026-11-28 | #10 | 3ceb2cf | n/a | Book a Call made a primary button (contact header, home hero and closing, thank-you) |
+| 2026-11-28 | #9 | b5d87e2 | n/a | Add Book a Call page (/book/) |
+| 2026-11-28 | #8 | a236918 | n/a | Phone number changed site-wide to 541.286.5416 |
+| 2026-11-28 | #7 | 9ec1e1c | n/a | Add Cooper Lane duplex to Work, Gallery and home page |
+| 2026-11-28 | #6 | 616e590 | n/a | Home page: Lundy lower-level living room in Behind the Promise |
+| 2026-11-28 | #5 | 773131d | n/a | Home page: new images for promises 01 and 02 |
+| 2026-11-28 | #4 | 73446a5 | n/a | Fix Studio ADU floor plan circulation |
+| 2026-11-28 | #3 | 187ed03 | n/a | How It Works: illustration for each step (AI-generated, process illustrations) |
+| 2026-11-28 | #2 | 2e5b2d7 | n/a | Remodel case study: remove interior photos pending reshoot |
+| 2026-11-28 | #1 | f54ea6c | n/a | Add Idea to Reality page (remodel and Studio ADU case studies) |
+| 2026-11-27 | direct | 4d389e1 | n/a | Home page reframed around customer experience; drop architect-exclusive positioning. First push of the rework to production |
+| 2026-11-26 | direct | 7bfa074 | n/a | Contemporary Aspen and Jackson log residences, 3CR panoramas, field photos; captions removed (pushed with 4d389e1) |
+| 2026-11-23 | direct | 6d3a5ff | n/a | Gallery page and 3 Creek Ranch portfolio (pushed with 4d389e1) |
+| 2026-11-23 | direct | d342ab7 | n/a | Reposition acre.homes as a GC for custom homes and remodels; retire repair pages with 301s (pushed with 4d389e1) |
+| 2026-06-25 | direct | 203a14b | n/a | Fix: remove broken sitemap integration |
+| 2026-06-25 | direct | e8be3cf | n/a | Initial site, "Property Problem Specialists" (retired) |
+
+Lanes did not exist before 2026-12-01, so earlier rows show n/a. On Nov 28, each PR was merged at Marty's request, which published it.
