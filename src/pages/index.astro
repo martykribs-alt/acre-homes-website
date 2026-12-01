@@ -163,7 +163,14 @@ const steps = [
             <li><strong>Written:</strong> contract and scope, schedule, budget and changes, RFIs and decisions, reports and tracking.</li>
           </ul>
         </div>
-        <figure class="hub__img concept"><Image src={va013} alt="Diagram titled ACRE: The Communication Hub. ACRE sits at the center connecting the owner, architect, engineer, preconstruction, construction team, trade partners and design and selections, above a single source of truth of visual records and written records." widths={[800, 1200, 1672]} sizes="(max-width: 960px) 100vw, 760px" loading="lazy" /><span class="concept-tag">Conceptual illustration</span></figure>
+        <figure class="hub__img concept">
+          <button type="button" class="hub__zoom" data-hub-open aria-label="Enlarge the communication hub diagram"><Image src={va013} alt="Diagram titled ACRE: The Communication Hub. ACRE sits at the center connecting the owner, architect, engineer, preconstruction, construction team, trade partners and design and selections, above a single source of truth of visual records and written records." widths={[800, 1200, 1672]} sizes="(max-width: 960px) 100vw, 760px" loading="lazy" /><span class="hub__hint" aria-hidden="true">Click to enlarge</span></button>
+          <span class="concept-tag">Conceptual illustration</span>
+        </figure>
+        <dialog class="hub-dialog" data-hub-dialog aria-label="Communication hub diagram, enlarged">
+          <button type="button" class="hub-dialog__close" data-hub-close aria-label="Close">&times;</button>
+          <Image src={va013} alt="Diagram titled ACRE: The Communication Hub. ACRE sits at the center connecting the owner, architect, engineer, preconstruction, construction team, trade partners and design and selections, above a single source of truth of visual records and written records." widths={[1672]} sizes="100vw" loading="lazy" />
+        </dialog>
       </div>
     </div>
   </section>
@@ -262,6 +269,13 @@ const steps = [
   </section>
 </BaseLayout>
 
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-hub-dialog]');
+  document.querySelector('[data-hub-open]')?.addEventListener('click', () => dlg?.showModal());
+  document.querySelector('[data-hub-close]')?.addEventListener('click', () => dlg?.close());
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>
+
 <style>
   .hero { position: relative; }
   .concept { position: relative; margin: 0; }
@@ -310,6 +324,13 @@ const steps = [
   .hub__list { padding-left: 1.1rem; font-size: .98rem; }
   .hub__list li { margin-bottom: .5rem; }
   .hub__img img { width: 100%; height: auto; display: block; }
+  .hub__zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; }
+  .hub__zoom:focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
+  .hub__hint { position: absolute; left: .6rem; bottom: .6rem; font-family: var(--font-sans); font-size: .7rem; letter-spacing: .04em; color: #fff; background: rgba(34, 36, 31, .62); padding: .25rem .5rem; border-radius: 4px; }
+  .hub-dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; }
+  .hub-dialog::backdrop { background: rgba(20, 16, 14, .88); }
+  .hub-dialog img { display: block; max-width: 96vw; max-height: 94vh; width: auto; height: auto; }
+  .hub-dialog__close { position: absolute; top: -2.6rem; right: 0; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: #fff; color: #22241F; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 
   .report { margin: 0; background: #fff; border: 1px solid var(--rule); box-shadow: 0 2px 8px rgba(34,36,31,.10); font-family: var(--font-sans); font-size: .92rem; }
   .report__head { background: var(--chocolate); color: #fff; padding: 1rem 1.25rem; }
