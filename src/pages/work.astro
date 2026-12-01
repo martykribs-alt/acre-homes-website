@@ -1,231 +1,269 @@
 ---
+// Work page: EX-001 "40 Years of Learning" (Creative Artifact Library), preview revision.
+// Facts reconciled to the SOQ at martinkribs.com/qualifications (retrieved 2026-12-01).
+// Career projects are Marty's personal experience in prior roles, not ACRE contracts.
+// Images marked conceptual are AI illustrations; all others are real project photographs.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-// Cooper Lane, Philomath
+import portrait from '../assets/marty-kribs-headshot.jpg';
+import craft from '../assets/field/fiel-stone-veneer.jpg';
+import vaTeam from '../assets/hp003/va-005-team.jpg';
+import vaOwner from '../assets/hp003/va-009-selections.jpg';
+import bigPicture from '../assets/gallery/3cr-clubhouse-panorama.jpg';
+import vaNext from '../assets/hp003/va-012-design.jpg';
+import cr1 from '../assets/gallery/3cr-great-room-tetons.jpg';
+import cr2 from '../assets/gallery/3cr-lodge-reflection.jpg';
+import cr3 from '../assets/gallery/3cr-course-valley.jpg';
+import avr1 from '../assets/work/avr-residence-dusk.jpg';
+import avr2 from '../assets/work/ranch-valley.jpg';
+import avr3 from '../assets/work/avr-great-room.jpg';
 import coDusk from '../assets/work/cooper-dusk-exterior.jpg';
 import co101k from '../assets/work/cooper-101-kitchen.jpg';
-import co101l from '../assets/work/cooper-101-living.jpg';
 import co103l from '../assets/work/cooper-103-living.jpg';
-import co103k from '../assets/work/cooper-103-kitchen.jpg';
-// Contemporary residence, Aspen
-import cFire from '../assets/contemporary/cont-fire-terrace.jpg';
-import cGreat from '../assets/contemporary/cont-great-room.jpg';
-import cLiving from '../assets/contemporary/cont-living-room.jpg';
-import cHearth from '../assets/contemporary/cont-skylit-hearth.jpg';
-import cPavilion from '../assets/contemporary/cont-glass-pavilion.jpg';
-import cEntry from '../assets/contemporary/cont-night-entry.jpg';
-// AVR
-import dusk from '../assets/work/avr-residence-dusk.jpg';
-import greatRoom from '../assets/work/avr-great-room.jpg';
-import entryCourt from '../assets/work/avr-entry-court.jpg';
-import terrace from '../assets/work/avr-terrace.jpg';
-import bath from '../assets/work/avr-bath.jpg';
-import familyRoom from '../assets/work/avr-family-room.jpg';
-import ranchMeadow from '../assets/work/ranch-meadow.jpg';
-import ranchHillside from '../assets/work/ranch-hillside.jpg';
-import ranchEntry from '../assets/work/ranch-entry.jpg';
-import ranchPorch from '../assets/work/ranch-porch.jpg';
-import ranchValley from '../assets/work/ranch-valley.jpg';
-// Log residence, Jackson Hole
-import lAerial from '../assets/log/log-aerial-dusk.jpg';
-import lHall from '../assets/log/log-great-hall.jpg';
-import lPatio from '../assets/log/log-patio-tetons.jpg';
-import lKitchen from '../assets/log/log-kitchen.jpg';
-import lHearth from '../assets/log/log-hearth.jpg';
-import lMeadow from '../assets/log/log-estate-meadow.jpg';
-import lDining from '../assets/log/log-dining.jpg';
-// 3 Creek Ranch
-import crPano from '../assets/gallery/3cr-clubhouse-panorama.jpg';
-import cr2 from '../assets/gallery/3cr-great-room-tetons.jpg';
-import cr3 from '../assets/gallery/3cr-terrace-firepit.jpg';
-import cr4 from '../assets/gallery/3cr-timber-pavilion.jpg';
-import cr5 from '../assets/gallery/3cr-dining-room.jpg';
-// Field
-import fShaft from '../assets/field/fiel-shaft-scaffold.jpg';
-import fWalls from '../assets/field/fiel-concrete-walls.jpg';
-import fStone from '../assets/field/fiel-stone-veneer.jpg';
-import fBoulder from '../assets/field/fiel-boulder-wall.jpg';
-import fSteel from '../assets/field/fiel-steel-fabrication.jpg';
-import fShot from '../assets/field/fiel-shotcrete-excavation.jpg';
-import fValley from '../assets/field/fiel-valley-site.jpg';
-import fFound from '../assets/field/fiel-hillside-foundation.jpg';
 
-const field = [
-  { src: fShaft, alt: 'Scaffolding inside a deep cast-in-place concrete shaft.' },
-  { src: fWalls, alt: 'Crew at tall cast-in-place concrete walls against a hillside cut.' },
-  { src: fStone, alt: 'Split-face stone veneer going up on scaffolding in winter.' },
-  { src: fSteel, alt: 'Craftsman fabricating a dark steel planter on site.' },
-  { src: fShot, alt: 'Excavator in a deep excavation with shotcrete-stabilized walls.' },
-  { src: fBoulder, alt: 'Excavator and crew setting a boulder retaining wall.' },
-  { src: fFound, alt: 'Stepped foundation walls and rebar on a cut hillside.' },
-  { src: fValley, alt: 'Ranch building site under construction in a mountain valley.' },
+const chapters = [
+  { n: '01', kicker: 'The craft', h: 'Learning how things are built.', p: 'Understanding materials, assemblies, construction methods and what it takes to execute work to a high standard.', img: craft, alt: 'Stone veneer going up on scaffolding in winter.', cap: 'Stone veneer in progress. Photo from my years running a site development company in Aspen.', concept: false },
+  { n: '02', kicker: 'The complexity', h: 'Learning how projects come together.', p: 'Managing increasingly complex construction programs, coordinating specialists and understanding the relationships between design, cost, schedule and execution.', img: vaTeam, alt: 'A project team of owners, designers and trades gathered around plans and samples.', cap: 'Conceptual illustration.', concept: true },
+  { n: '03', kicker: "The owner's perspective", h: 'Learning what really matters to the owner.', p: 'Working on the ownership side of projects, understanding investment objectives, risk, decision-making and long-term value.', img: vaOwner, alt: 'A homeowner weighing material samples with a designer beside a rendered kitchen.', cap: 'Conceptual illustration.', concept: true },
+  { n: '04', kicker: 'The big picture', h: 'Learning to lead entire project environments.', p: 'Integrating development, architecture, infrastructure, construction, landscape and operations across complex residential and resort properties.', img: bigPicture, alt: 'The 3 Creek Ranch clubhouse at dusk, reflected in a still pond below the mountains.', cap: '3 Creek Ranch, Jackson Hole, where I served as project director, 2003 to 2010.', concept: false },
+  { n: '05', kicker: 'The next frontier', h: 'Discovering better ways to build.', p: 'Combining hard-won construction expertise with advances in visualization, artificial intelligence and information management.', img: vaNext, alt: 'An architect sketching on a tablet beside a monitor showing a site scan becoming a design model.', cap: 'Conceptual illustration.', concept: true },
 ];
-const w6 = { widths: [500, 900, 1240], sizes: '(max-width: 960px) 100vw, 600px', loading: 'lazy' as const };
-const w4 = { widths: [500, 800], sizes: '(max-width: 960px) 100vw, 400px', loading: 'lazy' as const };
-const w8 = { widths: [600, 1000, 1400], sizes: '(max-width: 960px) 100vw, 800px', loading: 'lazy' as const };
-const w12 = { widths: [800, 1400, 2000], sizes: '(max-width: 1240px) 100vw, 1200px', loading: 'lazy' as const };
+
+const record = [
+  { years: '2022–2024', name: 'McLain Flats Ranch', place: 'Aspen, CO', role: "Owner's representative", scope: 'Project management and oversight of a ranch development', value: '$80M' },
+  { years: '2021–2022', name: 'Woody Creek Ranch', place: 'Aspen, CO', role: 'Development manager', scope: 'Planning and entitlement for a four-residence ranch; a three-year extension of vested rights; environmental enhancement', value: '$100M' },
+  { years: '2014–2021', name: 'Aspen Valley Ranch', place: 'Aspen, CO', role: 'Project and general manager', scope: '825-acre ranch; original infrastructure; ranch operations with about 25 staff', value: '$220M' },
+  { years: '2007–2010', name: 'Canyon Creek Ranch', place: 'Teton Valley, ID', role: 'Managing member, Western Heritage LLC', scope: 'Acquisition and entitlement of 395 units across 2,620 acres', value: '$40M' },
+  { years: '2003–2010', name: '3 Creek Ranch', place: 'Jackson, WY', role: 'Project director', scope: 'Resort and golf community: entitlements, zoning, construction and homeowners association', value: '$250M' },
+  { years: '2000–2003', name: 'Trestle Creek Inc.', place: 'Jackson, WY', role: 'President, construction management', scope: "Owner's representative and general contracting for custom homes, including a $10M log home", value: '' },
+  { years: '1999–2000', name: 'The Brenai Company', place: 'Jackson, WY', role: 'Vice president', scope: 'Development of luxury residences valued at $5M to $10M each', value: '' },
+  { years: '1998–1999', name: 'The Homes at Amangani', place: 'Jackson, WY', role: 'Project manager, Jacobsen Construction', scope: 'Model home and resort infrastructure', value: '$20M+' },
+];
 ---
 <BaseLayout
-  title="Work | ACRE"
-  description="Selected work: the Cooper Lane duplex in Philomath, Oregon, a contemporary Aspen residence, AVR residences and the Ranch House near Aspen, a log residence and 3 Creek Ranch in Jackson Hole, and the site work behind them."
+  title="Work | 40 Years of Learning | ACRE"
+  description="Four decades of building homes, developing ranch and resort properties and leading complex construction programs across the American West, now applied to custom homes and remodels in the Willamette Valley."
 >
-  <section class="page-head">
-    <div class="container">
-      <span class="eyebrow">Selected work</span>
-      <h1>Architect-designed homes, built as drawn.</h1>
-      <p class="lede">From a two-unit home in Philomath to resort and residential work in Aspen and Jackson Hole, each delivered to the standard its owners and design team expected.</p>
+  <!-- Hero: the experience behind ACRE -->
+  <section class="ex-hero">
+    <div class="container ex-hero__grid">
+      <div class="ex-hero__text">
+        <span class="eyebrow">The experience behind ACRE</span>
+        <h1>40 years of learning. Applied to your project.</h1>
+        <p class="lede">Every construction project teaches you something.</p>
+        <p>Over four decades, I've had the opportunity to build homes, develop extraordinary properties, lead complex construction programs and work alongside remarkably talented people.</p>
+        <p>I've seen what makes projects succeed. I've also seen how even the most ambitious projects can struggle when people, information and decisions aren't aligned.</p>
+        <p>ACRE is the culmination of that experience.</p>
+        <p class="ex-hero__close">What I've learned over a lifetime in construction is what I bring to your project.</p>
+        <p class="sig">Marty Kribs</p>
+      </div>
+      <figure class="ex-hero__portrait">
+        <Image src={portrait} alt="Marty Kribs outdoors in autumn, wearing glasses and a dark sweater." widths={[400, 700, 1024]} sizes="(max-width: 960px) 80vw, 440px" loading="eager" fetchpriority="high" />
+      </figure>
     </div>
   </section>
 
+  <!-- The career as an education -->
   <section class="section section--stone">
     <div class="container">
-      <div class="split split--even" style="margin-bottom: 1rem;">
-        <div>
-          <span class="eyebrow">Cooper Lane duplex &middot; Philomath, Oregon</span>
-          <h2>Two small homes, built right in the Willamette Valley.</h2>
-        </div>
-        <p>A board-and-batten duplex on a floodplain lot in Philomath: two light-filled, vaulted homes, each with its own cedar deck, lifted over a finished, flood-compliant ground level that works as a studio or workshop. Simple forms, durable materials, and careful finishes, from sage-and-walnut cabinetry to a waterfall granite island, at a scale most of our clients will recognize.</p>
-      </div>
-      <div class="mosaic">
-        <figure class="m-12"><Image src={coDusk} alt="Board-and-batten duplex at sunset with cedar decks, a glass studio door at ground level, and warm light in every window." widths={[800, 1200]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /></figure>
-        <figure class="m-6"><Image src={co101l} alt="Bright vaulted living room with tall black-framed windows and a slider to the deck." {...w6} /></figure>
-        <figure class="m-6"><Image src={co101k} alt="Kitchen with sage-green and walnut cabinetry, a waterfall granite island, and green pendant lights." {...w6} /></figure>
-        <figure class="m-8"><Image src={co103l} alt="Sunlit loft living area with a wide window onto willows and a walnut kitchen beyond." {...w8} /></figure>
-        <figure class="m-4"><Image src={co103k} alt="Compact walnut kitchen with a granite backsplash, brass pulls, and a window into the pines." {...w4} /></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="split split--even" style="margin-bottom: 1rem;">
-        <div>
-          <span class="eyebrow">Contemporary residence &middot; Aspen</span>
-          <h2>Glass, stone, and steel among the cottonwoods.</h2>
-        </div>
-        <p>A modern residence organized around courtyards and a skylit core. Full-height glazing, dark metal cladding, brick and stone walls, and linear fire features. The work demands precise coordination of structure, glass, concealed lighting and mechanical systems, with tolerances where every joint stays visible.</p>
-      </div>
-      <div class="mosaic">
-        <figure class="m-8"><Image src={cFire} alt="Contemporary residence at blue hour with a linear fire feature on a stone terrace." {...w8} /></figure>
-        <figure class="m-4"><Image src={cHearth} alt="Skylit brick wall with a long linear fireplace." {...w4} /></figure>
-        <figure class="m-6"><Image src={cGreat} alt="Open great room with wood ceiling, skylight, kitchen island and dining table." {...w6} /></figure>
-        <figure class="m-6"><Image src={cLiving} alt="Living room opening to a stone courtyard through full-height glass." {...w6} /></figure>
-        <figure class="m-4"><Image src={cEntry} alt="Entry court at night with stone walls, tall glazing and a fire feature." {...w4} /></figure>
-        <figure class="m-8"><Image src={cPavilion} alt="Glass pavilion above a planted terrace among autumn aspens." {...w8} /></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--stone">
-    <div class="container">
-      <div class="split split--even" style="margin-bottom: 1rem;">
-        <div>
-          <span class="eyebrow">AVR residences &middot; Aspen area</span>
-          <h2>Reclaimed timber, weathered copper, and walls of glass.</h2>
-        </div>
-        <p>A collection of custom residences on a private ranch community outside Aspen. Exposed timber trusses, full-height stone walls, and steel-framed glazing open to the valley, with millwork-grade carpentry and tight tolerances where stone, wood, and glass meet.</p>
-      </div>
-      <div class="mosaic">
-        <figure class="m-12"><Image src={dusk} alt="Mountain residence at dusk with reclaimed wood and weathered copper cladding, warm light in every window." {...w12} /></figure>
-        <figure class="m-4 m-tall"><Image src={greatRoom} alt="Double-height great room with timber trusses, stone fireplace wall, and ring chandelier." {...w4} /></figure>
-        <figure class="m-8"><Image src={terrace} alt="Outdoor terrace with curved seating and a cantilever umbrella overlooking pasture and mountains." {...w8} /></figure>
-        <figure class="m-6"><Image src={bath} alt="Corner soaking tub set against floor-to-ceiling windows overlooking ranch land." {...w6} /></figure>
-        <figure class="m-6"><Image src={familyRoom} alt="Family room with timber beam, custom shelving, and an open stair." {...w6} /></figure>
-        <figure class="m-12"><Image src={entryCourt} alt="Entry court with an allée of aspens and steel water channels leading to the front door." {...w12} /></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="split split--even" style="margin-bottom: 1rem;">
-        <div>
-          <span class="eyebrow">The Ranch House &middot; AVR</span>
-          <h2>Stone, heavy timber, and weathered steel in the meadow.</h2>
-        </div>
-        <p>A long, low residence of reclaimed logs and stone set across a broad meadow below the mountains. Stone masonry, hand-hewn timber, and rusted corrugated roofing give it the feel of a historic ranch, with the systems and finish of a modern estate inside and deep timber porches opening to the cottonwoods.</p>
-      </div>
-      <div class="mosaic">
-        <figure class="m-8"><Image src={ranchMeadow} alt="Long stone and timber ranch house with rusted roofs across a meadow beneath autumn mountains." {...w8} /></figure>
-        <figure class="m-4"><Image src={ranchHillside} alt="Stone and log wing of the ranch house beneath a hillside of autumn scrub oak." {...w4} /></figure>
-        <figure class="m-6"><Image src={ranchPorch} alt="Heavy-timber covered porch with a stone base beside a cottonwood grove." {...w6} /></figure>
-        <figure class="m-6"><Image src={ranchEntry} alt="Reclaimed log entry with rusted metal roof, stone base, aspens, and native plantings." {...w6} /></figure>
-        <figure class="m-12"><Image src={ranchValley} alt="Ranch buildings with rusted roofs tucked into trees below snow-dusted peaks." {...w12} /></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--stone">
-    <div class="container">
-      <div class="split split--even" style="margin-bottom: 1rem;">
-        <div>
-          <span class="eyebrow">Log residence &middot; Jackson Hole</span>
-          <h2>Hand-scribed log and stone below the Tetons.</h2>
-        </div>
-        <p>A large log estate set among aspens, ponds, and meadows facing the Teton range. Full-scribe log walls and trusses, massive stone chimneys, hand-built cabinetry and ironwork throughout, and outdoor living oriented to the mountains.</p>
-      </div>
-      <div class="mosaic">
-        <figure class="m-12"><Image src={lAerial} alt="Aerial view of a log estate in trees beside a creek at dusk." {...w12} /></figure>
-        <figure class="m-6"><Image src={lHall} alt="Two-story log great hall with a timber balcony and warm lighting." {...w6} /></figure>
-        <figure class="m-6"><Image src={lPatio} alt="Stone patio with a fire pit facing the Teton range." {...w6} /></figure>
-        <figure class="m-4"><Image src={lHearth} alt="Stone fireplace in a log-walled sitting room." {...w4} /></figure>
-        <figure class="m-8"><Image src={lMeadow} alt="Log and stone residence among aspens above a Jackson Hole valley." {...w8} /></figure>
-        <figure class="m-6"><Image src={lKitchen} alt="Log kitchen with a copper hood, timber posts and custom cabinetry." {...w6} /></figure>
-        <figure class="m-6"><Image src={lDining} alt="Dining room with an iron chandelier and carved wood hutch." {...w6} /></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="split split--even" style="margin-bottom: 1rem;">
-        <div>
-          <span class="eyebrow">3 Creek Ranch &middot; Jackson Hole, Wyoming</span>
-          <h2>A private resort community at the foot of the Tetons.</h2>
-        </div>
-        <div>
-          <p>A private club and residential community south of Jackson: a timber-and-stone clubhouse with great rooms framed on the Teton range, heavy-timber pavilions, outdoor living spaces, and the site and water infrastructure behind them.</p>
-          <p class="muted" style="font-size:1rem;">The golf course was recognized among the best new courses in the country by Travel + Leisure Golf and Golfweek.</p>
-        </div>
-      </div>
-      <div class="mosaic">
-        <figure class="m-12" style="aspect-ratio: 12 / 5;"><Image src={crPano} alt="Panorama of the timber and stone clubhouse at dusk beyond a pond." {...w12} /></figure>
-        <figure class="m-6"><Image src={cr2} alt="Great room with leather seating and tall timber-framed windows facing the Tetons." {...w6} /></figure>
-        <figure class="m-6"><Image src={cr3} alt="Stone terrace with a fire pit in front of a lit lodge at twilight." {...w6} /></figure>
-        <figure class="m-6"><Image src={cr4} alt="Heavy-timber pavilion with king-post trusses on stone piers." {...w6} /></figure>
-        <figure class="m-6"><Image src={cr5} alt="Dining room with stone fireplace, timber trusses, and candle chandeliers." {...w6} /></figure>
-      </div>
-      <div class="btn-row"><a href="/gallery/" class="btn btn--ghost">See the full gallery</a></div>
-    </div>
-  </section>
-
-  <section class="section section--stone">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="eyebrow">Below the finish</span>
-          <h2>The work no one photographs.</h2>
-        </div>
-        <div>
-          <p class="lede">Every beautiful mountain home starts with hard engineering: steep lots, rock cuts, water, and short building seasons.</p>
-          <p>Marty began in site development, owning and running his own site and landscape company in Aspen. That background is why the parts of a project hidden in the ground, the ones that decide whether the finished house performs for decades, get the same attention as the millwork.</p>
-        </div>
-      </div>
-      <div class="field">
-        {field.map(f => (
-          <figure>
-            <Image src={f.src} alt={f.alt} widths={[400, 700]} sizes="(max-width: 960px) 50vw, 300px" loading="lazy" />
-          </figure>
+      <span class="eyebrow">The career as an education</span>
+      <h2 class="ex-h2">Five things a career in construction taught me.</h2>
+      <div class="chapters">
+        {chapters.map((c, i) => (
+          <article class={`chapter ${i % 2 ? 'chapter--flip' : ''}`}>
+            <figure class="chapter__img">
+              <Image src={c.img} alt={c.alt} widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" />
+              {c.concept && <span class="concept-tag">Conceptual illustration</span>}
+              {!c.concept && <figcaption>{c.cap}</figcaption>}
+            </figure>
+            <div class="chapter__text">
+              <span class="chapter__num">{c.n} &middot; {c.kicker}</span>
+              <h3>{c.h}</h3>
+              <p>{c.p}</p>
+            </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
+  <!-- Selected career chapters -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Selected career chapters</span>
+      <h2 class="ex-h2">The projects are the evidence. The judgment is what you get.</h2>
+      <p class="note">The projects below come from my career in roles with owners, developers and builders. They were not ACRE contracts.</p>
+
+      <div class="themes">
+        <div><h3>Custom residential construction</h3><p>Craftsmanship and the realities of execution.</p></div>
+        <div><h3>Commercial construction management</h3><p>Organizational discipline and complex coordination.</p></div>
+        <div><h3>Development executive</h3><p>Entitlement, feasibility and investment alignment.</p></div>
+      </div>
+
+      <article class="case">
+        <div class="case__gallery">
+          <figure class="case__lead"><Image src={cr1} alt="The 3 Creek Ranch great room, timber and stone, with tall windows framing the Tetons." widths={[700, 1100, 1600]} sizes="(max-width: 960px) 100vw, 720px" loading="lazy" /></figure>
+          <figure><Image src={cr2} alt="A 3 Creek Ranch lodge reflected in a pond." widths={[400, 700]} sizes="(max-width: 960px) 50vw, 340px" loading="lazy" /></figure>
+          <figure><Image src={cr3} alt="The 3 Creek Ranch golf course in the valley." widths={[400, 700]} sizes="(max-width: 960px) 50vw, 340px" loading="lazy" /></figure>
+        </div>
+        <div class="case__text">
+          <span class="chapter__num">3 Creek Ranch &middot; Jackson Hole, Wyoming</span>
+          <h3>Project director, 2003 to 2010</h3>
+          <p>I handled development for a resort and golf community: entitlements, zoning, construction and the homeowners association, along with 45 additional housing units and 17 acres of lakes. The championship golf course was delivered on budget within a year and was ranked a top-ten new course worldwide in 2006.</p>
+          <div class="lesson">
+            <span class="lesson__label">What it taught me</span>
+            <p>The lowest price is not the same as the best value. At that level of design, protecting the architect's intent depends on the people who build it, so I learned to qualify a contractor's competence before awarding the work.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case case--flip">
+        <div class="case__gallery">
+          <figure class="case__lead"><Image src={avr1} alt="An Aspen Valley Ranch residence at dusk, timber and copper with warm windows." widths={[700, 1100, 1600]} sizes="(max-width: 960px) 100vw, 720px" loading="lazy" /></figure>
+          <figure><Image src={avr2} alt="Ranch buildings among trees in a mountain valley at Aspen Valley Ranch." widths={[400, 700]} sizes="(max-width: 960px) 50vw, 340px" loading="lazy" /></figure>
+          <figure><Image src={avr3} alt="A great room at Aspen Valley Ranch with reclaimed timber and large windows." widths={[400, 700]} sizes="(max-width: 960px) 50vw, 340px" loading="lazy" /></figure>
+        </div>
+        <div class="case__text">
+          <span class="chapter__num">Aspen Valley Ranch &middot; Aspen, Colorado</span>
+          <h3>Project and general manager, 2014 to 2021</h3>
+          <p>As project and general manager, I led a $220M program. It began with the ranch's original infrastructure: grading, roads, municipal-style water and irrigation, a fiber-optic network, a lake system and landscaping. It continued with running all operations of the 825-acre ranch, with about 25 staff across hospitality, building and livestock.</p>
+          <div class="lesson">
+            <span class="lesson__label">What it taught me</span>
+            <p>Building a property and then running it are different educations. Operating the ranch showed me what owners live with long after construction ends, and that changes the decisions I help owners make while there is still time to make them well.</p>
+          </div>
+        </div>
+      </article>
+
+      <details class="record">
+        <summary>The full career record <span>Roles, years and scope, verified against my statement of qualifications</span></summary>
+        <div class="record__wrap">
+          <table>
+            <thead><tr><th scope="col">Years</th><th scope="col">Project</th><th scope="col">My role</th><th scope="col">Scope</th><th scope="col">Project value</th></tr></thead>
+            <tbody>
+              {record.map(r => (
+                <tr><td>{r.years}</td><td><strong>{r.name}</strong><br /><span class="muted">{r.place}</span></td><td>{r.role}</td><td>{r.scope}</td><td>{r.value || '—'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="note">Project values are the total value of the projects in each role. Across my career, the projects I've worked on total about $750M across the American West. These figures describe my career experience, not ACRE revenue or contracts. Earlier: independent general contractor, 1993 to 1997. Education: Northern Arizona University.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Built by ACRE -->
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split split--even">
+        <div>
+          <span class="eyebrow">Built by ACRE</span>
+          <h2>The Cooper Lane duplex, Philomath.</h2>
+        </div>
+        <div>
+          <p>Developed and built by ACRE as part of Buzzwood Village, our 18-unit project in Philomath. It is where the lessons above become the way we work in the Willamette Valley.</p>
+          <div class="btn-row" style="margin-top:1rem;"><a href="/gallery/" class="text-link">See the full gallery</a></div>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="m-6"><Image src={coDusk} alt="The Cooper Lane duplex at sunset, white board-and-batten with cedar decks." widths={[600, 1000, 1200]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
+        <figure class="m-6"><Image src={co101k} alt="A bright kitchen in the Cooper Lane duplex." widths={[600, 1000]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" /></figure>
+        <figure class="m-12"><Image src={co103l} alt="The living room of the second Cooper Lane unit." widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- What experience means for you -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">What experience means for you</span>
+          <h2>You shouldn't have to learn construction the hard way.</h2>
+        </div>
+        <div>
+          <p class="lede">Understanding which questions to ask, which risks deserve attention, which details matter and when to challenge an assumption takes years of experience.</p>
+        </div>
+      </div>
+      <div class="knows">
+        <div><h3>Knowing what to look for.</h3><p>Recognizing potential problems while there is still time to do something about them.</p></div>
+        <div><h3>Knowing what good looks like.</h3><p>Selecting capable people, establishing appropriate standards and protecting the quality of the work.</p></div>
+        <div><h3>Knowing what matters.</h3><p>Helping owners navigate complex decisions without becoming overwhelmed by the construction process.</p></div>
+        <div><h3>Knowing what is possible.</h3><p>Applying decades of practical experience alongside the remarkable capabilities available to us today.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--dark">
-    <div class="container" style="text-align:center;">
-      <h2 style="max-width: 24ch; margin: 0 auto 1rem;">Have a project in design in the Willamette Valley?</h2>
-      <p style="opacity:.85; max-width: 38rem; margin: 0 auto;">We'd welcome the chance to review drawings, talk budget, and show you how we work.</p>
-      <div class="btn-row" style="justify-content:center;"><a href="/book/" class="btn btn--light">Book a Call</a><a href="/contact/" class="btn btn--outline-light">Start a Conversation</a></div>
+    <div class="container" style="text-align:center; max-width: 46rem;">
+      <p class="closing">Four decades of experience. The best of today's technology. A better way to build.</p>
+      <h2 style="margin: 0 auto 1rem;">Let's explore your project.</h2>
+      <div class="btn-row" style="justify-content:center;"><a href="/contact/" class="btn btn--light">Start a Conversation</a><a href="/book/" class="btn btn--outline-light">Book a Call</a><a href="tel:+15412865416" class="btn btn--outline-light">541.286.5416</a></div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .ex-hero { padding: clamp(3rem, 7vw, 6rem) 0; background: var(--paper); }
+  .ex-hero__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .ex-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.08; margin: .5rem 0 1.5rem; color: var(--chocolate-deep); }
+  .ex-hero__text p { max-width: 38rem; }
+  .ex-hero__close { font-style: italic; color: var(--chocolate); font-size: 1.15rem; }
+  .sig { font-family: var(--font-sans); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); }
+  .ex-hero__portrait { margin: 0; }
+  .ex-hero__portrait img { width: 100%; height: auto; display: block; }
+  .ex-h2 { max-width: 26ch; margin-bottom: 2.5rem; }
+
+  .chapters { display: flex; flex-direction: column; gap: clamp(3rem, 6vw, 5rem); }
+  .chapter { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .chapter--flip .chapter__img { order: 2; }
+  .chapter__img { position: relative; margin: 0; }
+  .chapter__img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+  .chapter__img figcaption { font-family: var(--font-sans); font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+  .chapter__num { display: block; font-family: var(--font-sans); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brown); margin-bottom: .5rem; }
+  .chapter h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--chocolate-deep); margin: 0 0 .75rem; }
+  .concept-tag { position: absolute; right: .6rem; bottom: .6rem; font-family: var(--font-sans); font-size: .7rem; letter-spacing: .04em; color: #fff; background: rgba(34, 36, 31, .62); padding: .25rem .5rem; border-radius: 4px; }
+
+  .note { font-family: var(--font-sans); font-size: .88rem; color: var(--muted); max-width: 62ch; }
+  .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin: 2rem 0 clamp(3rem, 6vw, 5rem); }
+  .themes > div { background: var(--paper); padding: 1.5rem; }
+  .themes h3 { font-size: 1.1rem; margin: 0 0 .4rem; color: var(--chocolate-deep); }
+  .themes p { margin: 0; font-size: .95rem; color: var(--muted); }
+
+  .case { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .case--flip .case__gallery { order: 2; }
+  .case__gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .case__gallery figure { margin: 0; }
+  .case__gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .case__lead { grid-column: span 2; }
+  .case__lead img { aspect-ratio: 16 / 10; }
+  .case h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); color: var(--chocolate-deep); margin: 0 0 1rem; }
+  .lesson { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--paper); border-left: 3px solid var(--brown); }
+  .lesson__label { display: block; font-family: var(--font-sans); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); margin-bottom: .4rem; }
+  .lesson p { margin: 0; font-style: italic; color: var(--chocolate); }
+
+  .record { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .record summary { cursor: pointer; padding: 1.25rem 0; font-size: 1.25rem; color: var(--chocolate-deep); list-style-position: outside; }
+  .record summary span { display: block; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); margin-top: .25rem; }
+  .record summary:focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
+  .record__wrap { overflow-x: auto; padding-bottom: 1.5rem; }
+  .record table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: .9rem; min-width: 640px; }
+  .record th { background: #A16C4D; color: #fff; text-align: left; padding: .6rem .75rem; font-weight: 600; }
+  .record td { padding: .7rem .75rem; border-bottom: 1px solid #D8D6CD; vertical-align: top; }
+  .record td:last-child, .record th:last-child { text-align: right; white-space: nowrap; color: #A16C4D; }
+  .record th:last-child { color: #fff; }
+
+  .knows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+  .knows h3 { font-size: 1.2rem; color: var(--chocolate-deep); margin: 0 0 .5rem; border-top: 2px solid var(--brown); padding-top: 1rem; }
+  .knows p { margin: 0; font-size: .98rem; }
+  .closing { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-style: italic; opacity: .9; margin: 0 0 1.5rem; }
+
+  @media (max-width: 960px) {
+    .ex-hero__grid { grid-template-columns: 1fr; }
+    .ex-hero__portrait { max-width: 420px; order: -1; }
+    .chapter, .case { grid-template-columns: 1fr; }
+    .chapter--flip .chapter__img, .case--flip .case__gallery { order: 0; }
+    .themes { grid-template-columns: 1fr; }
+    .knows { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) { .knows { grid-template-columns: 1fr; } }
+</style>
