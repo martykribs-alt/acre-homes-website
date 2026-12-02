@@ -71,7 +71,6 @@ const record = [
           <article class={`chapter ${i % 2 ? 'chapter--flip' : ''}`}>
             <figure class="chapter__img">
               <Image src={c.img} alt={c.alt} widths={[600, 1000, 1400]} sizes="(max-width: 960px) 100vw, 600px" loading="lazy" />
-              {c.concept && <span class="concept-tag">Conceptual illustration</span>}
               {!c.concept && <figcaption>{c.cap}</figcaption>}
             </figure>
             <div class="chapter__text">

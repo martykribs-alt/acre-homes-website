@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 | (this PR) | | 1 | Remove "Conceptual illustration" tags from images (home, Work); content rule updated |
 | 2026-12-01 | #22 | | 1 | Home page: communication hub diagram opens full screen on click |
 | 2026-12-01 | #21 | | 1 | Gallery intro: Jackson Hole to Aspen and the Pacific Northwest |
 | 2026-12-01 | #20 | | 1 | Work page: hero text spans full width in two columns, tighter spacing |

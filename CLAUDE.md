@@ -46,7 +46,7 @@ When unsure which lane applies, use Lane 2.
 - Phone 541.286.5416 (`tel:+15412865416`), email marty@acre.homes, Oregon CCB #250993.
 - Visualization is an ACRE service delivered through ACRE's own resources and qualified specialists. Never name CRAYDL or any other provider.
 - No blanket budget or schedule guarantees in new copy.
-- Label AI-generated or illustrative images as illustrations, never as client projects.
+- No "Conceptual illustration" tags on images (Marty, 2026-12-01: the AI images are plainly illustrative and the tags distract). Never caption or describe an AI image as a client project or as ACRE's own work. Fictional data (sample reports, conceptual charts) keeps its label.
 - Photo rights still need confirming before new public use of the 2019 Skalko set and the AVR shoot.
 
 ## Working mechanics
