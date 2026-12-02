@@ -28,3 +28,11 @@
   from = "/pre-listing-repairs/*"
   to = "/"
   status = 301
+[[redirects]]
+  from = "/experience"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/experience/*"
+  to = "/work/"
+  status = 301
