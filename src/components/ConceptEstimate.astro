@@ -2,12 +2,12 @@
 // Customer-facing concept estimate for the VA-015 walkthrough / VA-016 plan, with a finish-level slider.
 // Marty's rulings, 2026-12-02: construction (incl. site supervision and builder's fee) $500/SF standard to $800/SF luxury;
 // soft costs = design at $6 / $9 / $12 per SF (low / mid / high, per published visualization-design pricing) + permits $12,000
-// + engineering and survey $18,000; contingency 10% of construction. 1,160 SF. Lines rounded to $1,000;
+// + engineering and survey $18,000 + architect concept design $30,000 (added 2026-12-02); contingency 10% of construction. 1,160 SF. Lines rounded to $1,000;
 // positions between the end points are proportional, and the total is the sum of the rounded lines.
 const sf = 1160;
 const lines = [
   { key: 'build', item: 'Construction', detail: "Building, glass, kitchen, finishes and systems, with site supervision and the builder's fee", std: 580000, lux: 928000 },
-  { key: 'soft', item: 'Soft costs, permits, design', detail: 'Design and the 3D walkthrough model, permits, engineering and survey', std: 37000, lux: 44000 },
+  { key: 'soft', item: 'Soft costs, permits, design', detail: 'Design and the 3D walkthrough model, permits, engineering and survey', std: 67000, lux: 74000 },
   { key: 'cont', item: 'Contingency', detail: 'Held for the unexpected and spent only on changes you approve', std: 58000, lux: 93000 },
 ];
 const start = 100; // open on "as shown" (luxury), matching the walkthrough
