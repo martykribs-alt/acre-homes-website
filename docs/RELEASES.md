@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 | #27 | | 2 | How It Works: top section with concept walkthrough video and floor plan (click for larger views) and a finish-level cost slider: construction $500–$800/SF, soft costs/permits/design, contingency ($705K–$1,095K total). Approved by Marty |
 | 2026-12-01 | #26 | | 1 | "See my experience" on home page link and About / thank-you buttons |
 | 2026-12-01 | #25 | | 1 | About and thank-you pages: "View the Work" button becomes "View Experience" |
 | 2026-12-01 | #24 | | 1 | Work page: VA-006 illustration under the intro; menu label Work → Experience; /experience redirects to /work/ |

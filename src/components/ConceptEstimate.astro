@@ -1,0 +1,106 @@
+---
+// Customer-facing concept estimate for the VA-015 walkthrough / VA-016 plan, with a finish-level slider.
+// Marty's rulings, 2026-12-02: construction (incl. site supervision and builder's fee) $500/SF standard to $800/SF luxury;
+// soft costs = design at $6 / $9 / $12 per SF (low / mid / high, per published visualization-design pricing) + permits $12,000
+// + engineering and survey $18,000 + architect concept design $30,000 (added 2026-12-02); contingency 10% of construction. 1,160 SF. Lines rounded to $1,000;
+// positions between the end points are proportional, and the total is the sum of the rounded lines.
+const sf = 1160;
+const lines = [
+  { key: 'build', item: 'Construction', detail: "Building, glass, kitchen, finishes and systems, with site supervision and the builder's fee", std: 580000, lux: 928000 },
+  { key: 'soft', item: 'Soft costs, permits, design', detail: 'Design and the 3D walkthrough model, permits, engineering and survey', std: 67000, lux: 74000 },
+  { key: 'cont', item: 'Contingency', detail: 'Held for the unexpected and spent only on changes you approve', std: 58000, lux: 93000 },
+];
+const start = 100; // open on "as shown" (luxury), matching the walkthrough
+const at = (l: { std: number; lux: number }, t: number) => Math.round((l.std + (l.lux - l.std) * t / 100) / 1000) * 1000;
+const usd = (n: number) => '$' + n.toLocaleString('en-US');
+const total0 = lines.reduce((a, l) => a + at(l, start), 0);
+---
+<div class="est" data-sf={sf} data-lines={JSON.stringify(lines.map(({ key, std, lux }) => ({ key, std, lux })))}>
+  <div class="est-top">
+    <div class="est-total">
+      <span class="est-k">Total project cost</span>
+      <span class="est-v" data-out="total">{usd(total0)}</span>
+      <span class="est-psf"><span data-out="psf">{usd(Math.round(total0 / sf))}</span> per SF all-in &middot; construction <span data-out="cpsf">{usd(Math.round(at(lines[0], start) / sf))}</span> per SF</span>
+    </div>
+    <div class="est-slider">
+      <label for="finish-level" class="est-k">Finish level: <strong data-out="tier">Luxury, as shown</strong></label>
+      <input id="finish-level" type="range" min="0" max="100" step="1" value={start} aria-valuetext="Luxury, as shown" />
+      <div class="est-ends"><span>Standard</span><span>Mid-range</span><span>Luxury, as shown</span></div>
+      <p class="est-tiernote" data-out="note">Floor-to-ceiling glass walls, full-height oak cabinet wall, stone island, built-in appliances, plaster finishes.</p>
+    </div>
+  </div>
+  <table>
+    <caption class="sr-only">Concept estimate line items at the selected finish level</caption>
+    <tbody>
+      {lines.map((l) => (
+        <tr>
+          <th scope="row"><span class="item">{l.item}</span><span class="detail">{l.detail}</span></th>
+          <td class="num" data-line={l.key}>{usd(at(l, start))}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="basis">Concept estimate for the luxury great room and kitchen wing above: about 1,160 SF, built new as an addition to an existing home on a level Willamette Valley lot. Construction is priced at $500 per SF for standard finishes and $800 per SF for luxury; points between are proportional. Not included: land, the rest of the house, furniture, landscaping. The home is an AI concept and this is not a bid.</p>
+</div>
+
+<script>
+  const fmt = (n: number) => '$' + n.toLocaleString('en-US');
+  const tiers = [
+    { max: 33, name: 'Standard', note: 'Same plan and size. Large standard windows and sliders, semi-custom cabinets, quartz, quality standard appliances.' },
+    { max: 66, name: 'Mid-range', note: 'Upgraded windows and doors, custom cabinetry, stone surfaces, premium appliances.' },
+    { max: 100, name: 'Luxury, as shown', note: 'Floor-to-ceiling glass walls, full-height oak cabinet wall, stone island, built-in appliances, plaster finishes.' },
+  ];
+  document.querySelectorAll<HTMLElement>('.est').forEach((root) => {
+    const lines: { key: string; std: number; lux: number }[] = JSON.parse(root.dataset.lines || '[]');
+    const sf = Number(root.dataset.sf);
+    const input = root.querySelector<HTMLInputElement>('input[type=range]')!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const update = () => {
+      const t = Number(input.value);
+      let total = 0;
+      lines.forEach((l) => {
+        const v = Math.round((l.std + (l.lux - l.std) * t / 100) / 1000) * 1000;
+        total += v;
+        root.querySelector<HTMLElement>(`[data-line="${l.key}"]`)!.textContent = fmt(v);
+      });
+      const tier = tiers.find((x) => t <= x.max)!;
+      out('total').textContent = fmt(total);
+      out('psf').textContent = fmt(Math.round(total / sf));
+      const c = lines[0]; out('cpsf').textContent = fmt(Math.round(Math.round((c.std + (c.lux - c.std) * t / 100) / 1000) * 1000 / sf));
+      out('tier').textContent = tier.name;
+      out('note').textContent = tier.note;
+      input.setAttribute('aria-valuetext', `${tier.name}, total ${fmt(total)}`);
+      input.style.setProperty('--p', `${t}%`);
+    };
+    input.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .est { background: var(--paper); padding: clamp(1.25rem, 3vw, 2.25rem); font-family: var(--font-sans); color: var(--ink); }
+  .est-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-bottom: 1.5rem; border-bottom: 2px solid var(--chocolate); }
+  .est-k { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .est-k strong { color: var(--chocolate); letter-spacing: .08em; }
+  .est-v { display: block; font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.05; color: var(--chocolate); margin: .35rem 0 .2rem; font-variant-numeric: tabular-nums; }
+  .est-psf { color: var(--muted); font-size: .95rem; }
+  .est-psf span { color: var(--ink); font-weight: 600; }
+  .est-slider input { width: 100%; margin: 1rem 0 .4rem; appearance: none; -webkit-appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--brown) var(--p, 100%), var(--rule) var(--p, 100%)); cursor: pointer; }
+  .est-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--chocolate); border: 3px solid var(--paper); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .est-slider input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--chocolate); border: 3px solid var(--paper); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .est-slider input:focus-visible { outline: 2px solid var(--brown); outline-offset: 6px; }
+  .est-ends { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+  .est-tiernote { font-size: .85rem; color: var(--muted); margin: .75rem 0 0; min-height: 2.6em; line-height: 1.45; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { padding: .85rem 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  th { text-align: left; font-weight: 400; padding-right: 1rem; }
+  .item { font-weight: 600; margin-right: .6rem; }
+  .detail { color: var(--muted); font-size: .85rem; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .basis { margin: 1.1rem 0 0; font-size: .8rem; line-height: 1.55; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .est-top { grid-template-columns: 1fr; }
+    .detail { display: block; margin-top: .15rem; }
+  }
+</style>

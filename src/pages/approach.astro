@@ -6,6 +6,8 @@ import iScan from '../assets/process-scan.jpg';
 import iDesign from '../assets/process-design.jpg';
 import iBuild from '../assets/process-build.jpg';
 import iStay from '../assets/process-stay.jpg';
+import ConceptEstimate from '../components/ConceptEstimate.astro';
+import plan from '../assets/walkthrough/modern-home-plan.png';
 ---
 <BaseLayout
   title="How It Works | ACRE"
@@ -18,6 +20,64 @@ import iStay from '../assets/process-stay.jpg';
       <p class="lede">Every step answers one of three questions owners always have. What will I get? What will it cost? What's happening right now? Here is how a project moves from first conversation to finished home.</p>
     </div>
   </section>
+
+
+  <section class="section showcase">
+    <div class="container">
+      <div class="showcase-head">
+        <span class="eyebrow">See it, then price it</span>
+        <h2>Walk through it. Read the plan. Know the cost.</h2>
+        <p class="showcase-lede">This is what our process gives you before anything is built: a space you can move through, the plan behind it, and what it would cost. The home is an AI concept made to show the method: a luxury great room and kitchen wing.</p>
+      </div>
+      <div class="sc-media">
+        <button type="button" class="sc-tile sc-tile--video" data-open="dlg-video" aria-label="Open the walkthrough video in a larger view">
+          <span class="sc-label">01 &middot; Walkthrough</span>
+          <video autoplay muted loop playsinline preload="metadata" poster="/media/modern-home-walkthrough-poster.jpg" aria-hidden="true">
+            <source src="/media/modern-home-walkthrough.mp4" type="video/mp4" />
+          </video>
+          <span class="sc-expand" aria-hidden="true">View larger &#8599;</span>
+        </button>
+        <button type="button" class="sc-tile sc-tile--plan" data-open="dlg-plan" aria-label="Open the floor plan in a larger view">
+          <span class="sc-label">02 &middot; Floor plan</span>
+          <Image src={plan} alt="Concept floor plan of the luxury great room and kitchen wing, about 44 by 25 feet." widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 520px" loading="lazy" />
+          <span class="sc-expand" aria-hidden="true">View larger &#8599;</span>
+        </button>
+      </div>
+      <div class="sc-estimate">
+        <span class="sc-label">03 &middot; Estimate</span>
+        <h3>What it would cost to build</h3>
+        <p class="sc-note">Slide from standard to luxury finishes. Same plan, same size; the numbers update as you move.</p>
+        <ConceptEstimate />
+      </div>
+    </div>
+  </section>
+
+  <dialog id="dlg-video" class="sc-dialog" aria-label="Walkthrough video">
+    <button type="button" class="sc-close" data-close aria-label="Close">&times;</button>
+    <video controls muted loop playsinline preload="none" poster="/media/modern-home-walkthrough-poster.jpg" aria-label="Walkthrough of a luxury great room and kitchen wing: living area with a stone coffee table, an oak cabinet wall, a stone kitchen island, and floor-to-ceiling glass to the garden.">
+      <source src="/media/modern-home-walkthrough.mp4" type="video/mp4" />
+    </video>
+  </dialog>
+  <dialog id="dlg-plan" class="sc-dialog sc-dialog--plan" aria-label="Floor plan">
+    <button type="button" class="sc-close" data-close aria-label="Close">&times;</button>
+    <Image src={plan} alt="Concept floor plan of the luxury great room and kitchen wing, about 44 by 25 feet: living area with a sectional sofa on the left, a kitchen with a 12-foot island and a dining table on the right, glass walls to gardens on both ends, and the walkthrough route from the entry. Dimensions are assumed." widths={[1200, 1536]} sizes="95vw" loading="lazy" />
+  </dialog>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = document.getElementById(btn.dataset.open!) as HTMLDialogElement;
+        d.showModal();
+        d.querySelector('video')?.play().catch(() => {});
+      });
+    });
+    document.querySelectorAll<HTMLDialogElement>('.sc-dialog').forEach((d) => {
+      const close = () => { d.querySelector('video')?.pause(); d.close(); };
+      d.querySelector('[data-close]')!.addEventListener('click', close);
+      d.addEventListener('click', (e) => { if (e.target === d) close(); });
+      d.addEventListener('close', () => d.querySelector('video')?.pause());
+    });
+  </script>
 
   <section class="section section--stone">
     <div class="container">
@@ -141,4 +201,25 @@ import iStay from '../assets/process-stay.jpg';
 <style>
   .step-img { margin: 2rem 0 0; }
   .step-img img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+  .showcase { background: var(--stone); }
+  .showcase-head { max-width: 46rem; }
+  .showcase-lede { color: var(--muted); font-size: 1.05rem; }
+  .sc-media { display: grid; grid-template-columns: minmax(0, 1.185fr) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2rem); margin-top: 2.5rem; align-items: start; }
+  .sc-tile { position: relative; display: block; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; color: inherit; font: inherit; }
+  .sc-tile video, .sc-tile img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: #1d1714; }
+  .sc-tile--plan img { aspect-ratio: 3 / 2; object-fit: contain; background: var(--paper); }
+  .sc-tile:hover video, .sc-tile:hover img { filter: brightness(.94); }
+  .sc-tile:focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
+  .sc-expand { position: absolute; right: .75rem; bottom: .75rem; background: rgba(42, 33, 24, .78); color: var(--paper); font-family: var(--font-sans); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: .4rem .65rem; }
+  .sc-label { display: block; font-family: var(--font-sans); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brown); margin-bottom: .75rem; }
+  .sc-estimate { margin-top: clamp(3rem, 6vw, 4.5rem); max-width: 980px; }
+  .sc-estimate h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin: 0 0 .5rem; }
+  .sc-note { color: var(--muted); font-size: .95rem; margin: 0 0 1.25rem; }
+  .sc-dialog { border: 0; padding: 0; background: #120e0c; max-width: min(1500px, 95vw); width: 95vw; max-height: 92vh; overflow: visible; }
+  .sc-dialog::backdrop { background: rgba(18, 14, 12, .88); }
+  .sc-dialog video { width: 100%; height: auto; max-height: 92vh; display: block; }
+  .sc-dialog--plan { background: var(--paper); width: fit-content; }
+  .sc-dialog--plan img { width: auto; max-width: 95vw; max-height: 92vh; height: auto; display: block; }
+  .sc-close { position: absolute; top: -2.6rem; right: 0; background: none; border: 0; color: var(--paper); font-size: 2.2rem; line-height: 1; cursor: pointer; padding: 0 .25rem; }
+  @media (max-width: 760px) { .sc-media { grid-template-columns: 1fr; } }
 </style>
