@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 | (this PR) | | 1 | "See my experience" on home page link and About / thank-you buttons |
 | 2026-12-01 | #25 | | 1 | About and thank-you pages: "View the Work" button becomes "View Experience" |
 | 2026-12-01 | #24 | | 1 | Work page: VA-006 illustration under the intro; menu label Work → Experience; /experience redirects to /work/ |
 | 2026-12-01 | #23 | | 1 | Remove "Conceptual illustration" tags from images (home, Work); content rule updated |
