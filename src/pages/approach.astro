@@ -6,6 +6,8 @@ import iScan from '../assets/process-scan.jpg';
 import iDesign from '../assets/process-design.jpg';
 import iBuild from '../assets/process-build.jpg';
 import iStay from '../assets/process-stay.jpg';
+import ConceptEstimate from '../components/ConceptEstimate.astro';
+import plan from '../assets/walkthrough/modern-home-plan.png';
 ---
 <BaseLayout
   title="How It Works | ACRE"
@@ -16,6 +18,42 @@ import iStay from '../assets/process-stay.jpg';
       <span class="eyebrow">How it works</span>
       <h1>A process built to take the guesswork out.</h1>
       <p class="lede">Every step answers one of three questions owners always have. What will I get? What will it cost? What's happening right now? Here is how a project moves from first conversation to finished home.</p>
+    </div>
+  </section>
+
+
+  <section class="section section--dark walk">
+    <div class="container">
+      <span class="eyebrow">See it, then price it</span>
+      <h2>Walk through a home before it's built.</h2>
+      <p class="walk-lede">This is what our design process gives you: a space you can see, move through, and price before anything is built. The home is an AI concept made to show the method. Below are its floor plan and what the great room would cost.</p>
+      <figure class="walk-video">
+        <video autoplay muted loop playsinline preload="metadata" poster="/media/modern-home-walkthrough-poster.jpg" aria-label="Walkthrough of a modern great room: living area with a stone coffee table, an oak cabinet wall, a stone kitchen island, and floor-to-ceiling glass to the garden.">
+          <source src="/media/modern-home-walkthrough.mp4" type="video/mp4" />
+        </video>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">The plan</span>
+          <h2>The same room, on paper.</h2>
+          <p class="plan-note">The floor plan behind the walkthrough, with the route the camera takes. Dimensions are assumed for the concept.</p>
+        </div>
+        <figure class="plan-img"><Image src={plan} alt="Concept floor plan of the great room, about 44 by 25 feet: living area with a sectional sofa on the left, a kitchen with a 12-foot island and a dining table on the right, glass walls to gardens on both ends, and the walkthrough route from the entry." widths={[640, 1000, 1536]} sizes="(max-width: 960px) 100vw, 700px" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container narrow-wide">
+      <span class="eyebrow">The estimate</span>
+      <h2>What the great room would cost to build.</h2>
+      <p class="plan-note">Priced the way we price every project: as total project cost, covering construction, supervision, our fee, design, engineering, and a reserve for the unexpected.</p>
+      <ConceptEstimate />
     </div>
   </section>
 
@@ -141,4 +179,13 @@ import iStay from '../assets/process-stay.jpg';
 <style>
   .step-img { margin: 2rem 0 0; }
   .step-img img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+  .walk h2 { max-width: 22ch; }
+  .walk-lede { max-width: 44rem; opacity: .85; }
+  .walk-video { margin: 2.5rem 0 0; }
+  .walk-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; background: #1d1714; }
+  .plan-note { font-size: .85rem; opacity: .75; margin-top: .75rem; }
+  .plan-note { opacity: 1; color: var(--muted); font-size: 1rem; max-width: 40rem; }
+  .plan-img { margin: 0; }
+  .plan-img img { width: 100%; height: auto; display: block; }
+  .narrow-wide { max-width: 980px; }
 </style>
