@@ -5,6 +5,7 @@
 // Images marked conceptual are AI illustrations; all others are real project photographs.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+import ecosystem from '../assets/hp003/va-006-ecosystem.jpg';
 import craft from '../assets/field/fiel-stone-veneer.jpg';
 import vaTeam from '../assets/hp003/va-005-team.jpg';
 import vaOwner from '../assets/hp003/va-009-selections.jpg';
@@ -58,6 +59,9 @@ const record = [
           <p class="sig">Marty Kribs</p>
         </div>
       </div>
+      <figure class="ex-hero__band">
+        <Image src={ecosystem} alt="A watercolor of owners, architects and builders connected by drawings, materials and a finished timber-and-stone home." widths={[800, 1200, 1536]} sizes="(max-width: 1240px) 100vw, 1200px" loading="eager" />
+      </figure>
     </div>
   </section>
 
@@ -208,7 +212,10 @@ const record = [
   .ex-hero__body p { margin: 0 0 1rem; break-inside: avoid; }
   .ex-hero__close { font-style: italic; color: var(--chocolate); font-size: 1.15rem; }
   .sig { font-family: var(--font-sans); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); }
-  .ex-hero__grid--solo { grid-template-columns: 1fr; }
+  .ex-hero__grid--solo { grid-template-columns: 1fr; row-gap: 0; }
+  .ex-hero__band { margin: 1.5rem 0 0; }
+  .ex-hero__body > :last-child, .ex-hero__text > :last-child { margin-bottom: 0; }
+  .ex-hero__band img { width: 100%; height: clamp(200px, 26vw, 380px); object-fit: cover; object-position: 50% 45%; display: block; }
   .ex-h2 { max-width: 26ch; margin-bottom: 2.5rem; }
 
   .chapters { display: flex; flex-direction: column; gap: clamp(3rem, 6vw, 5rem); }
