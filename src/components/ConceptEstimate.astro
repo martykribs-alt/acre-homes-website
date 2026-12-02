@@ -1,15 +1,14 @@
 ---
 // Customer-facing concept estimate for the VA-015 walkthrough / VA-016 plan, with a finish-level slider.
-// End points: ACRE_VA-015_Concept_Estimate_LowEnd.xlsx (standard tier, Marty's $750/SF target) and
-// ACRE_VA-015_Concept_Estimate_v2.xlsx (luxury, as shown). Both use the Remodel Cost Calculator A103 v0.2 method.
-// Lines rounded to $1,000; positions between the end points are proportional, and the total is the sum of the rounded lines.
+// Marty's rulings, 2026-12-02: construction (incl. site supervision and builder's fee) $500/SF standard to $800/SF luxury;
+// soft costs = design at $6 / $9 / $12 per SF (low / mid / high, per published visualization-design pricing) + permits $12,000
+// + engineering and survey $18,000; contingency 10% of construction. 1,160 SF. Lines rounded to $1,000;
+// positions between the end points are proportional, and the total is the sum of the rounded lines.
 const sf = 1160;
 const lines = [
-  { key: 'build', item: 'Construction', detail: 'Structure, glass, kitchen, finishes and systems for 1,160 SF', std: 440000, lux: 722000 },
-  { key: 'gc', item: 'Site supervision and job costs', detail: 'An accountable lead on site, permits, insurance, protection, cleanup', std: 142000, lux: 151000 },
-  { key: 'fee', item: "Builder's fee", detail: 'Stated up front, applied to actual cost, open books', std: 129000, lux: 199000 },
-  { key: 'design', item: 'Design, 3D model, engineering and survey', detail: 'Including the walkthrough you see above', std: 89000, lux: 125000 },
-  { key: 'cont', item: 'Owner contingency', detail: 'Your money, spent only on changes you approve', std: 71000, lux: 107000 },
+  { key: 'build', item: 'Construction', detail: "Building, glass, kitchen, finishes and systems, with site supervision and the builder's fee", std: 580000, lux: 928000 },
+  { key: 'soft', item: 'Soft costs, permits, design', detail: 'Design and the 3D walkthrough model, permits, engineering and survey', std: 37000, lux: 44000 },
+  { key: 'cont', item: 'Contingency', detail: 'Held for the unexpected and spent only on changes you approve', std: 58000, lux: 93000 },
 ];
 const start = 100; // open on "as shown" (luxury), matching the walkthrough
 const at = (l: { std: number; lux: number }, t: number) => Math.round((l.std + (l.lux - l.std) * t / 100) / 1000) * 1000;
@@ -21,7 +20,7 @@ const total0 = lines.reduce((a, l) => a + at(l, start), 0);
     <div class="est-total">
       <span class="est-k">Total project cost</span>
       <span class="est-v" data-out="total">{usd(total0)}</span>
-      <span class="est-psf"><span data-out="psf">{usd(Math.round(total0 / sf))}</span> per SF</span>
+      <span class="est-psf"><span data-out="psf">{usd(Math.round(total0 / sf))}</span> per SF all-in &middot; construction <span data-out="cpsf">{usd(Math.round(at(lines[0], start) / sf))}</span> per SF</span>
     </div>
     <div class="est-slider">
       <label for="finish-level" class="est-k">Finish level: <strong data-out="tier">Luxury, as shown</strong></label>
@@ -41,7 +40,7 @@ const total0 = lines.reduce((a, l) => a + at(l, start), 0);
       ))}
     </tbody>
   </table>
-  <p class="basis">Concept estimate for the luxury great room and kitchen wing above: about 1,160 SF, built new as an addition to an existing home on a level Willamette Valley lot. Standard and luxury are priced; points between are proportional. Not included: land, the rest of the house, furniture, landscaping. The home is an AI concept and this is not a bid.</p>
+  <p class="basis">Concept estimate for the luxury great room and kitchen wing above: about 1,160 SF, built new as an addition to an existing home on a level Willamette Valley lot. Construction is priced at $500 per SF for standard finishes and $800 per SF for luxury; points between are proportional. Not included: land, the rest of the house, furniture, landscaping. The home is an AI concept and this is not a bid.</p>
 </div>
 
 <script>
@@ -67,6 +66,7 @@ const total0 = lines.reduce((a, l) => a + at(l, start), 0);
       const tier = tiers.find((x) => t <= x.max)!;
       out('total').textContent = fmt(total);
       out('psf').textContent = fmt(Math.round(total / sf));
+      const c = lines[0]; out('cpsf').textContent = fmt(Math.round(Math.round((c.std + (c.lux - c.std) * t / 100) / 1000) * 1000 / sf));
       out('tier').textContent = tier.name;
       out('note').textContent = tier.note;
       input.setAttribute('aria-valuetext', `${tier.name}, total ${fmt(total)}`);
