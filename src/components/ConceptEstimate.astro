@@ -1,42 +1,53 @@
 ---
-// Customer-facing concept estimate for the VA-015 walkthrough / VA-016 plan.
-// Source: ACRE_VA-015_Concept_Estimate_v2.xlsx (Remodel Cost Calculator A103 v0.2 method), approved by Marty 2026-12-02.
-// Figures rounded to the nearest $1,000; subtotals are sums of the rounded lines so the table adds up.
+// Customer-facing concept estimate for the VA-015 walkthrough / VA-016 plan, two finish levels side by side.
+// Sources: ACRE_VA-015_Concept_Estimate_v2.xlsx (luxury, approved by Marty 2026-12-02) and
+// ACRE_VA-015_Concept_Estimate_LowEnd.xlsx (standard tier, Marty's $750/SF total target, 2026-12-02).
+// Both use the Remodel Cost Calculator A103 v0.2 method. Figures rounded to the nearest $1,000;
+// subtotals and totals are sums of the rounded lines so each column adds up.
 const sf = 1160;
+const tiers = [
+  { key: 'std', name: 'Standard finishes', note: 'Same plan and size. Large standard windows and sliders, semi-custom cabinets, quartz, quality standard appliances.' },
+  { key: 'lux', name: 'Luxury finishes, as shown', note: 'Floor-to-ceiling glass walls, full-height oak cabinet wall, stone island, built-in appliances, plaster finishes.' },
+];
 const groups = [
   {
     label: 'Construction',
     rows: [
-      { item: 'Living and dining', detail: '860 SF: structure, floor-to-ceiling glass walls, wide-plank oak, plaster finishes, heating, lighting', cost: 425000 },
-      { item: 'Kitchen', detail: '300 SF: full-height oak cabinet wall, 12-foot stone island, built-in appliances, plumbing', cost: 297000 },
-      { item: 'Site supervision and job costs', detail: 'An accountable lead on site for about 28 weeks, project management, permits, insurance, protection, cleanup', cost: 151000 },
-      { item: "Builder's fee", detail: 'Stated up front (22.75%) and applied to the actual cost of the work, with open books', cost: 199000 },
+      { item: 'Living and dining', detail: '860 SF: structure, roof, windows, floors, finishes, heating, lighting', std: 283000, lux: 425000 },
+      { item: 'Kitchen', detail: '300 SF: cabinetry, counters and island, appliances, plumbing', std: 157000, lux: 297000 },
+      { item: 'Site supervision and job costs', detail: 'An accountable lead on site for about 28 weeks, project management, permits, insurance, protection, cleanup', std: 142000, lux: 151000 },
+      { item: "Builder's fee", detail: 'A percentage stated up front and applied to the actual cost of the work, with open books', std: 129000, lux: 199000 },
     ],
   },
   {
     label: 'Design and planning',
     rows: [
-      { item: 'Design, 3D scan and walkthrough model', detail: 'Design through construction documents, plus the model you walk through before anything is built', cost: 107000 },
-      { item: 'Engineering and survey', detail: 'Structural and energy engineering, site survey and soils', cost: 18000 },
+      { item: 'Design, 3D scan and walkthrough model', detail: 'Design through construction documents, plus the model you walk through before anything is built', std: 71000, lux: 107000 },
+      { item: 'Engineering and survey', detail: 'Structural and energy engineering, site survey and soils', std: 18000, lux: 18000 },
     ],
   },
   {
     label: 'Reserve',
     rows: [
-      { item: 'Owner contingency', detail: "Your money, held for the unexpected and spent only on changes you approve. Unused, it's yours", cost: 107000 },
+      { item: 'Owner contingency', detail: "Your money, held for the unexpected and spent only on changes you approve. Unused, it's yours", std: 71000, lux: 107000 },
     ],
   },
 ];
-const sum = (rows: { cost: number }[]) => rows.reduce((a, r) => a + r.cost, 0);
-const total = groups.reduce((a, g) => a + sum(g.rows), 0);
+type Row = { std: number; lux: number };
+const sum = (rows: Row[], k: 'std' | 'lux') => rows.reduce((a, r) => a + r[k], 0);
+const total = (k: 'std' | 'lux') => groups.reduce((a, g) => a + sum(g.rows, k), 0);
 const usd = (n: number) => '$' + n.toLocaleString('en-US');
-const pct = (n: number) => Math.round((n / total) * 100) + '%';
 ---
 <div class="estimate">
   <table>
-    <caption class="sr-only">Concept estimate for the luxury great room and kitchen wing shown in the walkthrough, total project cost</caption>
+    <caption class="sr-only">Concept estimate for the luxury great room and kitchen wing shown in the walkthrough, total project cost at two finish levels</caption>
     <thead>
-      <tr><th scope="col">What it covers</th><th scope="col" class="num">Cost</th><th scope="col" class="num share">Share</th></tr>
+      <tr>
+        <th scope="col" class="lead">What it covers</th>
+        {tiers.map((t) => (
+          <th scope="col" class={`num tier tier--${t.key}`}><span class="tier-name">{t.name}</span><span class="tier-note">{t.note}</span></th>
+        ))}
+      </tr>
     </thead>
     {groups.map((g) => (
       <tbody>
@@ -44,42 +55,57 @@ const pct = (n: number) => Math.round((n / total) * 100) + '%';
         {g.rows.map((r) => (
           <tr>
             <th scope="row"><span class="item">{r.item}</span><span class="detail">{r.detail}</span></th>
-            <td class="num">{usd(r.cost)}</td>
-            <td class="num share">{pct(r.cost)}</td>
+            <td class="num">{usd(r.std)}</td>
+            <td class="num lux">{usd(r.lux)}</td>
           </tr>
         ))}
-        {g.rows.length > 1 && <tr class="subtotal"><th scope="row">{g.label} subtotal</th><td class="num">{usd(sum(g.rows))}</td><td class="num share">{pct(sum(g.rows))}</td></tr>}
+        {g.rows.length > 1 && (
+          <tr class="subtotal"><th scope="row">{g.label} subtotal</th><td class="num">{usd(sum(g.rows, 'std'))}</td><td class="num lux">{usd(sum(g.rows, 'lux'))}</td></tr>
+        )}
       </tbody>
     ))}
     <tfoot>
-      <tr class="total"><th scope="row">Total project cost</th><td class="num">{usd(total)}</td><td class="num share">100%</td></tr>
-      <tr class="per-sf"><th scope="row">Per square foot ({sf.toLocaleString('en-US')} SF)</th><td class="num">{usd(Math.round(total / sf))}</td><td class="share"></td></tr>
+      <tr class="total"><th scope="row">Total project cost</th><td class="num">{usd(total('std'))}</td><td class="num">{usd(total('lux'))}</td></tr>
+      <tr class="per-sf"><th scope="row">Per square foot ({sf.toLocaleString('en-US')} SF)</th><td class="num">{usd(Math.round(total('std') / sf))}</td><td class="num">{usd(Math.round(total('lux') / sf))}</td></tr>
     </tfoot>
   </table>
-  <p class="basis"><strong>Basis.</strong> The luxury great room and kitchen wing shown in the walkthrough and floor plan: 44 by 25 feet plus hall and entry, about 1,160 SF, built new as an addition to an existing home on a level Willamette Valley lot, with the finishes you see. <strong>Not included:</strong> land, the rest of the house, furniture, and landscaping. The home is an AI concept and this is a concept estimate, not a bid. Every project is priced on its own design and site.</p>
+  <p class="basis"><strong>Basis.</strong> The luxury great room and kitchen wing shown in the walkthrough and floor plan: 44 by 25 feet plus hall and entry, about 1,160 SF, built new as an addition to an existing home on a level Willamette Valley lot. Both columns use the same plan; only the finish level changes. <strong>Not included:</strong> land, the rest of the house, furniture, and landscaping. The home is an AI concept and these are concept estimates, not bids. Every project is priced on its own design and site.</p>
 </div>
 
 <style>
-  .estimate { margin-top: 2.5rem; }
+  .estimate { margin-top: 2.5rem; overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: .95rem; color: var(--ink); background: var(--paper); }
-  thead th { text-align: left; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: .9rem 1rem; border-bottom: 2px solid var(--chocolate); }
+  thead th { vertical-align: bottom; padding: 1rem; border-bottom: 2px solid var(--chocolate); }
+  thead .lead { text-align: left; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .tier { width: 13.5rem; }
+  .tier-name { display: block; font-family: var(--font-serif); font-size: 1.1rem; color: var(--chocolate); font-weight: 400; }
+  .tier-note { display: block; font-size: .78rem; line-height: 1.4; color: var(--muted); font-weight: 400; margin-top: .3rem; white-space: normal; }
+  .tier--lux, td.lux { background: rgba(161, 108, 77, .07); }
   th, td { padding: .85rem 1rem; vertical-align: top; }
   tbody th, tfoot th { text-align: left; font-weight: 400; }
   tbody tr + tr th, tbody tr + tr td { border-top: 1px solid var(--rule); }
   .group th { font-family: var(--font-serif); font-size: 1.1rem; color: var(--chocolate); padding-top: 1.6rem; border-top: none !important; }
   .item { display: block; font-weight: 600; }
-  .detail { display: block; color: var(--muted); font-size: .85rem; line-height: 1.45; margin-top: .2rem; max-width: 44ch; }
+  .detail { display: block; color: var(--muted); font-size: .85rem; line-height: 1.45; margin-top: .2rem; max-width: 40ch; }
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .share { color: var(--muted); width: 4.5rem; }
   .subtotal th, .subtotal td { font-weight: 600; background: var(--cream); }
   .total th, .total td { font-family: var(--font-serif); font-size: 1.35rem; color: var(--paper); background: var(--chocolate); padding-top: 1.1rem; padding-bottom: 1.1rem; }
-  .total .share { color: var(--stone); }
   .per-sf th, .per-sf td { color: var(--muted); font-size: .9rem; }
+  .per-sf td { font-weight: 600; color: var(--ink); }
   .basis { margin-top: 1.25rem; font-size: .85rem; line-height: 1.55; color: var(--muted); max-width: 70ch; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 640px) {
-    th, td { padding: .7rem .5rem; }
-    .share { display: none; }
-    .total th, .total td { font-size: 1.15rem; }
+    table { font-size: .85rem; }
+    th, td { padding: .65rem .45rem; }
+    .tier { width: auto; white-space: normal; }
+    .tier-name { font-size: .9rem; line-height: 1.25; }
+    thead .lead { font-size: .62rem; letter-spacing: .1em; }
+    .num { font-size: .8rem; }
+    .group th { font-size: 1rem; }
+    .item { font-weight: 600; font-size: .82rem; }
+    .tier-note { display: none; }
+    .detail { display: none; }
+    .total th, .total td { font-size: .95rem; }
+    .total td { font-size: .85rem; }
   }
 </style>

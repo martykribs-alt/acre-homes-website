@@ -22,38 +22,32 @@ import plan from '../assets/walkthrough/modern-home-plan.png';
   </section>
 
 
-  <section class="section section--dark walk">
+  <section class="section showcase">
     <div class="container">
-      <span class="eyebrow">See it, then price it</span>
-      <h2>Walk through a home before it's built.</h2>
-      <p class="walk-lede">This is what our design process gives you: a space you can see, move through, and price before anything is built. The home is an AI concept made to show the method. Below are its floor plan and what this luxury great room and kitchen wing would cost to build.</p>
-      <figure class="walk-video">
-        <video autoplay muted loop playsinline preload="metadata" poster="/media/modern-home-walkthrough-poster.jpg" aria-label="Walkthrough of a luxury great room and kitchen wing: living area with a stone coffee table, an oak cabinet wall, a stone kitchen island, and floor-to-ceiling glass to the garden.">
-          <source src="/media/modern-home-walkthrough.mp4" type="video/mp4" />
-        </video>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="eyebrow">The plan</span>
-          <h2>The same room, on paper.</h2>
-          <p class="plan-note">The floor plan behind the walkthrough, with the route the camera takes. Dimensions are assumed for the concept.</p>
-        </div>
-        <figure class="plan-img"><Image src={plan} alt="Concept floor plan of the luxury great room and kitchen wing, about 44 by 25 feet: living area with a sectional sofa on the left, a kitchen with a 12-foot island and a dining table on the right, glass walls to gardens on both ends, and the walkthrough route from the entry." widths={[640, 1000, 1536]} sizes="(max-width: 960px) 100vw, 700px" loading="lazy" /></figure>
+      <div class="showcase-head">
+        <span class="eyebrow">See it, then price it</span>
+        <h2>Walk through it. Read the plan. Know the cost.</h2>
+        <p class="showcase-lede">This is what our process gives you before anything is built: a space you can move through, the plan behind it, and what it would cost. The home is an AI concept made to show the method: a luxury great room and kitchen wing, priced at two finish levels.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--stone">
-    <div class="container narrow-wide">
-      <span class="eyebrow">The estimate</span>
-      <h2>What this luxury great room and kitchen wing would cost to build.</h2>
-      <p class="plan-note">Priced the way we price every project: as total project cost, covering construction, supervision, our fee, design, engineering, and a reserve for the unexpected.</p>
-      <ConceptEstimate />
+      <div class="showcase-grid">
+        <figure class="sc-video">
+          <span class="sc-label">01 &middot; Walkthrough</span>
+          <video autoplay muted loop playsinline preload="metadata" poster="/media/modern-home-walkthrough-poster.jpg" aria-label="Walkthrough of a luxury great room and kitchen wing: living area with a stone coffee table, an oak cabinet wall, a stone kitchen island, and floor-to-ceiling glass to the garden.">
+            <source src="/media/modern-home-walkthrough.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <figure class="sc-plan">
+          <span class="sc-label">02 &middot; Floor plan</span>
+          <Image src={plan} alt="Concept floor plan of the luxury great room and kitchen wing, about 44 by 25 feet: living area with a sectional sofa on the left, a kitchen with a 12-foot island and a dining table on the right, glass walls to gardens on both ends, and the walkthrough route from the entry." widths={[640, 1000, 1536]} sizes="(max-width: 960px) 100vw, 520px" loading="lazy" />
+          <figcaption>About 1,160 SF: living, dining and kitchen under one flat roof, glass to the garden at both ends. Dimensions are assumed for the concept.</figcaption>
+        </figure>
+        <div class="sc-estimate">
+          <span class="sc-label">03 &middot; Estimate</span>
+          <h3>What it would cost to build</h3>
+          <p class="sc-note">Total project cost: construction, supervision, our fee, design, engineering, and a reserve for the unexpected.</p>
+          <ConceptEstimate />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -179,13 +173,18 @@ import plan from '../assets/walkthrough/modern-home-plan.png';
 <style>
   .step-img { margin: 2rem 0 0; }
   .step-img img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
-  .walk h2 { max-width: 22ch; }
-  .walk-lede { max-width: 44rem; opacity: .85; }
-  .walk-video { margin: 2.5rem 0 0; }
-  .walk-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; background: #1d1714; }
-  .plan-note { font-size: .85rem; opacity: .75; margin-top: .75rem; }
-  .plan-note { opacity: 1; color: var(--muted); font-size: 1rem; max-width: 40rem; }
-  .plan-img { margin: 0; }
-  .plan-img img { width: 100%; height: auto; display: block; }
-  .narrow-wide { max-width: 980px; }
+  .showcase { background: var(--stone); }
+  .showcase-head { max-width: 46rem; }
+  .showcase-lede { color: var(--muted); font-size: 1.05rem; }
+  .showcase-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem clamp(2rem, 4vw, 3.5rem); margin-top: 2.5rem; align-items: start; }
+  .sc-video { grid-column: 1 / -1; margin: 0; }
+  .sc-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; background: #1d1714; }
+  .sc-plan { margin: 0; position: sticky; top: 7rem; }
+  .sc-plan img { width: 100%; height: auto; display: block; background: var(--paper); }
+  .sc-plan figcaption { font-size: .85rem; color: var(--muted); margin-top: .75rem; line-height: 1.5; }
+  .sc-label { display: block; font-family: var(--font-sans); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brown); margin-bottom: .75rem; }
+  .sc-estimate h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin: 0 0 .5rem; }
+  .sc-note { color: var(--muted); font-size: .95rem; margin: 0; }
+  .sc-estimate :global(.estimate) { margin-top: 1.25rem; }
+  @media (max-width: 960px) { .showcase-grid { grid-template-columns: 1fr; } .sc-plan { position: static; } }
 </style>
