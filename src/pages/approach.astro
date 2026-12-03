@@ -10,9 +10,33 @@ import ConceptEstimate from '../components/ConceptEstimate.astro';
 import plan from '../assets/walkthrough/modern-home-plan.png';
 ---
 <BaseLayout
-  title="How It Works | ACRE"
+  title="How We Work | ACRE"
   description="How an ACRE project works: a listening meeting, a 3D scan and walk-through model, design priced at every stage as total project cost, open-book construction with weekly updates, and care after move-in."
 >
+
+  <section class="bw-band" aria-label="A better way to build">
+    <div class="container bw-inner">
+      <span class="eyebrow">How we work</span>
+      <div class="bw-frame">
+        <video id="bw-video" autoplay muted loop playsinline preload="metadata" poster="/media/better-way-to-build-poster.jpg" aria-label="ACRE, A Better Way to Build: a finished home at dusk, an owner and builder team around the plans, hands at work on the build, and the finished interior at sunset.">
+          <source src="/media/better-way-to-build.mp4" type="video/mp4" />
+        </video>
+        <button type="button" id="bw-sound" class="bw-sound">&#9654;&#xFE0E;&nbsp; Play with sound</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const v = document.getElementById('bw-video') as HTMLVideoElement | null;
+    const b = document.getElementById('bw-sound') as HTMLButtonElement | null;
+    if (v && b) {
+      b.addEventListener('click', () => {
+        v.currentTime = 0; v.loop = false; v.muted = false; v.controls = true;
+        v.play().catch(() => {});
+        b.hidden = true;
+      });
+    }
+  </script>
 
   <section class="section showcase">
     <div class="container">
@@ -191,6 +215,15 @@ import plan from '../assets/walkthrough/modern-home-plan.png';
 </BaseLayout>
 
 <style>
+  .bw-band { background: var(--chocolate-deep); color: var(--cream); padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 4.5rem); }
+  .bw-band .eyebrow { color: var(--brown-soft); }
+  .bw-inner { max-width: calc(1100px + 2 * var(--gutter)); }
+  .bw-frame { position: relative; margin-top: 1rem; }
+  .bw-frame video { width: 100%; height: auto; aspect-ratio: 910 / 512; display: block; background: #120e0c; }
+  .bw-sound { position: absolute; left: 1rem; bottom: 1rem; background: rgba(42, 33, 24, .82); color: var(--cream); border: 1px solid rgba(246, 241, 234, .55); font-family: var(--font-sans); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; padding: .6rem .95rem; cursor: pointer; }
+  .bw-sound:hover { background: var(--brown); border-color: var(--brown); }
+  @media (max-width: 600px) { .bw-sound { left: .5rem; bottom: .5rem; font-size: .66rem; padding: .4rem .6rem; } }
+  .bw-sound:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
   .step-img { margin: 2rem 0 0; }
   .step-img img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
   .showcase { background: var(--stone); }
