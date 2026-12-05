@@ -1,0 +1,167 @@
+---
+// Assessment coordination: contact capture after the study, or later via /study/assessment/?ref=…
+// Used on /study/ (completion) and /study/assessment/ (continuation link).
+import { STUDY } from '../config/study';
+const scheduleUrl = STUDY.scheduleUrl;
+---
+<div class="sc" data-study-contact data-schedule={scheduleUrl}>
+  <p class="sc__ref" data-ref-line hidden>Your assessment reference: <strong data-ref-out></strong></p>
+
+  <form class="sc__form" name="study-assessment-contact" method="POST" data-sc-form novalidate>
+    <input type="hidden" name="form-name" value="study-assessment-contact" />
+    <p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+    <input type="hidden" name="response_id" value="" />
+    <input type="hidden" name="intent" value="schedule" />
+    <input type="hidden" name="submitted_at" value="" />
+    <input type="hidden" name="subject" value="Home Opportunity Assessment: contact received (%{submissionId})" />
+
+    <div class="sc__grid" data-full-fields>
+      <div class="field-row"><label for="sc-first">First name</label><input id="sc-first" name="first_name" type="text" autocomplete="given-name" maxlength="60" /></div>
+      <div class="field-row"><label for="sc-last">Last name</label><input id="sc-last" name="last_name" type="text" autocomplete="family-name" maxlength="60" /></div>
+    </div>
+    <div class="sc__grid">
+      <div class="field-row"><label for="sc-email">Email address</label><input id="sc-email" name="email" type="email" autocomplete="email" maxlength="120" required /></div>
+      <div class="field-row" data-full-fields><label for="sc-phone">Telephone <span class="sc__opt">(optional)</span></label><input id="sc-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></div>
+    </div>
+
+    <p class="sc__note">We'll use this information only to coordinate and deliver the assessment you've earned.</p>
+
+    <label class="sc__check"><input type="checkbox" name="consent_assessment" value="yes" required /> <span>ACRE may contact me about my Home Opportunity Assessment.</span></label>
+    <label class="sc__check"><input type="checkbox" name="consent_marketing" value="yes" /> <span>Also send me occasional ACRE news. <span class="sc__opt">(Optional. Not required for your assessment.)</span></span></label>
+
+    <p class="sc__error" data-sc-error role="alert" hidden></p>
+
+    <div class="sc__actions">
+      <button type="submit" class="btn" data-sc-submit>Schedule your assessment conversation</button>
+      <p class="sc__support">Approximately 15 minutes. No cost. No obligation. You've already earned it.</p>
+    </div>
+  </form>
+
+  <div class="sc__later">
+    <button type="button" class="text-link sc__later-btn" data-sc-later aria-expanded="false">I'll arrange my assessment later</button>
+    <div class="sc__later-panel" data-sc-later-panel hidden>
+      <p>That's fine. Your study answers are recorded and your assessment stays available. Keep this reference and link to pick it up whenever you like:</p>
+      <p class="sc__keep"><strong data-ref-out></strong><br /><a data-ref-link href="/study/assessment/">acre.homes/study/assessment</a></p>
+      <p>If you'd like a reminder by email, enter just your email address above and select <em>Save my email for later</em>. Or simply close this page.</p>
+      <button type="button" class="btn btn--ghost" data-sc-save-later>Save my email for later</button>
+    </div>
+  </div>
+
+  <div class="sc__done" data-sc-done hidden tabindex="-1">
+    <h3 data-sc-done-title>Thank you.</h3>
+    <p data-sc-done-text></p>
+    <p data-sc-schedule-wrap hidden><a class="btn" data-sc-schedule target="_blank" rel="noopener">Choose a time for your conversation</a></p>
+    <p class="sc__keep-small">Your assessment reference: <strong data-ref-out></strong></p>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-study-contact]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-sc-form]')!;
+    const err = root.querySelector<HTMLElement>('[data-sc-error]')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-sc-submit]')!;
+    const laterBtn = root.querySelector<HTMLButtonElement>('[data-sc-later]')!;
+    const laterPanel = root.querySelector<HTMLElement>('[data-sc-later-panel]')!;
+    const saveLater = root.querySelector<HTMLButtonElement>('[data-sc-save-later]')!;
+    const done = root.querySelector<HTMLElement>('[data-sc-done]')!;
+    const schedule = root.dataset.schedule || '';
+
+    const setRef = (ref: string) => {
+      root.dataset.ref = ref;
+      (form.elements.namedItem('response_id') as HTMLInputElement).value = ref;
+      root.querySelectorAll<HTMLElement>('[data-ref-out]').forEach((el) => (el.textContent = ref));
+      root.querySelectorAll<HTMLAnchorElement>('[data-ref-link]').forEach((a) => {
+        a.href = `/study/assessment/?ref=${encodeURIComponent(ref)}`;
+        a.textContent = `acre.homes/study/assessment/?ref=${ref}`;
+      });
+      root.querySelector<HTMLElement>('[data-ref-line]')!.hidden = false;
+    };
+    // Exposed for the study page and the continuation page.
+    (window as any).acreStudySetRef = setRef;
+    if (root.dataset.ref) setRef(root.dataset.ref);
+
+    const show = (msg: string) => { err.textContent = msg; err.hidden = false; };
+
+    laterBtn.addEventListener('click', () => {
+      const open = laterPanel.hidden;
+      laterPanel.hidden = !open;
+      laterBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    const send = async (intent: 'schedule' | 'later') => {
+      err.hidden = true;
+      if (!root.dataset.ref) { show('We could not find your study reference. Please use the link from your study confirmation, or call 541.286.5416.'); return; }
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      const first = (form.elements.namedItem('first_name') as HTMLInputElement).value.trim();
+      const last = (form.elements.namedItem('last_name') as HTMLInputElement).value.trim();
+      const consent = (form.elements.namedItem('consent_assessment') as HTMLInputElement).checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('Please enter a valid email address.'); return; }
+      if (intent === 'schedule' && (!first || !last)) { show('Please enter your first and last name.'); return; }
+      if (!consent) { show('Please confirm that ACRE may contact you about your assessment.'); return; }
+
+      (form.elements.namedItem('intent') as HTMLInputElement).value = intent;
+      (form.elements.namedItem('submitted_at') as HTMLInputElement).value = new Date().toISOString();
+      const btn = intent === 'schedule' ? submitBtn : saveLater;
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Saving…';
+      try {
+        const res = await fetch('/__forms.html', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form) as any).toString(),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        root.querySelector<HTMLElement>('.sc__later')!.hidden = true;
+        root.querySelector<HTMLElement>('[data-ref-line]')!.hidden = true;
+        const title = root.querySelector<HTMLElement>('[data-sc-done-title]')!;
+        const text = root.querySelector<HTMLElement>('[data-sc-done-text]')!;
+        if (intent === 'later') {
+          title.textContent = 'Saved. Your assessment will be here when you are ready.';
+          text.textContent = 'We will only use your email to help you arrange your assessment.';
+        } else if (schedule) {
+          title.textContent = `Thank you, ${first}.`;
+          text.textContent = 'Choose a time that suits you for a brief conversation about your home.';
+          const a = root.querySelector<HTMLAnchorElement>('[data-sc-schedule]')!;
+          a.href = schedule;
+          root.querySelector<HTMLElement>('[data-sc-schedule-wrap]')!.hidden = false;
+        } else {
+          title.textContent = `Thank you, ${first}.`;
+          text.textContent = 'We have your details and will contact you to arrange a convenient time for a brief conversation about your home.';
+        }
+        done.hidden = false;
+        done.focus();
+      } catch {
+        btn.disabled = false; btn.textContent = label;
+        show('Your details were not saved. Please try again, or call 541.286.5416.');
+      }
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); send('schedule'); });
+    saveLater.addEventListener('click', () => send('later'));
+  }
+</script>
+
+<style>
+  .sc { max-width: 40rem; }
+  .sc [hidden] { display: none !important; }
+  .sc__ref { font-family: var(--font-sans); font-size: .9rem; color: var(--muted); }
+  .sc__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; margin-bottom: 1.1rem; }
+  .sc__opt { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); }
+  .sc__note { font-size: 1rem; color: var(--muted); margin: .5rem 0 1rem; }
+  .sc__check { display: flex; gap: .7rem; align-items: flex-start; font-size: 1rem; margin-bottom: .8rem; cursor: pointer; }
+  .sc__check input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--chocolate); flex: none; }
+  .sc__error { color: #8a2f1f; font-family: var(--font-sans); font-size: .95rem; }
+  .sc__actions { margin-top: 1.5rem; }
+  .sc__support { font-family: var(--font-sans); font-size: .85rem; color: var(--muted); margin-top: .8rem; }
+  .sc__later { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .sc__later-btn { background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; padding: 0 0 2px; }
+  .sc__later-panel { margin-top: 1.25rem; font-size: 1rem; }
+  .sc__keep { background: var(--paper); border: 1px solid var(--rule); padding: 1rem 1.25rem; font-family: var(--font-sans); font-size: .95rem; word-break: break-all; }
+  .sc__keep a { color: var(--brown); }
+  .sc__done h3 { font-size: 1.6rem; }
+  .sc__done:focus { outline: none; }
+  .sc__keep-small { font-family: var(--font-sans); font-size: .85rem; color: var(--muted); margin-top: 1.5rem; }
+  @media (max-width: 640px) { .sc__grid { grid-template-columns: 1fr; } }
+</style>

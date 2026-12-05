@@ -1,0 +1,36 @@
+---
+// Privacy notice for the homeowner study. DRAFT: retention periods and wording need Marty's approval before launch.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { STUDY } from '../../config/study';
+---
+<BaseLayout
+  title="Homeowner Study Privacy Notice | ACRE"
+  description="How ACRE uses study answers, contact details and photographs shared through the Willamette Valley Homeowner Remodeling Study."
+>
+  <section class="page-head">
+    <div class="container narrow">
+      <span class="eyebrow">The Willamette Valley Homeowner Remodeling Study</span>
+      <h1>How we use this information</h1>
+    </div>
+  </section>
+  <section style="padding-bottom: var(--section);">
+    <div class="container narrow prose">
+      <h2>Your study answers</h2>
+      <p>Your answers to the study questions, your ZIP code and how you reached the study (for example, a mailing) are stored without your name, email or phone number. We use them to understand local remodeling priorities and to improve how we work. Any results we share are reported only in aggregate, never in a way that identifies you. {STUDY.retention.research}</p>
+
+      <h2>Your contact details</h2>
+      <p>If you choose to give us your name, email or phone number, we use them only to coordinate and deliver your Home Opportunity Assessment. They are kept separately from your study answers and linked by your assessment reference. We will not add you to a marketing list unless you tick the separate box that asks for ACRE news.</p>
+
+      <h2>Photographs of your home</h2>
+      <p>If you later share photographs, we use them only to prepare your assessment, which may include AI-assisted visual concepts of your spaces. We will not use your photographs for marketing or any other purpose without asking your separate permission.</p>
+
+      <h2>How long we keep it</h2>
+      <p>{STUDY.retention.contact}</p>
+
+      <h2>Your choices</h2>
+      <p>Taking part is voluntary. You can skip questions, decline or defer your assessment, and ask us at any time to correct or delete your contact details and photographs. Write to <a href="mailto:marty@acre.homes">marty@acre.homes</a> or call <a href="tel:+15412865416">541.286.5416</a>.</p>
+
+      <p class="muted" style="margin-top:2.5rem; font-size:1rem;">Aspen Custom Ranch Enterprises, LLC (ACRE), Philomath, Oregon. Oregon CCB #250993.</p>
+    </div>
+  </section>
+</BaseLayout>

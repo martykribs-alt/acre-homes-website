@@ -36,3 +36,9 @@
   from = "/experience/*"
   to = "/work/"
   status = 301
+
+# Homeowner study: short QR links. acre.homes/m/<batch> lands on /study/ with campaign attribution.
+[[redirects]]
+  from = "/m/:batch"
+  to = "/study/?utm_source=direct_mail&utm_medium=postcard&utm_campaign=willamette_homeowner_study&batch=:batch"
+  status = 302
