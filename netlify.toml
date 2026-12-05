@@ -37,8 +37,9 @@
   to = "/work/"
   status = 301
 
-# Homeowner study: short QR links. acre.homes/m/<batch> lands on /study/ with campaign attribution.
+# Homeowner study: EDDM QR links, one per carrier route. acre.homes/m/<route> (e.g. /m/97330-c012)
+# lands on /study/ with campaign attribution. No personal information is ever in these links.
 [[redirects]]
   from = "/m/:batch"
-  to = "/study/?utm_source=direct_mail&utm_medium=postcard&utm_campaign=willamette_homeowner_study&batch=:batch"
+  to = "/study/?utm_source=direct_mail&utm_medium=eddm&utm_campaign=willamette_homeowner_study&batch=:batch"
   status = 302

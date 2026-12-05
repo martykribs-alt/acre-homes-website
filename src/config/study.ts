@@ -4,12 +4,12 @@
 export const STUDY = {
   campaign: 'willamette_homeowner_study',
   defaultSource: 'direct_mail',
-  defaultMedium: 'postcard',
+  defaultMedium: 'eddm', // USPS Every Door Direct Mail (Retail)
 
-  // Google Calendar appointment schedule for "ACRE — Home Opportunity Conversation" (15–20 min).
-  // Leave empty until the schedule exists in Google Calendar. While empty, the site does NOT show
-  // a booking button; it records the participant's contact details and says ACRE will reach out.
-  scheduleUrl: '',
+  // Booking: the site's existing ACRE Google Calendar appointment schedule (same one /book/ embeds).
+  // The assessment conversation is limited to 15 minutes. If a dedicated 15-minute schedule is created,
+  // replace this URL with it. Set to '' to hide the booking button.
+  scheduleUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1ed_6fgtwtyHjokpe2ZhKx_BFiMIPQLPQjzb5Sv1gpJQWq77Iu0uHlUWdqqPGsRPq-6YUGqKp4',
 
   // Pilot geography. A response from any ZIP still earns an assessment record; ZIPs outside this
   // list are flagged "outside pilot area" for Marty's review. Boundary to be confirmed before launch.
