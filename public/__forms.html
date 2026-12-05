@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="robots" content="noindex" /><title>Form definitions</title></head>
+<body>
+  <!-- Static skeletons so Netlify registers the study forms. Field names must match src/pages/study/*. -->
+
+  <!-- Research record: no names, email or phone. -->
+  <form name="homeowner-study" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="homeowner-study" />
+    <input name="bot-field" />
+    <input name="response_id" />
+    <input name="zip" />
+    <input name="zip_in_pilot" />
+    <input name="entitlement_status" />
+    <input name="q1_improvements" />
+    <input name="q1_other" />
+    <input name="q2_barriers" />
+    <input name="q2_other" />
+    <input name="q3_experience" />
+    <input name="q3_other" />
+    <input name="q4_collaboration" />
+    <input name="q5_timing" />
+    <input name="q6_investment" />
+    <textarea name="q7_wish"></textarea>
+    <input name="submitted_at" />
+    <input name="campaign" />
+    <input name="source" />
+    <input name="medium" />
+    <input name="content" />
+    <input name="batch" />
+    <input name="segment" />
+  </form>
+
+  <!-- Relationship record: created only when a participant gives contact details. Linked by response_id. -->
+  <form name="study-assessment-contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="study-assessment-contact" />
+    <input name="bot-field" />
+    <input name="first_name" />
+    <input name="last_name" />
+    <input name="email" type="email" />
+    <input name="phone" />
+    <input name="response_id" />
+    <input name="intent" />
+    <input name="consent_assessment" />
+    <input name="consent_marketing" />
+    <input name="submitted_at" />
+    <input name="subject" />
+  </form>
+</body>
+</html>
