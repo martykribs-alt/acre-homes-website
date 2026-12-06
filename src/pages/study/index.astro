@@ -1,0 +1,422 @@
+---
+// Willamette Valley Homeowner Remodeling Study: campaign landing page, questionnaire and completion.
+// Customer-facing copy is the approved brief copy (Marketing Campaign & Website Implementation Brief). Do not edit without approval.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StudyContact from '../../components/StudyContact.astro';
+import { Image } from 'astro:assets';
+import { STUDY } from '../../config/study';
+import heroImg from '../../assets/hp003/va-009-selections.jpg';
+import coverImg from '../../assets/remodel/render-kitchen.jpg';
+
+type Q = {
+  key: string; title: string; hint?: string; type: 'multi' | 'single' | 'text' | 'zip';
+  max?: number; options?: string[]; exclusive?: string[]; other?: boolean; skippable?: boolean;
+};
+
+const questions: Q[] = [
+  { key: 'q1_improvements', type: 'multi', title: 'What improvements have you considered making to your home?', hint: 'Select all that apply.',
+    options: ['Kitchen remodel', 'Bathroom or primary suite', 'Home addition', 'Whole-home remodel', 'Outdoor living spaces', 'Aging-in-place improvements', 'Energy efficiency or home performance', 'Other', 'I’m simply exploring possibilities', 'I am not currently considering improvements'],
+    exclusive: ['I am not currently considering improvements'], other: true },
+  { key: 'q2_barriers', type: 'multi', title: 'What has prevented you from moving forward with home improvements?', hint: 'Select all that apply.',
+    options: ['Uncertainty about the cost', 'Finding a contractor I trust', 'Uncertainty about design possibilities', 'Concerns about disruption to daily life', 'Financing the project', 'Concerns about construction timelines', 'Previous negative remodeling experiences', 'Difficulty knowing where to begin', 'Nothing — I am ready to explore', 'Other'],
+    exclusive: ['Nothing — I am ready to explore'], other: true, skippable: true },
+  { key: 'q3_experience', type: 'multi', max: 3, title: 'What would make remodeling your home a more enjoyable experience?', hint: 'Select up to three.',
+    options: ['Greater confidence in the cost before construction begins', 'Seeing and experiencing the finished spaces before construction', 'Having a single point of contact throughout the process', 'Clear and consistent communication', 'Confidence in the quality of craftsmanship', 'A dependable construction schedule', 'Less disruption to everyday life', 'Professional guidance through design decisions', 'Other'],
+    other: true, skippable: true },
+  { key: 'q4_collaboration', type: 'single', title: 'How would you prefer to participate in the design process?', hint: 'Select one.',
+    options: ['Collaborate closely with the design team', 'Review options and make key decisions', 'Have a professional team guide most decisions', 'I’m not sure yet'], skippable: true },
+  { key: 'q5_timing', type: 'single', title: 'When might you consider undertaking improvements to your home?', hint: 'Select one.',
+    options: ['Within six months', 'Within six to twelve months', 'Within one to two years', 'More than two years from now', 'I’m simply exploring possibilities', 'I have no current plans to remodel'], skippable: true },
+  { key: 'q6_investment', type: 'single', title: 'What level of investment might you consider for improvements to your home?', hint: 'Select one.',
+    options: ['Under $50,000', '$50,000–$100,000', '$100,000–$250,000', '$250,000–$500,000', 'Over $500,000', 'I need help understanding what improvements might cost', 'Prefer not to answer'], skippable: true },
+  { key: 'q7_wish', type: 'text', title: 'What is one thing you wish contractors did differently?', hint: 'Optional.', skippable: true },
+  { key: 'zip', type: 'zip', title: 'What is the ZIP code of your home?', hint: 'This helps ACRE understand local remodeling priorities.' },
+];
+const total = questions.length;
+---
+<BaseLayout
+  title="The Willamette Valley Homeowner Remodeling Study | ACRE"
+  description="Share your perspective in ACRE's local homeowner study. In exchange for your participation, receive a personalized Home Opportunity Assessment."
+>
+  <!-- Section 1: Hero -->
+  <section class="sh">
+    <div class="container sh__grid">
+      <div class="sh__text">
+        <span class="eyebrow">The Willamette Valley Homeowner Remodeling Study</span>
+        <h1>How can your contractor make remodeling your home an experience you actually enjoy?</h1>
+        <p class="lede">You shouldn’t have to wait until your remodel is finished to find out if you love it.</p>
+        <p>We’re conducting a local homeowner study to better understand your aspirations, concerns and expectations when considering improvements to your home.</p>
+        <div class="btn-row">
+          <a href="#questionnaire" class="btn" data-start>Share your perspective</a>
+        </div>
+        <p class="sh__support">Approximately two minutes.</p>
+      </div>
+      <figure class="sh__img"><Image src={heroImg} alt="Two homeowners and an advisor at a timber table reviewing material samples, floor plans and a kitchen design on screen." widths={[700, 1100, 1600]} sizes="(max-width: 960px) 100vw, 640px" loading="eager" fetchpriority="high" /></figure>
+    </div>
+  </section>
+
+  <!-- Section 2: An exchange of value -->
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">An exchange of value</span>
+          <h2>Your perspective. Our expertise.</h2>
+        </div>
+        <div>
+          <p>Your experience as a homeowner helps us understand how the remodeling process can be improved.</p>
+          <p>In exchange for your participation, ACRE will prepare a personalized Home Opportunity Assessment exploring the possibilities of your home.</p>
+          <p class="lede">Your perspective helps us improve the remodeling experience. Our expertise helps you explore your home’s potential.</p>
+        </div>
+      </div>
+      <div class="xv">
+        <div class="xv__col">
+          <h3>What you contribute</h3>
+          <ul class="fit">
+            <li>Your experience as a homeowner.</li>
+            <li>Your aspirations for your home.</li>
+            <li>Your concerns about remodeling.</li>
+            <li>Your perspective on what contractors could do better.</li>
+          </ul>
+        </div>
+        <div class="xv__col">
+          <h3>What ACRE contributes</h3>
+          <ul class="fit">
+            <li>Professional project development expertise.</li>
+            <li>Creative exploration of your home’s possibilities.</li>
+            <li>Preliminary investment and timeline insights.</li>
+            <li>Practical guidance for moving forward.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="xv__terms">No cost. No obligation to undertake a project.</p>
+    </div>
+  </section>
+
+  <!-- Section 3: What you will receive -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">What you will receive</span>
+          <h2>Your Home Opportunity Assessment</h2>
+          <p class="lede">A personalized preliminary exploration of your home’s potential, prepared using information you share with us.</p>
+        </div>
+        <div>
+          <p>Your assessment will include:</p>
+          <ul class="fit">
+            <li>A summary of your home’s characteristics and your aspirations.</li>
+            <li>Potential design and layout opportunities.</li>
+            <li>Illustrative visual concepts, where appropriate.</li>
+            <li>Preliminary investment and timeline considerations.</li>
+            <li>Potential constraints and recommended next steps.</li>
+          </ul>
+          <p style="margin-top:1.5rem;">This is intended to help you make more informed decisions about your home, whether you are considering a project now or simply exploring future possibilities.</p>
+        </div>
+      </div>
+
+      <figure class="pv" aria-labelledby="pv-cap">
+        <p class="pv__tag">Example only. A fictional home, not an assessment prepared for you.</p>
+        <div class="pv__spread">
+          <div class="pv__cover">
+            <Image src={coverImg} alt="A kitchen with natural wood cabinetry, a vaulted timber ceiling and a tall window onto oak trees." widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 640px" loading="lazy" />
+            <div class="pv__cover-text">
+              <span class="pv__brand">ACRE</span>
+              <p class="pv__title">Your home’s next chapter.</p>
+              <p class="pv__sub">Home Opportunity Assessment</p>
+              <p class="pv__meta">Prepared for: Example Homeowner<br />Property: Example residence, Willamette Valley</p>
+              <p class="pv__sig">More creativity. Less uncertainty.</p>
+            </div>
+          </div>
+          <ol class="pv__pages">
+            <li><span>01</span>Your home’s next chapter.</li>
+            <li><span>02</span>What we’ve heard.</li>
+            <li><span>03</span>A different way to experience your home.</li>
+            <li><span>04</span>What might it take?</li>
+            <li><span>05</span>Build it twice. Once virtually.</li>
+          </ol>
+        </div>
+        <figcaption id="pv-cap">The five sections of a Home Opportunity Assessment, shown with an illustrative cover.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Section 4: Study questionnaire -->
+  <section class="section section--stone" id="questionnaire">
+    <div class="container narrow">
+      <div class="qz" data-quiz>
+        <noscript><p>The study needs JavaScript. You can also share your perspective by calling <a href="tel:+15412865416">541.286.5416</a>.</p></noscript>
+
+        <form name="homeowner-study" method="POST" data-quiz-form novalidate>
+          <input type="hidden" name="form-name" value="homeowner-study" />
+          <p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <input type="hidden" name="response_id" />
+          <input type="hidden" name="zip_in_pilot" />
+          <input type="hidden" name="entitlement_status" />
+          {questions.filter(q => q.type === 'multi').map(q => <input type="hidden" name={q.key} />)}
+          <input type="hidden" name="submitted_at" />
+          <input type="hidden" name="campaign" value={STUDY.campaign} />
+          <input type="hidden" name="source" />
+          <input type="hidden" name="medium" />
+          <input type="hidden" name="content" />
+          <input type="hidden" name="batch" />
+          <input type="hidden" name="segment" />
+
+          <div class="qz__progress" aria-hidden="true"><span data-bar></span></div>
+          <p class="qz__count" data-count aria-live="polite">Question 1 of {total}</p>
+
+          {questions.map((q, i) => (
+            <fieldset class="qz__step" data-step={i} data-type={q.type} data-key={q.key} data-max={q.max ?? ''} data-skippable={q.skippable ? '1' : ''} hidden={i !== 0}>
+              <legend><span class="qz__title" tabindex="-1">{q.title}</span></legend>
+              {q.hint && <p class="qz__hint">{q.hint}</p>}
+
+              {(q.type === 'multi' || q.type === 'single') && (
+                <div class="qz__opts">
+                  {q.options!.map((o, j) => (
+                    <label class="qz__opt">
+                      <input type={q.type === 'multi' ? 'checkbox' : 'radio'} name={q.type === 'multi' ? `${q.key}__opt` : q.key} value={o} data-exclusive={q.exclusive?.includes(o) ? '1' : ''} />
+                      <span>{o}</span>
+                    </label>
+                  ))}
+                </div>
+              )}
+              {q.other && (
+                <div class="qz__other" data-other hidden>
+                  <label class="qz__lbl" for={`${q.key}-other`}>Other (optional)</label>
+                  <input id={`${q.key}-other`} name={q.key.replace(/_.*/, '') + '_other'} type="text" maxlength="200" />
+                </div>
+              )}
+              {q.type === 'text' && (
+                <textarea name={q.key} rows="4" maxlength="1500" aria-label={q.title}></textarea>
+              )}
+              {q.type === 'zip' && (
+                <input class="qz__zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" aria-label="Five-digit ZIP code" placeholder="97330" />
+              )}
+              <p class="qz__err" data-err role="alert"></p>
+            </fieldset>
+          ))}
+
+          <div class="qz__nav">
+            <button type="button" class="btn btn--ghost" data-back hidden>Back</button>
+            <button type="button" class="qz__skip" data-skip hidden>Skip this question</button>
+            <button type="button" class="btn" data-next>Continue</button>
+          </div>
+          <p class="qz__privacy">Your study answers are kept separate from any contact details. <a href="/study/privacy/">How we use this information</a>.</p>
+        </form>
+
+        <!-- Completion (shown only after the backend confirms receipt) -->
+        <div class="qz__done" data-done hidden>
+          <span class="eyebrow">The Willamette Valley Homeowner Remodeling Study</span>
+          <h2 tabindex="-1" data-done-title>You’ve shared your perspective. Now let us share ours.</h2>
+          <p>Thank you for contributing to our homeowner study.</p>
+          <p>As promised, we look forward to preparing your personalized Home Opportunity Assessment.</p>
+          <h3 class="qz__done-sub">Let’s get to know your home.</h3>
+          <p>A brief conversation will help us understand your property, your aspirations and the possibilities you’d like us to explore.</p>
+          <StudyContact />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { STUDY } from '../../config/study';
+
+  const form = document.querySelector<HTMLFormElement>('[data-quiz-form]')!;
+  const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('.qz__step'));
+  const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+  const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+  const skip = form.querySelector<HTMLButtonElement>('[data-skip]')!;
+  const bar = form.querySelector<HTMLElement>('[data-bar]')!;
+  const count = form.querySelector<HTMLElement>('[data-count]')!;
+  const total = steps.length;
+  let cur = 0;
+
+  // Attribution from the QR / campaign URL. Never carries personal information.
+  const qs = new URLSearchParams(location.search);
+  const setVal = (n: string, v: string) => { const el = form.elements.namedItem(n) as HTMLInputElement | null; if (el) el.value = v; };
+  setVal('source', qs.get('utm_source') || (qs.has('utm_campaign') ? STUDY.defaultSource : 'website'));
+  setVal('medium', qs.get('utm_medium') || (qs.has('utm_campaign') ? STUDY.defaultMedium : 'organic'));
+  setVal('campaign', qs.get('utm_campaign') || STUDY.campaign);
+  setVal('content', qs.get('utm_content') || '');
+  setVal('batch', qs.get('batch') || '');
+  setVal('segment', qs.get('seg') || '');
+
+  const answered = (s: HTMLFieldSetElement) => {
+    const t = s.dataset.type;
+    if (t === 'multi' || t === 'single') return !!s.querySelector('input:checked');
+    if (t === 'text') return !!(s.querySelector('textarea') as HTMLTextAreaElement).value.trim();
+    if (t === 'zip') return /^\d{5}$/.test((s.querySelector('input') as HTMLInputElement).value.trim());
+    return false;
+  };
+
+  const render = () => {
+    steps.forEach((s, i) => (s.hidden = i !== cur));
+    const s = steps[cur];
+    back.hidden = cur === 0;
+    skip.hidden = !s.dataset.skippable;
+    next.textContent = cur === total - 1 ? 'Complete the study' : 'Continue';
+    bar.style.width = `${(cur / total) * 100}%`;
+    count.textContent = `Question ${cur + 1} of ${total}`;
+  };
+
+  const err = (s: HTMLFieldSetElement, msg: string) => { const e = s.querySelector<HTMLElement>('[data-err]')!; e.textContent = msg; };
+
+  // Option behaviour: exclusive answers, "up to three", and the optional "Other" text box.
+  steps.forEach((s) => {
+    s.addEventListener('input', () => err(s, ''));
+    s.addEventListener('change', (ev) => {
+      const t = ev.target as HTMLInputElement;
+      err(s, '');
+      if (s.dataset.type === 'multi' && t.type === 'checkbox') {
+        const boxes = Array.from(s.querySelectorAll<HTMLInputElement>('input[type=checkbox]'));
+        if (t.checked && t.dataset.exclusive) boxes.forEach((b) => { if (b !== t) b.checked = false; });
+        if (t.checked && !t.dataset.exclusive) boxes.forEach((b) => { if (b.dataset.exclusive) b.checked = false; });
+        const max = Number(s.dataset.max || 0);
+        if (max && boxes.filter((b) => b.checked).length > max) { t.checked = false; err(s, `Please choose up to ${max}.`); }
+      }
+      const other = s.querySelector<HTMLElement>('[data-other]');
+      if (other) other.hidden = !s.querySelector<HTMLInputElement>('input[value="Other"]:checked');
+    });
+  });
+
+  const focusTitle = () => steps[cur].querySelector<HTMLElement>('.qz__title')?.focus({ preventScroll: true });
+
+  const go = (to: number) => { cur = to; render(); focusTitle(); form.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+  back.addEventListener('click', () => go(Math.max(0, cur - 1)));
+  skip.addEventListener('click', () => { const s = steps[cur]; s.querySelectorAll<HTMLInputElement>('input:checked').forEach((i) => (i.checked = false)); const ta = s.querySelector('textarea'); if (ta) ta.value = ''; if (cur < total - 1) go(cur + 1); });
+  next.addEventListener('click', () => {
+    const s = steps[cur];
+    if (!answered(s)) {
+      if (s.dataset.type === 'zip') return err(s, 'Please enter your five-digit ZIP code.');
+      if (s.dataset.skippable) { if (cur < total - 1) go(cur + 1); return; }
+      return err(s, 'Please choose at least one answer.');
+    }
+    if (cur < total - 1) return go(cur + 1);
+    submit();
+  });
+
+  const makeRef = () => {
+    const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const b = new Uint8Array(6); crypto.getRandomValues(b);
+    return 'WVS-' + Array.from(b, (x) => a[x % a.length]).join('');
+  };
+
+  async function submit() {
+    const s = steps[cur];
+    // Multi-select answers travel as one field each, separated by " | ".
+    steps.filter((x) => x.dataset.type === 'multi').forEach((x) => {
+      const vals = Array.from(x.querySelectorAll<HTMLInputElement>('input[type=checkbox]:checked')).map((b) => b.value);
+      setVal(x.dataset.key!, vals.join(' | '));
+    });
+    const zip = (form.elements.namedItem('zip') as HTMLInputElement).value.trim();
+    const inPilot = (STUDY.pilotZips as readonly string[]).includes(zip);
+    const ref = makeRef();
+    setVal('response_id', ref);
+    setVal('zip_in_pilot', inPilot ? 'yes' : 'no');
+    setVal('entitlement_status', inPilot ? 'Earned — awaiting coordination' : 'Earned — outside pilot area, review');
+    setVal('submitted_at', new Date().toISOString());
+
+    const body = new URLSearchParams();
+    new FormData(form).forEach((v, k) => { if (!k.endsWith('__opt')) body.append(k, String(v)); });
+
+    next.disabled = true; back.disabled = true; next.textContent = 'Saving…';
+    try {
+      const res = await fetch('/__forms.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+      if (!res.ok) throw new Error(String(res.status));
+      try { localStorage.setItem('acre_study_ref', ref); } catch {}
+      form.hidden = true;
+      const done = document.querySelector<HTMLElement>('[data-done]')!;
+      done.hidden = false;
+      (window as any).acreStudySetRef?.(ref);
+      done.querySelector<HTMLElement>('[data-done-title]')?.focus();
+      done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch {
+      next.disabled = false; back.disabled = false; next.textContent = 'Complete the study';
+      err(s, 'Your answers have not been saved yet. Please check your connection and select Complete the study again, or call 541.286.5416.');
+    }
+  }
+
+  document.querySelector('[data-start]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('questionnaire')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(focusTitle, 400);
+  });
+
+  render();
+</script>
+
+<style>
+  .qz [hidden], .sc [hidden] { display: none !important; }
+  .sh { padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); }
+  .sh__grid { display: grid; grid-template-columns: 6fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .sh h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); max-width: 20ch; }
+  .sh__support { font-family: var(--font-sans); font-size: .85rem; color: var(--muted); margin-top: .9rem; }
+  .sh__img { margin: 0; }
+  .sh__img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+  .xv { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); margin-top: 3rem; }
+  .xv__col h3 { font-size: 1.35rem; margin-bottom: 0; }
+  .xv__col .fit { margin-top: 1rem; }
+  .xv__terms { font-family: var(--font-sans); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--chocolate); font-weight: 600; margin-top: 2.5rem; }
+
+  .pv { margin: 3.5rem 0 0; }
+  .pv__tag { display: inline-block; font-family: var(--font-sans); font-size: .75rem; letter-spacing: .06em; background: var(--chocolate-deep); color: var(--cream); padding: .35rem .7rem; margin-bottom: 1rem; }
+  .pv__spread { display: grid; grid-template-columns: 7fr 5fr; border: 1px solid var(--rule); background: #fff; }
+  .pv__cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+  .pv__cover img { width: 100%; height: 100%; object-fit: cover; }
+  .pv__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,20,16,.72), rgba(30,20,16,.15) 70%); }
+  .pv__cover-text { position: absolute; inset: 0; z-index: 1; padding: clamp(1.25rem, 3vw, 2.5rem); color: var(--cream); display: flex; flex-direction: column; }
+  .pv__brand { font-family: var(--font-sans); letter-spacing: .4em; font-size: .8rem; font-weight: 600; }
+  .pv__title { font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.15; margin: auto 0 .4rem; max-width: 12ch; }
+  .pv__sub { font-family: var(--font-sans); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 1rem; }
+  .pv__meta { font-family: var(--font-sans); font-size: .8rem; opacity: .85; margin-bottom: .6rem; }
+  .pv__sig { font-style: italic; font-size: .95rem; margin: 0; opacity: .9; }
+  .pv__pages { list-style: none; margin: 0; padding: clamp(1.25rem, 3vw, 2.25rem); display: flex; flex-direction: column; justify-content: center; }
+  .pv__pages li { padding: .85rem 0; border-bottom: 1px solid var(--rule); font-size: 1.05rem; color: var(--chocolate-deep); }
+  .pv__pages li:last-child { border-bottom: 0; }
+  .pv__pages span { display: inline-block; width: 2.5rem; font-family: var(--font-sans); font-size: .72rem; letter-spacing: .16em; color: var(--brown); font-weight: 600; }
+  .pv figcaption { font-family: var(--font-sans); font-size: .85rem; color: var(--muted); margin-top: .9rem; }
+
+  .qz { background: var(--paper); border: 1px solid var(--rule); padding: clamp(1.5rem, 4vw, 3rem); scroll-margin-top: 100px; }
+  .qz__progress { height: 3px; background: var(--rule); margin-bottom: 1rem; }
+  .qz__progress span { display: block; height: 100%; width: 0; background: var(--brown); transition: width .3s; }
+  .qz__count { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .qz__step { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .qz__step legend { padding: 0; margin-bottom: .5rem; }
+  .qz__title { display: block; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; color: var(--chocolate-deep); }
+  .qz__title:focus { outline: none; }
+  .qz__hint { font-family: var(--font-sans); font-size: .9rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .qz__opts { display: grid; gap: .6rem; }
+  .qz__opt { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border: 1px solid var(--rule); background: #fff; cursor: pointer; font-size: 1.05rem; line-height: 1.35; min-height: 3.4rem; transition: border-color .15s, background .15s; }
+  .qz__opt:hover { border-color: var(--brown-soft); }
+  .qz__opt input { width: 1.3rem; height: 1.3rem; accent-color: var(--chocolate); flex: none; margin: 0; }
+  .qz__opt:has(input:checked) { border-color: var(--chocolate); background: var(--cream); }
+  .qz__opt:has(input:focus-visible) { outline: 2px solid var(--brown); outline-offset: 1px; }
+  .qz__other { margin-top: .9rem; display: grid; gap: .4rem; }
+  .qz__lbl { font-family: var(--font-sans); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--chocolate); font-weight: 600; }
+  .qz input[type=text], .qz textarea { font: inherit; font-size: 1.05rem; padding: .85rem 1rem; border: 1px solid var(--rule); background: #fff; color: var(--ink); border-radius: 0; width: 100%; }
+  .qz__zip { max-width: 10rem; font-size: 1.4rem !important; letter-spacing: .1em; }
+  .qz input:focus, .qz textarea:focus { outline: 2px solid var(--brown); outline-offset: -1px; }
+  .qz__err { color: #8a2f1f; font-family: var(--font-sans); font-size: .95rem; margin: .9rem 0 0; min-height: 1.5em; }
+  .qz__nav { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+  .qz__nav [data-next] { margin-left: auto; }
+  .qz__nav .btn:disabled { opacity: .6; cursor: wait; }
+  .qz__skip { background: none; border: 0; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); text-decoration: underline; cursor: pointer; padding: .5rem 0; }
+  .qz__privacy { font-family: var(--font-sans); font-size: .8rem; color: var(--muted); margin: 1.75rem 0 0; }
+  .qz__privacy a { color: var(--brown); }
+  .qz__done { scroll-margin-top: 100px; }
+  .qz__done h2:focus { outline: none; }
+  .qz__done-sub { margin-top: 2rem; font-size: 1.5rem; }
+
+  @media (max-width: 960px) {
+    .sh__grid { grid-template-columns: 1fr; }
+    .pv__spread { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .xv { grid-template-columns: 1fr; }
+    .qz__nav [data-next] { width: 100%; margin-left: 0; order: -1; }
+    .qz__nav [data-back] { order: 1; }
+  }
+</style>

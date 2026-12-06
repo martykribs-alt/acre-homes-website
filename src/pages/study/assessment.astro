@@ -1,0 +1,47 @@
+---
+// Continuation link for study participants who chose "I'll arrange my assessment later".
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StudyContact from '../../components/StudyContact.astro';
+---
+<BaseLayout
+  title="Your Home Opportunity Assessment | ACRE"
+  description="Arrange the Home Opportunity Assessment you earned by taking part in the Willamette Valley Homeowner Remodeling Study."
+>
+  <section class="page-head">
+    <div class="container narrow">
+      <span class="eyebrow">The Willamette Valley Homeowner Remodeling Study</span>
+      <h1>Let’s get to know your home.</h1>
+      <p class="lede">A brief conversation will help us understand your property, your aspirations and the possibilities you’d like us to explore.</p>
+    </div>
+  </section>
+  <section style="padding-bottom: var(--section);">
+    <div class="container narrow">
+      <div data-has-ref hidden><StudyContact /></div>
+      <div data-no-ref hidden>
+        <p>This page opens from the link you received when you completed the study. If you've misplaced it, call <a href="tel:+15412865416">541.286.5416</a> or email <a href="mailto:marty@acre.homes">marty@acre.homes</a> and we'll find your study record.</p>
+        <p>Haven't taken part yet? <a href="/study/" class="text-link">Share your perspective</a></p>
+      </div>
+      <p class="robots-note"><a href="/study/privacy/">How we use this information</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const fromUrl = new URLSearchParams(location.search).get('ref') || '';
+  let stored = '';
+  try { stored = localStorage.getItem('acre_study_ref') || ''; } catch {}
+  const ref = /^WVS-[A-Z0-9]{6}$/.test(fromUrl) ? fromUrl : (/^WVS-[A-Z0-9]{6}$/.test(stored) ? stored : '');
+  if (ref) {
+    document.querySelector<HTMLElement>('[data-has-ref]')!.hidden = false;
+    const sc = document.querySelector<HTMLElement>('[data-study-contact]');
+    if (sc) sc.dataset.ref = ref; // read by StudyContact on init, whichever script runs first
+    (window as any).acreStudySetRef?.(ref);
+  } else {
+    document.querySelector<HTMLElement>('[data-no-ref]')!.hidden = false;
+  }
+</script>
+
+<style>
+  .robots-note { font-family: var(--font-sans); font-size: .8rem; margin-top: 2.5rem; }
+  .robots-note a { color: var(--brown); }
+</style>

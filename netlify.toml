@@ -36,3 +36,11 @@
   from = "/experience/*"
   to = "/work/"
   status = 301
+
+# Homeowner study: the mailer's single QR code points to acre.homes/m/eddm, which lands on /study/
+# tagged as the EDDM campaign. Geography comes from the survey's ZIP answer (processed in the CRM).
+# A later drop can use its own code (e.g. /m/eddm2). No personal information is ever in these links.
+[[redirects]]
+  from = "/m/:batch"
+  to = "/study/?utm_source=direct_mail&utm_medium=eddm&utm_campaign=willamette_homeowner_study&batch=:batch"
+  status = 302
