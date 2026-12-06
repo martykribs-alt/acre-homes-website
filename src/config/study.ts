@@ -13,7 +13,7 @@ export const STUDY = {
 
   // Pilot geography. A response from any ZIP still earns an assessment record; ZIPs outside this
   // list are flagged "outside pilot area" for Marty's review. Boundary to be confirmed before launch.
-  pilotZips: ['97330', '97331', '97333', '97370'],
+  pilotZips: ['97401', '97403', '97405', '97408', '97330', '97331', '97333', '97370'], // Eugene first, then Corvallis/Philomath
 
   // Retention placeholders shown in the privacy notice. Confirm before launch.
   retention: {
