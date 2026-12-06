@@ -92,6 +92,11 @@ p { margin: 0 0 1.1rem; }
 .site-nav a.site-nav__cta { border: 1px solid var(--chocolate); padding: 0.7rem 1.1rem; }
 .site-nav a.site-nav__cta:hover { background: var(--chocolate); color: var(--cream); }
 .nav-toggle { display: none; }
+/* Seven nav items: tighten the desktop bar on narrower laptops so the logo keeps its room. */
+@media (max-width: 1240px) {
+  .site-nav { gap: 1.4rem; }
+  .site-logo__sub { display: none; }
+}
 
 /* ---------- Buttons ---------- */
 .btn {
