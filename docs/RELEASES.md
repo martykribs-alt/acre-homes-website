@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-06 | #32 | | 1 | /study: assessment preview tag now reads "Visualization Example" (dictated by Marty) |
 | 2026-12-06 | #30 | | 2 | Willamette Valley Homeowner Remodeling Study: /study landing page and questionnaire (Netlify Forms: homeowner-study, study-assessment-contact), assessment coordination and booking via the ACRE appointment schedule, /study/assessment continuation link, /study/privacy, homepage study band under the hero, footer link, /m/:batch EDDM QR redirect. Approved by Marty |
 | 2026-12-03 | #29 | | 2 | How We Work: VA-017 "A Better Way to Build" video band at top (muted loop, "Play with sound"; 17.3 MB re-encoded to 2.1 MB); page renamed How It Works → How We Work in menu, footer, title and home link (URL stays /approach/). Approved by Marty |
 | 2026-12-02 | #28 | | 1 | How It Works: remove the "A process built to take the guesswork out" intro; walkthrough section now opens the page (its heading becomes the H1) |
