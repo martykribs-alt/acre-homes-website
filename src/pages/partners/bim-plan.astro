@@ -1,0 +1,166 @@
+---
+// Unlisted page for trade partner review: ACRE capabilities sheet, then the BIM execution plan
+// (systems and handoffs, click to reveal by phase). Not linked from site navigation; noindex via
+// meta tag and the /partners/* X-Robots-Tag header in netlify.toml.
+import '../../styles/global.css';
+import handoffs from '../../partials/bim-plan-handoffs.html?raw';
+
+const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM execution plan: trade partner comments');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Building technology and BIM execution plan | ACRE</title>
+  <meta name="description" content="ACRE's building technology capabilities and BIM execution plan, shared with trade partners for review and concurrence." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style is:global>
+    .bar { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .bar .container { display: flex; align-items: center; gap: 1.25rem; min-height: 64px; flex-wrap: wrap; padding-block: .5rem; }
+    .bar img { width: 80px; height: auto; }
+    .bar nav { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-left: auto; align-items: center; font-family: var(--font-sans); font-size: .85rem; }
+    .bar nav a { text-decoration: none; color: var(--chocolate); min-height: 44px; display: inline-flex; align-items: center; }
+    .bar nav a:hover { color: var(--brown); }
+    .bar .btn { padding: .75rem 1.1rem; }
+    .doc-w { max-width: 1040px; }
+    .page { padding: clamp(2rem, 5vw, 3.5rem) 0 3rem; }
+    .ask { background: var(--cream); border-left: 4px solid var(--brown); padding: 1.25rem 1.5rem; margin: 2.5rem 0 0; font-family: var(--font-sans); font-size: 1rem; }
+    .ask h2 { font-family: var(--font-serif); font-size: 1.4rem; margin: 0 0 .5rem; }
+    .ask a { color: var(--brown); }
+    footer.doc-foot { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
+    footer.doc-foot a { color: var(--chocolate); }
+
+    /* BIM execution plan: carried over from the reviewed by-phase document */
+    .bep { --clay:#A16C4D; --clay-dk:#553E3B; --ink:#22241F; --slate:#6B6F66; --sand:#F2F1EC; --rule:#D8D6CD; --sand-2:#E8E6DE; --surface:#FCFCFB;
+      background: var(--surface); color: var(--ink); font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; margin-top: 3rem; padding: 24px 18px 32px; border-top: 2px solid var(--clay); }
+    .bep * { box-sizing: border-box; min-width: 0; }
+    .bep-head { display: flex; gap: 20px; align-items: flex-start; border-bottom: 2px solid var(--clay); padding-bottom: 18px; }
+    .bep-head img { width: 80px; flex: none; }
+    .bep-head h2 { margin-top: -5px !important; }
+    .bep h2 { margin: 0; font-family: inherit; font-size: 30px; line-height: 1.1; color: var(--clay-dk); font-weight: 700; letter-spacing: 0; }
+    .bep .sub { margin: 8px 0 0; color: var(--slate); }
+    .bep .stamp { font-size: 13px; color: var(--slate); margin: 6px 0 0; }
+    .bep .h { font-family: inherit; color: var(--clay-dk); font-size: 20px; margin: 30px 0 10px; font-weight: 700; }
+    .bep .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+    .bep .nav a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--clay); border-radius: 8px; color: var(--clay-dk); font-weight: 700; text-decoration: none; }
+    .bep .legend { font-size: 14px; color: var(--slate); margin: 6px 0 14px; }
+    .bep .legend .f { color: var(--clay); font-weight: 700; } .bep .legend .to { color: var(--clay-dk); font-weight: 700; }
+    .bep .phase { border: 1px solid var(--rule); border-radius: 10px; margin: 0 0 10px; background: var(--surface); scroll-margin-top: 80px; }
+    .bep .phase[open] { border-color: var(--clay); }
+    .bep summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 56px; }
+    .bep summary::-webkit-details-marker { display: none; }
+    .bep .k { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--surface); font-weight: 700; }
+    .bep .pre .k { background: var(--clay-dk); } .bep .con .k { background: var(--clay); }
+    .bep .t b { display: block; color: var(--clay-dk); } .bep .t i { display: block; font-style: normal; color: var(--slate); font-size: 14px; }
+    .bep .bl { margin-left: auto; font-size: 12px; color: var(--slate); }
+    .bep .rel { margin: 0 16px 12px; background: var(--clay-dk); color: var(--surface); border-radius: 8px; padding: 10px 14px; }
+    .bep .con .rel { background: var(--clay); }
+    .bep .rel span { font-size: 12px; opacity: .85; display: block; } .bep .rel b { display: block; } .bep .rel p { margin: 2px 0 0; font-size: 15px; }
+    .bep ul { list-style: none; margin: 0; padding: 0 16px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bep .ex { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; }
+    .bep .ex.acre { background: var(--sand-2); border-left: 4px solid var(--clay-dk); }
+    .bep .ex .who { font-size: 12px; color: var(--slate); } .bep .ex b { color: var(--ink); } .bep .ex p { margin: 2px 0 6px; font-size: 15px; flex: 1; }
+    .bep .f { color: var(--clay); font-weight: 600; font-size: 14px; } .bep .to { color: var(--clay-dk); font-weight: 700; font-size: 14px; }
+    .bep ul.parties { padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bep .parties li { background: var(--sand); border-radius: 8px; padding: 10px 12px; } .bep .parties li.acre { background: var(--sand-2); border-left: 4px solid var(--clay-dk); }
+    .bep .parties b { display: block; color: var(--clay-dk); } .bep .parties span { display: block; color: var(--clay); font-size: 14px; font-weight: 600; } .bep .parties p { margin: 4px 0 0; font-size: 14px; color: var(--slate); }
+    .bep .flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bep .flow { background: var(--sand); border-radius: 8px; padding: 12px 14px; } .bep .flow h3 { margin: 0 0 6px; font-family: inherit; font-size: 16px; color: var(--clay-dk); font-weight: 700; }
+    .bep .flow .who { color: var(--clay); font-weight: 700; font-size: 14px; } .bep .flow .who.to { color: var(--clay-dk); } .bep .flow p { margin: 2px 0 8px; font-size: 15px; }
+    .bep .note { font-size: 13px; color: var(--slate); }
+
+    .bep.sheetpage { margin-top: 0; margin-bottom: 2rem; }
+    .bep .cap-hero { display: block; width: 100%; height: auto; margin: 20px 0 0; border-radius: 6px; }
+    .bep .eyebrow-s { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); font-weight: 700; margin: 22px 0 6px; }
+    .bep .big { font-size: 28px; line-height: 1.2; color: var(--clay-dk); font-weight: 700; margin: 0 0 12px; }
+    .bep .lead { font-size: 17px; color: var(--ink); margin: 16px 0 0; }
+    .bep .grp { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); font-weight: 700; margin: 24px 0 10px; }
+    .bep .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .bep .cap { border-top: 3px solid var(--clay); background: var(--sand); padding: 14px 16px; }
+    .bep .cap h3 { margin: 0 0 6px; font-family: inherit; font-size: 18px; color: var(--clay-dk); font-weight: 700; }
+    .bep .cap p { margin: 0 0 8px; font-size: 15px; } .bep .cap .o { font-size: 13px; color: var(--slate); }
+    .bep .coord { background: var(--clay); color: var(--surface); padding: 16px 18px; margin-top: 18px; }
+    .bep .coord h3 { margin: 0 0 6px; font-family: inherit; font-size: 18px; color: var(--surface); font-weight: 700; }
+    .bep .coord p { margin: 0; font-size: 15px; }
+    @media screen and (max-width: 700px) {
+      .bep .caps { grid-template-columns: 1fr; } .bep .big { font-size: 22px; }
+      .bar nav { margin-left: 0; width: 100%; gap: .25rem 1rem; }
+      .bep h2 { font-size: 24px; } .bep-head { flex-direction: column; align-items: flex-start; }
+      .bep ul, .bep ul.parties, .bep .flows { grid-template-columns: 1fr; } .bep .bl { display: none; }
+    }
+    @media print {
+      @page { size: letter; margin: .5in; }
+      .bar, .no-print, .bep .nav { display: none !important; }
+      body { background: #fff; }
+      .doc-w { max-width: 1040px; }
+    .page { padding: 0; } .container.doc-w { max-width: none; padding: 0; }
+      .bep.sheetpage { break-after: page; margin: 0; } .bep .cap-hero { width: 100%; height: auto; break-inside: avoid; }
+      .bep { margin-top: 0; padding: 0; border: 0; }
+      .bep .grp { margin: 14px 0 6px; } .bep .cap { padding: 9px 12px; } .bep .cap p { font-size: 13px; margin-bottom: 4px; } .bep .cap h3 { font-size: 16px; } .bep .lead { font-size: 15px; margin-top: 10px; } .bep .coord { margin-top: 12px; padding: 12px 14px; } .bep .coord p { font-size: 13px; }
+      .bep .phase { break-inside: avoid; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="container">
+      <a href="/" aria-label="ACRE home"><img src="/acre-mark.png" alt="ACRE" /></a>
+      <nav aria-label="Links">
+        <a href="https://acre.homes/">acre.homes</a>
+        <a href="https://martinkribs.com/">martinkribs.com</a>
+        <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container doc-w">
+      <section class="bep sheetpage" aria-labelledby="cap1">
+        <header class="bep-head"><img src="/acre-mark.png" alt="ACRE"><div>
+          <h2 id="cap1">How Amazing Would It Be To Walk Through Your New Home Before You Build It?</h2>
+          <p class="sub">We scan the site, model the home and coordinate every detail before construction starts, so you see what you are getting, decide with confidence and build with a budget you can count on.</p>
+          <p class="stamp">Building technology · 541.286.5416 · marty@acre.homes · Oregon CCB #250993 · acre.homes</p></div></header>
+        <img class="cap-hero" src="/partners/capabilities-hero.jpg" width="1600" height="1072" alt="Illustration: a scanner on a tripod beside a house shown half as a point cloud and model, half finished, with an owner couple reviewing the design on a tablet." />
+      </section>
+
+      <section class="bep sheetpage" aria-labelledby="cap2">
+        <header class="bep-head"><img src="/acre-mark.png" alt="ACRE"><div>
+          <h2 id="cap2">Building Technology</h2>
+          <p class="sub">Virtual design and construction from acquisition through the build.</p>
+          <p class="stamp">Custom homes and remodels · acre.homes</p></div></header>
+        <p class="lead">ACRE captures existing conditions, helps you walk through design options, and coordinates the details your architect, designers and trades need to build.</p>
+        <p class="grp">Acquisition &amp; Feasibility</p><div class="caps"><div class="cap"><h3>Site &amp; Building Capture</h3><p>Ground-based LiDAR, drone mapping and 360° photography document visible conditions for purchase and feasibility decisions.</p><span class="o">Point clouds, aerial photo maps and site imagery</span></div><div class="cap"><h3>Measured Existing Conditions</h3><p>We turn scan data into editable models and measured drawings so the design team starts with a reliable record of the property.</p><span class="o">Revit models, floor plans and elevations</span></div></div><p class="grp">Design &amp; Preconstruction</p><div class="caps"><div class="cap"><h3>Walkthroughs &amp; Selections</h3><p>Walk through the proposed home, compare layouts and finishes in context, and review lighting and sightlines before committing.</p><span class="o">Interactive 3D tours, VR and renderings</span></div><div class="cap"><h3>BIM &amp; Clash Detection</h3><p>Review architecture, structure and building systems together. Find where beams, ducts and pipes compete for space before installation.</p><span class="o">Coordinated models, clash views and issue logs</span></div></div><p class="grp">Construction &amp; Closeout</p><div class="caps"><div class="cap"><h3>Model-Based Documentation</h3><p>Tie drawings and schedules to the coordinated model to support trade pricing, procurement and installation.</p><span class="o">Drawing support, finish schedules and quantities</span></div><div class="cap"><h3>Field Verification</h3><p>Animated construction details guide installation. We compare selected work with the model and document critical work before it is covered.</p><span class="o">Install animations, progress imagery, scan comparisons and as-builts</span></div></div>
+        <div class="coord"><h3>ACRE leads the coordination</h3><p>ACRE assembles the team and leads reviews of scope, budget and buildability. The architect and engineers direct design. When ACRE serves as general contractor, we direct the trades and verify critical work in the field.</p></div>
+        <p class="note">Coverage, tolerances and deliverables are defined for each project.</p>
+      </section>
+
+      <Fragment set:html={handoffs} />
+
+      <section class="ask" aria-labelledby="ask">
+        <h2 id="ask">Send your comments</h2>
+        <p style="margin:0 0 .5rem">Tell us where this plan fits how your trade works and where it doesn't, then send your concurrence or the exceptions you need.</p>
+        <p style="margin:0">Marty Kribs · <a href={mailto}>marty@acre.homes</a> · <a href="tel:+15412865416">541.286.5416</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="container doc-w">
+      Aspen Custom Ranch Enterprises, LLC · Oregon CCB #250993 · <a href="https://acre.homes/">acre.homes</a> · <a href="https://martinkribs.com/">martinkribs.com</a>
+    </div>
+  </footer>
+  <script is:inline>
+    (function () {
+      var opened = [];
+      addEventListener('beforeprint', function () { opened = [].slice.call(document.querySelectorAll('.bep details:not([open])')); opened.forEach(function (d) { d.open = true; }); });
+      addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); });
+      function openHash() { var t = location.hash && document.querySelector(location.hash); if (t && t.tagName === 'DETAILS') t.open = true; }
+      addEventListener('hashchange', openHash); openHash();
+    })();
+  </script>
+</body>
+</html>
