@@ -71,6 +71,12 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
     .bep .flow { background: var(--sand); border-radius: 8px; padding: 12px 14px; } .bep .flow h3 { margin: 0 0 6px; font-family: inherit; font-size: 16px; color: var(--clay-dk); font-weight: 700; }
     .bep .flow .who { color: var(--clay); font-weight: 700; font-size: 14px; } .bep .flow .who.to { color: var(--clay-dk); } .bep .flow p { margin: 2px 0 8px; font-size: 15px; }
     .bep .note { font-size: 13px; color: var(--slate); }
+    .bep .hub { background: var(--sand); border-left: 4px solid var(--clay); border-radius: 8px; padding: 14px 16px; margin: 18px 0 0; }
+    .bep .hub-t { font-family: inherit; font-size: 18px; font-weight: 700; color: var(--clay-dk); margin: 0 0 8px; }
+    .bep .hub2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bep .hb { background: var(--surface); border-radius: 8px; padding: 10px 12px; border-top: 3px solid var(--clay-dk); }
+    .bep .hb.j { border-top-color: var(--clay); } .bep .hb b { color: var(--clay-dk); } .bep .hb p { margin: 4px 0 0; font-size: 15px; }
+    .bep .hub .note { margin: 8px 0 0; }
 
     .bep.sheetpage { margin-top: 0; margin-bottom: 2rem; }
     .bep .cap-hero { display: block; width: 100%; height: auto; margin: 20px 0 0; border-radius: 6px; }
@@ -89,7 +95,7 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
       .bep .caps { grid-template-columns: 1fr; } .bep .big { font-size: 22px; }
       .bar nav { margin-left: 0; width: 100%; gap: .25rem 1rem; }
       .bep h2 { font-size: 24px; } .bep-head { flex-direction: column; align-items: flex-start; }
-      .bep ul, .bep ul.parties, .bep .flows { grid-template-columns: 1fr; } .bep .bl { display: none; }
+      .bep ul, .bep ul.parties, .bep .flows, .bep .hub2 { grid-template-columns: 1fr; } .bep .bl { display: none; }
     }
     @media print {
       @page { size: letter; margin: .5in; }
