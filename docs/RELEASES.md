@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | #35 | | 2 | /partners/bim-plan/: information hub principle (model + Forma = what is built; JobTread = money and authority; one tag links both); selections specified in the model, signed off in JobTread; plan stamp Draft 0.4. Approved by Marty |
 | 2026-12-18 | #34 | | 2 | Unlisted trade partner page /partners/bim-plan/: capabilities sheet (2 pages, rebuilt in HTML) and BIM execution plan (click to reveal by phase); no site nav, noindex (meta and /partners/* header); links to acre.homes and martinkribs.com; Print / Save PDF. Approved by Marty |
 | 2026-12-16 | | | 2 | Repositioned as custom home builder serving Oregon: tagline, titles, meta and schema; homepage study band removed (study pages and footer link kept); scan steps reframed to site capture; contact option Major renovation; service area adds Bend and Deschutes County. Approved by Marty |
 | 2026-12-06 | #32 | | 1 | /study: assessment preview tag now reads "Visualization Example" (dictated by Marty) |
