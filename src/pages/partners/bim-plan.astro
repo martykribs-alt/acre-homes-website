@@ -1,0 +1,358 @@
+---
+// Unlisted page for trade partner review of the ACRE BIM execution plan.
+// Not linked from site navigation; noindex via meta tag and netlify.toml header.
+import '../../styles/global.css';
+
+const draft = 'Draft 0.3 · December 2026';
+const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM execution plan: trade partner comments');
+
+const capabilities = [
+  { phase: 'Acquisition and feasibility', items: [
+    { t: 'Site and building capture', d: 'Ground-based LiDAR, drone mapping and 360° photography document visible conditions for purchase and feasibility decisions.', o: 'Point clouds, aerial photo maps and site imagery' },
+    { t: 'Measured existing conditions', d: 'We turn scan data into editable models and measured drawings so the design team starts with a reliable record of the property.', o: 'Revit models, floor plans and elevations' },
+  ]},
+  { phase: 'Design and preconstruction', items: [
+    { t: 'Walkthroughs and selections', d: 'Walk through the proposed home, compare layouts and finishes in context, and review lighting and sightlines before committing.', o: 'Interactive 3D tours, VR and renderings' },
+    { t: 'BIM and clash detection', d: 'Review architecture, structure and building systems together. Find where beams, ducts and pipes compete for space before installation.', o: 'Coordinated models, clash views and issue logs' },
+  ]},
+  { phase: 'Construction and closeout', items: [
+    { t: 'Model-based documentation', d: 'Tie drawings and schedules to the coordinated model to support trade pricing, procurement and installation.', o: 'Drawing support, finish schedules and quantities' },
+    { t: 'Field verification', d: 'Compare selected installations with the model. Capture progress and document critical work before it is covered.', o: 'Progress imagery, scan comparisons and as-builts' },
+  ]},
+];
+
+const terms = [
+  ['No obligation to convert.', 'The owner’s-representative agreement states that the owner may appoint any general contractor and discloses that ACRE may propose itself for the role.'],
+  ['Open book.', 'Construction proceeds under a separate cost-plus agreement (AIA A103 basis, no guaranteed maximum price). The owner has audit rights to project costs, and major trade packages are competitively bid.'],
+  ['Separate approvals.', 'ACRE recommends; the owner approves scope, budget, changes and the construction agreement. ACRE records each decision and the authority behind it.'],
+];
+
+const settle = [
+  ['Capture and modeling', 'A reality capture partner supplies specialist capture. A modeling partner authors the existing building model and coordinates discipline models. Confirm acceptance of the sample exchange in phase B.'],
+  ['Design authority', 'The architect leads building design. Engineers direct their disciplines. ACRE manages decisions and release status. The owner approves scope, budget and changes.'],
+  ['Scope and access', 'Confirm services, fees, editable files, use rights, storage and access with each partner. Record exceptions in section 07.'],
+];
+
+const roles = [
+  ['Owner / delegate', 'Project brief, priorities, spending limits and decision deadlines.', 'Selects options and authorizes changes to scope, cost or key dates.'],
+  ['ACRE project director', 'Team appointments, program, budget, schedule, decision register and owner reports.', 'Recommends action, secures required decisions and records authority for each release.'],
+  ['ACRE BIM manager', 'Exchange standards, model responsibility list, revision register and access controls.', 'Accepts or returns packages for the stated use after receiving technical reviews.'],
+  ['Reality capture lead', 'Scan planning, ground and aerial capture where scoped, registration, coverage report and field comparisons.', 'Checks survey references and registration. Identifies uncertainty, omissions and recapture needs.'],
+  ['Modeling and VDC lead', 'Existing building model, combined review model, VR walkthroughs, clash log and agreed drawing or schedule support.', 'Checks model fit, coordinates revisions and retests issues. Routes design decisions to the relevant designer.'],
+  ['Architect / design lead', 'Design model, floor plans, elevations, sections, details and architectural revisions.', 'Accepts the baseline for design, coordinates design responses and issues architectural documents.'],
+  ['Civil, structural and MEP engineers', 'Site grading, foundations, framing and mechanical, electrical and plumbing (MEP) designs within appointment.', 'Check discipline assumptions, penetrations and system requirements. Resolve and issue discipline changes.'],
+  ['Interior designer', 'Finish and fixture schedules, product references, millwork intent and room elevations.', 'Verifies that views and schedules reflect owner selections and current design.'],
+  ['Trades / fabricators', 'Early pricing and constructibility advice. Later, routing, shop drawings, templates, field dimensions and installation records.', 'Check fit, tolerances, access and installation sequence. Flag discrepancies before work proceeds.'],
+  ['ACRE superintendent', 'Current field issues, coordination meetings, inspection milestones, photos and redlines.', 'Checks release status and site readiness. Holds affected work when conditions conflict.'],
+];
+
+type Phase = { k: string; title: string; deadline: string; rows: string[][]; release: string };
+const sections: { n: string; title: string; intro: string; phases: Phase[] }[] = [
+  { n: '02', title: 'Acquisition and existing conditions', intro: 'ACRE defines the decision and the level of evidence needed before commissioning a scan. An acquisition review may end with a feasibility recommendation alone.', phases: [
+    { k: 'A', title: 'Acquisition and feasibility', deadline: 'Before the purchase contingency expires or the owner commits to design.', rows: [
+      ['ACRE', 'Send the owner’s brief, decision date, access limits and critical site questions to the architect, civil engineer and capture lead.', 'Owner confirms intended use and due diligence allowance. Design team identifies missing records.'],
+      ['Capture partner or ACRE', 'Provide the team with a site or property tour, dated imagery and coverage map.', 'Architect and civil engineer flag unverified constraints. Obtain survey inputs for boundaries, elevations and tie-ins.'],
+      ['ACRE', 'Give the owner a feasibility memo with options, preliminary cost range, constraints, exclusions and further investigation.', 'Owner records proceed, revise, investigate or stop, with the authorized next scope.'],
+    ], release: 'Record the owner’s decision and carry unresolved conditions into the next scope.' },
+    { k: 'B', title: 'Capture, registration and baseline model', deadline: 'Before the architect relies on existing geometry for design.', rows: [
+      ['Capture partner', 'Send registered E57 cloud, control notes, independent check results, photos and blind spots to the modeling partner and the design team. The capture method is confirmed in the pilot.', 'Modeling partner verifies units and alignment. Civil engineer checks site references. Capture partner resolves failed checks.'],
+      ['ACRE BIM manager', 'Pilot one room or junction. Exchange source links, test section and one measurable quantity with architect and estimator.', 'Recipients reopen files, confirm location and reproduce the check. Resolve differences before full production.'],
+      ['Modeling partner / civil engineer', 'Modeling partner delivers editable existing building model, plans, sections and exception views. Civil engineer supplies terrain and site references.', 'Architect reviews model fit and tie-ins. On a vacant site, use terrain and survey data in place of a building model.'],
+    ], release: 'After the pilot and full checks, freeze the dated baseline. Record limits on reliance and assign a follow-up for each missing critical area.' },
+  ]},
+  { n: '03', title: 'Design and coordination', intro: 'The architect and engineers develop the proposed design in their own files. The modeling partner combines dated copies for review. ACRE tracks owner decisions, costs and unresolved conditions against each revision.', phases: [
+    { k: 'C', title: 'Schematic design, VR walkthrough and owner review', deadline: 'Before developing the preferred scheme in detail.', rows: [
+      ['Architect and engineers', 'Issue options, area schedule, site placement, preliminary framing and service zones to the modeling partner and ACRE.', 'Confirm the proposal aligns with the measured baseline. Identify assumed dimensions and system allowances.'],
+      ['Modeling partner and designer', 'Build a VR walkthrough, key room views and selection alternatives for each option, tied to the design revision.', 'Architect and designer check views against the design revision. Mark illustrative products and unresolved details.'],
+      ['ACRE and trades', 'Price options with trade input. ACRE guides the owner through each option in VR with its program differences, cost range and milestone effects.', 'Owner chooses a scheme and records exceptions. ACRE updates scope, design budget and action dates.'],
+    ], release: 'Identify the selected model revision and approved scope. Return unresolved design choices with a responsible person and deadline.' },
+    { k: 'D', title: 'Design development and trade coordination', deadline: 'Before freezing interfaces or committing to long-lead items.', rows: [
+      ['Engineers and trades', 'Submit coordinated framing, service routes, openings, access zones and product requirements to the modeling partner. Include 2D markups for unmodeled trades.', 'Each designer checks discipline intent. Trades verify feasible routing, insulation, supports and service access.'],
+      ['Modeling partner', 'Combine models and flag conflicts. Issue annotated views with location, responsible party, due date and affected packages.', 'Architect or engineer resolves design questions. Authors republish. The modeling partner repeats tests and logs closure evidence.'],
+      ['ACRE', 'Reconcile changes with trade estimates, lead times and owner priorities. Commission targeted verification of critical tie-ins.', 'Owner decides material changes. ACRE confirms exceptions and impact on the next release.'],
+    ], release: 'Hold affected packages until blocking issues are resolved. Record any accepted residual risks and the scope that may proceed.' },
+  ]},
+  { n: '04', title: 'Documents, purchasing and field work', intro: 'A coordinated view can support pricing while fabrication remains on hold. ACRE records separate release dates for pricing, ordering, fabrication and installation by work package.', phases: [
+    { k: 'E', title: 'Construction documents and pricing', deadline: 'Before bid requests, trade awards or purchase commitments.', rows: [
+      ['Architect and engineers', 'Issue discipline drawings, specifications and schedules to ACRE. Identify purpose, revision, date and referenced models.', 'Each design lead checks its own sheets and interfaces. The modeling partner compares agreed model views with the issue.'],
+      ['Modeling partner and designer', 'Send room elevations, finish schedules and quantity exports to ACRE and bidders, with source revision and exclusions.', 'Designer checks product IDs. Estimator checks counts against drawings and adds waste, labor and unmodeled work.'],
+      ['ACRE and trades', 'Return proposals, clarifications, alternates, allowances and procurement dates. ACRE presents reconciled scope and forecast to owner.', 'Owner approves commitments within the agreed authority process. Record any early purchase limits.'],
+    ], release: 'Publish a dated pricing or purchase package. Identify the approved budget, open selections and any restrictions on fabrication.' },
+    { k: 'F', title: 'Shop drawings, fabrication and installation', deadline: 'Before the relevant trade cuts material or installs work.', rows: [
+      ['Trade detailer', 'Submit field measurements, product data, shop drawings, templates and deviations through ACRE to the relevant designers.', 'ACRE checks scope and interfaces. Architect and engineers return their review disposition. Trade revises as required.'],
+      ['Modeling partner and trades', 'Overlay critical shop geometry with structure, services and interiors. Return marked conflicts to the responsible author.', 'Retest changes. Trade confirms actual dimensions, clearances and access before requesting release.'],
+      ['ACRE as GC', 'Issue the authorized package and release record to the superintendent, trade and buyer. Remove obsolete field copies.', 'Superintendent verifies revision and readiness. Trade confirms receipt and stops affected work if site conditions differ.'],
+    ], release: 'Record the exact scope, reviewer, field check, outstanding conditions and authorized action. Reopen the release if a controlling input changes.' },
+  ]},
+  { n: '05', title: 'Verification and owner handover', intro: 'Set capture dates in the look-ahead schedule. Identify the person who can release each area for covering and the advance notice required from trades.', phases: [
+    { k: 'G', title: 'Construction verification', deadline: 'Before backfill, concrete placement, wall closure or other concealment.', rows: [
+      ['Superintendent and trades', 'Mark installed routes, valves, penetrations and deviations. Send location-indexed photos and redlines to ACRE before covering.', 'Check issued revision, area ID, date and evidence. Schedule required inspections and specialist scans.'],
+      ['Capture and modeling partners', 'Where commissioned, the capture partner compares field capture to the issued reference. The modeling partner locates discrepancies in the review model.', 'Relevant trade and designer assess the discrepancy. ACRE records correction, approved change or investigation.'],
+      ['ACRE as GC', 'Document resolution, recheck affected work and send the release decision to the trade and superintendent.', 'Confirm required inspections, approvals and evidence. Repeat capture if the correction affects the record.'],
+    ], release: 'The named field lead records clearance for the defined area. Retain photos and reports with the corresponding revision.' },
+    { k: 'H', title: 'Record information and closeout', deadline: 'Staged turnover before the contracted handover date.', rows: [
+      ['Trades and designers', 'Trades supply final redlines, equipment IDs, startup results, manuals and warranties. Designers supply final issued revisions.', 'ACRE checks completeness by room and system. List missing records, owner and due date.'],
+      ['Modeling and capture partners', 'If commissioned, the modeling partner updates the record model from accepted changes. The capture partner supplies final scans for specified areas.', 'Distinguish observed, reported and inferred conditions. Confirm the model’s coverage, date and exceptions.'],
+      ['ACRE', 'Give owner searchable PDFs, photo index, asset register, warranties and agreed editable files. Transfer access and archive copies.', 'Owner or property manager retrieves a shutoff photo and a service manual. Test links outside partner accounts.'],
+    ], release: 'Obtain receipt, list remaining obligations and name the custodian for future changes. Record the archive location and retention period.' },
+  ]},
+];
+
+const settings = [
+  ['Site reference', 'Survey source, units, datum, benchmark, project north, and transform or shared coordinates, set at kickoff. Check two separated horizontal points and a vertical reference after every major exchange.'],
+  ['Software and files', 'Authoring platform and version, review platform, native model (RVT or agreed equivalent), exchange (IFC version and view), cloud (E57, or RCP with RCS links), sheets (PDF) and schedules (XLSX or CSV). Test receiving software before committing.'],
+  ['Shared workspace', 'Platform, administrator, backup and owner access, set at kickoff. Separate working files, shared review copies, published issues and archived revisions. Limit private home imagery to named users.'],
+  ['Naming and issue', 'Project–Originator–Zone–Discipline–Content–Revision, for example A01-ARC-L1-A-Kitchen-R03.pdf. Record purpose, date, author, source revisions, reviewer, superseded files and recipients in the issue register.'],
+];
+
+const elements = [
+  ['Site / civil team', 'Grade and entry feasibility. Show surveyed features and uncertain terrain.', 'Check elevation and position at agreed points, to an agreed tolerance against control.'],
+  ['Existing openings / modeling partner', 'Design tie-ins. Preserve actual irregularity where it affects fit.', 'Compare section and independent dimensions at agreed locations, within an agreed limit.'],
+  ['Design / architect and engineers', 'Proposed LOD 300 for defined design elements. LOD 350 at selected interfaces.', 'Check size, position, adjoining work, clearances and named exclusions.'],
+  ['Fabrication / trade', 'LOD 400 only for assemblies specifically commissioned for fabrication.', 'Verify shop dimensions and field tolerances, by an agreed method, before cutting.'],
+];
+
+const registers = [
+  ['Issue or change', 'ID, area, source revision and viewpoint, conflict, assigned to, due, affected work on hold, response, retest evidence and closure date.'],
+  ['Owner decision', 'ID, options and recommendation, program, budget and schedule effects, decision and authority, date, affected documents, updated by.'],
+  ['Handoff / release', 'Package and purpose, due, from and to, revision and link, technical reviewer, tests and exceptions, status (accepted, conditional or returned), permitted action, authorized by and date, receipt.'],
+];
+
+const parties = ['Owner', 'ACRE', 'Reality capture partner', 'Modeling partner', 'Architect', 'Interior designer', 'Engineer (by discipline)', 'Trade (by scope)'];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>BIM execution plan: trade partner review | ACRE</title>
+  <meta name="description" content="ACRE's BIM execution plan and building technology capabilities, shared with trade partners for review and concurrence." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    .bar { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .bar .container { display: flex; align-items: center; gap: 1.25rem; min-height: 64px; flex-wrap: wrap; padding-block: .5rem; }
+    .bar img { height: 40px; width: auto; }
+    .bar nav { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-left: auto; align-items: center; font-family: var(--font-sans); font-size: .85rem; }
+    .bar nav a { text-decoration: none; color: var(--chocolate); min-height: 44px; display: inline-flex; align-items: center; }
+    .bar nav a:hover { color: var(--brown); }
+    .bar .btn { padding: .75rem 1.1rem; }
+    .doc { padding: clamp(2.5rem, 6vw, 4.5rem) 0 4rem; }
+    .doc h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); max-width: 18ch; }
+    .doc h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+    .doc h2 .n { color: var(--brown); margin-right: .5rem; font-family: var(--font-sans); font-weight: 600; font-size: .8em; }
+    .doc h3 { font-size: 1.3rem; margin-top: 2rem; }
+    .doc h3 .k { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--chocolate); color: var(--cream); font-family: var(--font-sans); font-size: .9rem; font-weight: 600; margin-right: .6rem; vertical-align: .15em; }
+    .doc h3 .k.con { background: var(--brown); }
+    .sans { font-family: var(--font-sans); }
+    .meta { font-family: var(--font-sans); font-size: .9rem; color: var(--muted); }
+    .ask { background: var(--cream); border-left: 4px solid var(--brown); padding: 1.5rem 1.75rem; margin: 2rem 0; }
+    .ask h2 { margin: 0 0 .75rem; padding: 0; border: 0; font-size: 1.4rem; }
+    .ask ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+    .ask li { margin-bottom: .4rem; }
+    .toc { font-family: var(--font-sans); font-size: .9rem; columns: 2; column-gap: 2rem; padding: 0; list-style: none; margin: 1.5rem 0 0; }
+    .toc a { color: var(--chocolate); text-decoration: none; display: inline-block; padding: .35rem 0; }
+    .toc a:hover { color: var(--brown); }
+    .cap-phase { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--brown); margin: 1.75rem 0 .75rem; }
+    .cap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .cap { border: 1px solid var(--rule); padding: 1.1rem 1.25rem; }
+    .cap h4 { margin: 0 0 .4rem; font-size: 1.15rem; }
+    .cap p { margin: 0 0 .6rem; font-size: 1rem; }
+    .cap .o { font-family: var(--font-sans); font-size: .85rem; color: var(--brown); font-weight: 600; margin: 0; }
+    .lead-box { background: var(--chocolate); color: var(--cream); padding: 1.25rem 1.5rem; margin-top: 1rem; }
+    .lead-box h4 { color: var(--cream); margin: 0 0 .4rem; font-size: 1.15rem; }
+    .lead-box p { margin: 0; font-size: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: .92rem; line-height: 1.45; margin: 1rem 0; }
+    th { text-align: left; font-weight: 600; color: var(--cream); background: var(--chocolate); padding: .6rem .75rem; }
+    td { vertical-align: top; padding: .65rem .75rem; border-bottom: 1px solid var(--rule); }
+    td:first-child { font-weight: 600; color: var(--chocolate-deep); width: 22%; }
+    tr:nth-child(even) td { background: var(--cream); }
+    .deadline { font-family: var(--font-sans); font-size: .9rem; color: var(--muted); margin: -.25rem 0 .5rem; }
+    .release { font-family: var(--font-sans); font-size: .95rem; background: var(--stone); padding: .75rem 1rem; margin: .5rem 0 0; }
+    .release b { color: var(--chocolate-deep); }
+    .terms p { margin-bottom: .75rem; }
+    .contact { font-family: var(--font-sans); }
+    .contact a { color: var(--brown); }
+    footer.doc-foot { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
+    footer.doc-foot a { color: var(--chocolate); }
+    @media (max-width: 700px) {
+      .cap-grid { grid-template-columns: 1fr; }
+      .toc { columns: 1; }
+      .bar nav { margin-left: 0; width: 100%; gap: .25rem 1rem; }
+      table.stack thead { display: none; }
+      table.stack tr { display: block; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+      table.stack td { display: block; border: 0; padding: .25rem .75rem; width: auto; }
+      table.stack td::before { content: attr(data-l); display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brown); font-weight: 600; }
+      table.stack td:first-child::before { display: none; }
+    }
+    @media print {
+      @page { size: letter; margin: .6in .6in .7in; }
+      .bar, .no-print { display: none !important; }
+      body { background: #fff; font-size: 10.5pt; }
+      .doc { padding: 0; }
+      .doc h2 { margin-top: 1.25rem; break-after: avoid; }
+      .doc h3 { break-after: avoid; }
+      thead { display: table-header-group; } .cap, .lead-box, .release { break-inside: avoid; }
+      .container.narrow { max-width: none; padding: 0; } table { font-size: 8.5pt; } .lede { font-size: 13pt; } .doc h1 { font-size: 26pt; } .doc h2 { font-size: 17pt; padding-top: .6rem; } .doc h3 { font-size: 12.5pt; margin-top: 1rem; } .cap p, .lead-box p { font-size: 9.5pt; } .ask { margin: 1rem 0; padding: 1rem 1.25rem; }
+      tr { break-inside: avoid; }
+      a { text-decoration: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-head { display: flex !important; }
+    }
+    .print-head { display: none; align-items: center; gap: 1rem; border-bottom: 2px solid var(--brown); padding-bottom: .75rem; margin-bottom: 1rem; font-family: var(--font-sans); font-size: 9pt; color: var(--muted); }
+    .print-head img { height: 44px; width: auto; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="container">
+      <a href="/" aria-label="ACRE home"><img src="/acre-mark.png" alt="ACRE" /></a>
+      <nav aria-label="Links">
+        <a href="https://acre.homes/">acre.homes</a>
+        <a href="https://martinkribs.com/">martinkribs.com</a>
+        <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container narrow">
+      <div class="print-head"><img src="/acre-mark.png" alt="ACRE" /><span>BIM execution plan · Trade partner review · {draft} · acre.homes</span></div>
+      <span class="eyebrow">Trade partner review · {draft}</span>
+      <h1>BIM execution plan</h1>
+      <p class="lede">How ACRE will move models, drawings, pricing and approvals between the owner, the design team and the trades on custom homes in Oregon.</p>
+      <p>This is a working draft. We are sharing it before it is adopted so the people who build the work can shape it. Where it fits how your trade works, tell us. Where it doesn't, tell us what would.</p>
+
+      <section class="ask" aria-labelledby="ask">
+        <h2 id="ask">What we're asking</h2>
+        <ol>
+          <li>Read the roles in section 01 and the phases that involve your trade, usually D through H.</li>
+          <li>Note anything that doesn't match how you detail, price, fabricate or install your work: file formats, timing, tolerances or who reviews what.</li>
+          <li>Reply with your comments and either your concurrence or the exceptions you need.</li>
+        </ol>
+        <p class="contact">Marty Kribs · <a href={mailto}>marty@acre.homes</a> · <a href="tel:+15412865416">541.286.5416</a></p>
+      </section>
+
+      <ul class="toc no-print" aria-label="Contents">
+        <li><a href="#capabilities">Building technology capabilities</a></li>
+        <li><a href="#manages">What ACRE manages</a></li>
+        <li><a href="#roles">01 Roles and decision authority</a></li>
+        <li><a href="#s02">02 Acquisition and existing conditions</a></li>
+        <li><a href="#s03">03 Design and coordination</a></li>
+        <li><a href="#s04">04 Documents, purchasing and field work</a></li>
+        <li><a href="#s05">05 Verification and owner handover</a></li>
+        <li><a href="#standards">06 Model standards and quality checks</a></li>
+        <li><a href="#acceptance">07 Coordination and project acceptance</a></li>
+      </ul>
+
+      <h2 id="capabilities">Building technology</h2>
+      <p>Virtual design and construction from acquisition through the build. ACRE captures existing conditions, helps owners walk through design options, and coordinates the details the architect, designers and trades need to build.</p>
+      {capabilities.map((g) => (
+        <>
+          <p class="cap-phase">{g.phase}</p>
+          <div class="cap-grid">
+            {g.items.map((c) => (
+              <div class="cap"><h4>{c.t}</h4><p>{c.d}</p><p class="o">{c.o}</p></div>
+            ))}
+          </div>
+        </>
+      ))}
+      <div class="lead-box">
+        <h4>ACRE leads the coordination</h4>
+        <p>ACRE assembles the team and leads reviews of scope, budget and buildability. The architect and engineers direct design. When ACRE serves as general contractor, we direct the trades and verify critical work in the field.</p>
+      </div>
+      <p class="meta" style="margin-top:.75rem">Coverage, tolerances and deliverables are defined for each project.</p>
+
+      <h2 id="manages">What ACRE manages</h2>
+      <p>ACRE leads building information modeling (BIM) from site evaluation through handover. Each exchange must answer a project question, identify who can act on the information and state what still requires verification.</p>
+      <p>During preconstruction ACRE serves as the owner’s representative. It assembles the team, commissions technical work, brings trade advice into design and reports on cost, schedule and constructibility. The role is advisory: the owner makes program, spending and change decisions, and the architect keeps design authority.</p>
+      <p>Once the owner authorizes a separate general construction agreement, ACRE directs subcontractors and field work while continuing to advise the owner. If another contractor is appointed, construction duties are reassigned before field packages are released.</p>
+      <h3>From owner’s representative to general contractor</h3>
+      <div class="terms">
+        {terms.map(([b, t]) => <p><b>{b}</b> {t}</p>)}
+      </div>
+      <h3>Decisions to settle before fieldwork</h3>
+      <table class="stack">
+        <thead><tr><th>Decision</th><th>Proposed starting position</th></tr></thead>
+        <tbody>{settle.map(([a, b]) => <tr><td>{a}</td><td data-l="Proposed starting position">{b}</td></tr>)}</tbody>
+      </table>
+      <p class="meta">The assignments in this plan are proposed. Project-specific fields are completed at kickoff, and ACRE circulates revisions with a change summary and effective date.</p>
+
+      <h2 id="roles"><span class="n">01</span>Roles and decision authority</h2>
+      <p>Each organization names a lead and backup. The author checks its own work before sharing. The receiving team verifies suitability for the stated use. ACRE tracks both checks.</p>
+      <table class="stack">
+        <thead><tr><th>Party</th><th>Produces or manages</th><th>Decision or review duty</th></tr></thead>
+        <tbody>{roles.map(([a, b, c]) => <tr><td>{a}</td><td data-l="Produces or manages">{b}</td><td data-l="Decision or review duty">{c}</td></tr>)}</tbody>
+      </table>
+      <h3>When models overlap</h3>
+      <p>Assign each element one current author. If the capture partner authors the building baseline, the modeling partner receives and checks that model. Log any transfer of authorship, including the last accepted revision, before editing begins.</p>
+
+      {sections.map((s) => (
+        <>
+          <h2 id={`s${s.n}`}><span class="n">{s.n}</span>{s.title}</h2>
+          <p>{s.intro}</p>
+          {s.phases.map((p) => (
+            <>
+              <h3><span class={`k${'FGH'.includes(p.k) ? ' con' : ''}`}>{p.k}</span>{p.title}</h3>
+              <p class="deadline">Deadline: {p.deadline}</p>
+              <table class="stack">
+                <thead><tr><th>Lead</th><th>Deliverable and recipient</th><th>Review and acceptance</th></tr></thead>
+                <tbody>{p.rows.map(([a, b, c]) => <tr><td>{a}</td><td data-l="Deliverable and recipient">{b}</td><td data-l="Review and acceptance">{c}</td></tr>)}</tbody>
+              </table>
+              <p class="release"><b>Release condition.</b> {p.release}</p>
+            </>
+          ))}
+        </>
+      ))}
+
+      <h2 id="standards"><span class="n">06</span>Model standards and quality checks</h2>
+      <p>At kickoff, ACRE’s BIM manager records the project settings below. The design leads and receiving trades define the accuracy needed for each use before capture or modeling.</p>
+      <table class="stack">
+        <thead><tr><th>Setting</th><th>Proposed rule</th></tr></thead>
+        <tbody>{settings.map(([a, b]) => <tr><td>{a}</td><td data-l="Proposed rule">{b}</td></tr>)}</tbody>
+      </table>
+      <h3>Element requirements to confirm</h3>
+      <p>Level of accuracy (LOA) concerns measurement and representation. Level of development (LOD) defines how fully an element supports its intended use. The test method, tolerance and accepted deviations are recorded separately from LOD.</p>
+      <table class="stack">
+        <thead><tr><th>Element / author</th><th>Target use and maturity</th><th>Acceptance test</th></tr></thead>
+        <tbody>{elements.map(([a, b, c]) => <tr><td>{a}</td><td data-l="Target use and maturity">{b}</td><td data-l="Acceptance test">{c}</td></tr>)}</tbody>
+      </table>
+      <h3>Return a failed exchange</h3>
+      <p>Keep the previous accepted issue available. Identify the failed test, affected area and prohibited use. The author corrects and resubmits under a new revision. The reviewer repeats the test and records the result.</p>
+
+      <h2 id="acceptance"><span class="n">07</span>Coordination and project acceptance</h2>
+      <p>ACRE maintains the working registers, one entry per issue, decision or release.</p>
+      <h3>Meeting and escalation schedule</h3>
+      <p>Proposed cadence: models are shared one working day before weekly coordination. ACRE reports to the owner twice monthly on program, cost, schedule and constructibility. Any issue threatening fabrication, concealment or a critical date is escalated immediately.</p>
+      <p>The modeling partner assigns conflicts to authors. ACRE routes unresolved design questions through a formal request for information. If documents disagree, affected work pauses until written direction is given. ACRE logs cost and time effects and secures required approval before implementation.</p>
+      <table class="stack">
+        <thead><tr><th>Register</th><th>Required entry</th></tr></thead>
+        <tbody>{registers.map(([a, b]) => <tr><td>{a}</td><td data-l="Required entry">{b}</td></tr>)}</tbody>
+      </table>
+      <h3>Team acknowledgment</h3>
+      <p>Each party confirms assignments, file rights and remaining exceptions before adoption. Each engaged engineer and trade records acceptance separately as they join.</p>
+      <table class="stack">
+        <thead><tr><th>Party</th><th>Lead / backup</th><th>Acceptance date or exception</th></tr></thead>
+        <tbody>{parties.map((p) => <tr><td>{p}</td><td data-l="Lead / backup">&nbsp;</td><td data-l="Acceptance date or exception">&nbsp;</td></tr>)}</tbody>
+      </table>
+      <p class="meta">Planning references: <a href="https://nibs.org/nbims/v4/bep">NBIMS-US v4 BIM execution planning</a> · <a href="https://usibd.org/level-of-accuracy/">USIBD Level of Accuracy</a> · <a href="https://bimforum.org/">BIMForum LOD specification</a></p>
+
+      <section class="ask" aria-labelledby="ask2">
+        <h2 id="ask2">Send your comments</h2>
+        <p>Comments, concurrence or exceptions: <span class="contact"><a href={mailto}>marty@acre.homes</a> · <a href="tel:+15412865416">541.286.5416</a></span></p>
+        <p class="no-print" style="margin:0"><button type="button" class="btn" onclick="window.print()">Print / Save PDF</button></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="container narrow">
+      Aspen Custom Ranch Enterprises, LLC · Oregon CCB #250993 · <a href="https://acre.homes/">acre.homes</a> · <a href="https://martinkribs.com/">martinkribs.com</a>
+    </div>
+  </footer>
+  <script is:inline>
+    addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => d.open = true));
+  </script>
+</body>
+</html>
