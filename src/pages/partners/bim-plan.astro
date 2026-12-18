@@ -27,10 +27,6 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
     .bar .btn { padding: .75rem 1.1rem; }
     .doc-w { max-width: 1040px; }
     .page { padding: clamp(2rem, 5vw, 3.5rem) 0 3rem; }
-    .sheet { display: grid; gap: 1.5rem; }
-    .sheet img { width: 100%; height: auto; box-shadow: 0 1px 0 var(--rule), 0 6px 24px rgba(42,33,24,.10); background: #fff; }
-    .sheet-dl { font-family: var(--font-sans); font-size: .9rem; margin: .75rem 0 0; }
-    .sheet-dl a { color: var(--brown); }
     .ask { background: var(--cream); border-left: 4px solid var(--brown); padding: 1.25rem 1.5rem; margin: 2.5rem 0 0; font-family: var(--font-sans); font-size: 1rem; }
     .ask h2 { font-family: var(--font-serif); font-size: 1.4rem; margin: 0 0 .5rem; }
     .ask a { color: var(--brown); }
@@ -75,7 +71,21 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
     .bep .flow .who { color: var(--clay); font-weight: 700; font-size: 14px; } .bep .flow .who.to { color: var(--clay-dk); } .bep .flow p { margin: 2px 0 8px; font-size: 15px; }
     .bep .note { font-size: 13px; color: var(--slate); }
 
+    .bep.sheetpage { margin-top: 0; margin-bottom: 2rem; }
+    .bep .cap-hero { display: block; width: 100%; height: auto; margin: 20px 0 0; border-radius: 6px; }
+    .bep .eyebrow-s { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); font-weight: 700; margin: 22px 0 6px; }
+    .bep .big { font-size: 28px; line-height: 1.2; color: var(--clay-dk); font-weight: 700; margin: 0 0 12px; }
+    .bep .lead { font-size: 17px; color: var(--ink); margin: 16px 0 0; }
+    .bep .grp { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); font-weight: 700; margin: 24px 0 10px; }
+    .bep .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .bep .cap { border-top: 3px solid var(--clay); background: var(--sand); padding: 14px 16px; }
+    .bep .cap h3 { margin: 0 0 6px; font-family: inherit; font-size: 18px; color: var(--clay-dk); font-weight: 700; }
+    .bep .cap p { margin: 0 0 8px; font-size: 15px; } .bep .cap .o { font-size: 13px; color: var(--slate); }
+    .bep .coord { background: var(--clay); color: var(--surface); padding: 16px 18px; margin-top: 18px; }
+    .bep .coord h3 { margin: 0 0 6px; font-family: inherit; font-size: 18px; color: var(--surface); font-weight: 700; }
+    .bep .coord p { margin: 0; font-size: 15px; }
     @media screen and (max-width: 700px) {
+      .bep .caps { grid-template-columns: 1fr; } .bep .big { font-size: 22px; }
       .bar nav { margin-left: 0; width: 100%; gap: .25rem 1rem; }
       .bep h2 { font-size: 24px; } .bep-head { flex-direction: column; align-items: flex-start; }
       .bep ul, .bep ul.parties, .bep .flows { grid-template-columns: 1fr; } .bep .bl { display: none; }
@@ -86,9 +96,9 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
       body { background: #fff; }
       .doc-w { max-width: 1040px; }
     .page { padding: 0; } .container.doc-w { max-width: none; padding: 0; }
-      .sheet { display: block; }
-      .sheet img { box-shadow: none; width: auto; max-width: 100%; height: 9.9in; margin: 0 auto; object-fit: contain; break-after: page; }
+      .bep.sheetpage { break-after: page; margin: 0; } .bep .cap-hero { width: 100%; height: auto; break-inside: avoid; }
       .bep { margin-top: 0; padding: 0; border: 0; }
+      .bep .grp { margin: 14px 0 6px; } .bep .cap { padding: 9px 12px; } .bep .cap p { font-size: 13px; margin-bottom: 4px; } .bep .cap h3 { font-size: 16px; } .bep .lead { font-size: 15px; margin-top: 10px; } .bep .coord { margin-top: 12px; padding: 12px 14px; } .bep .coord p { font-size: 13px; }
       .bep .phase { break-inside: avoid; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -108,13 +118,27 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
 
   <main class="page">
     <div class="container doc-w">
-      <div class="sheet" aria-label="ACRE building technology capabilities sheet">
-        <img src="/partners/capabilities-p1.jpg" width="1400" height="1812"
-          alt="ACRE Building Technology. Build it twice, once virtually. How amazing would it be to walk through your new home before you build it? We scan the site, model the home and coordinate every detail before construction starts, so you see what you are getting, decide with confidence and build with a budget you can count on." />
-        <img src="/partners/capabilities-p2.jpg" width="1400" height="1812" loading="lazy"
-          alt="ACRE Building Technology: virtual design and construction from acquisition through the build. Acquisition and feasibility: site and building capture; measured existing conditions. Design and preconstruction: walkthroughs and selections; BIM and clash detection. Construction and closeout: model-based documentation; field verification. ACRE leads the coordination: ACRE assembles the team and leads reviews of scope, budget and buildability; the architect and engineers direct design; when ACRE serves as general contractor, ACRE directs the trades and verifies critical work in the field." />
-      </div>
-      <p class="sheet-dl no-print"><a href="/partners/ACRE-Building-Technology-Capabilities.pdf">Download the capabilities sheet (PDF, 2 pages)</a></p>
+      <section class="bep sheetpage" aria-labelledby="cap1">
+        <header class="bep-head"><img src="/acre-mark.png" alt="ACRE"><div>
+          <h2 id="cap1">Building Technology</h2>
+          <p class="sub">Custom homes and remodels. Build it twice, once virtually.</p>
+          <p class="stamp">541.286.5416 · marty@acre.homes · Oregon CCB #250993 · acre.homes</p></div></header>
+        <img class="cap-hero" src="/partners/capabilities-hero.jpg" width="1600" height="1072" alt="Illustration: a scanner on a tripod beside a house shown half as a point cloud and model, half finished, with an owner couple reviewing the design on a tablet." />
+        <p class="eyebrow-s">Building technology</p>
+        <p class="big">How Amazing Would It Be To Walk Through Your New Home Before You Build It?</p>
+        <p class="lead">We scan the site, model the home and coordinate every detail before construction starts, so you see what you are getting, decide with confidence and build with a budget you can count on.</p>
+      </section>
+
+      <section class="bep sheetpage" aria-labelledby="cap2">
+        <header class="bep-head"><img src="/acre-mark.png" alt="ACRE"><div>
+          <h2 id="cap2">Building Technology</h2>
+          <p class="sub">Virtual design and construction from acquisition through the build.</p>
+          <p class="stamp">Custom homes and remodels · acre.homes</p></div></header>
+        <p class="lead">ACRE captures existing conditions, helps you walk through design options, and coordinates the details your architect, designers and trades need to build.</p>
+        <p class="grp">Acquisition &amp; Feasibility</p><div class="caps"><div class="cap"><h3>Site &amp; Building Capture</h3><p>Ground-based LiDAR, drone mapping and 360° photography document visible conditions for purchase and feasibility decisions.</p><span class="o">Point clouds, aerial photo maps and site imagery</span></div><div class="cap"><h3>Measured Existing Conditions</h3><p>We turn scan data into editable models and measured drawings so the design team starts with a reliable record of the property.</p><span class="o">Revit models, floor plans and elevations</span></div></div><p class="grp">Design &amp; Preconstruction</p><div class="caps"><div class="cap"><h3>Walkthroughs &amp; Selections</h3><p>Walk through the proposed home, compare layouts and finishes in context, and review lighting and sightlines before committing.</p><span class="o">Interactive 3D tours, VR and renderings</span></div><div class="cap"><h3>BIM &amp; Clash Detection</h3><p>Review architecture, structure and building systems together. Find where beams, ducts and pipes compete for space before installation.</p><span class="o">Coordinated models, clash views and issue logs</span></div></div><p class="grp">Construction &amp; Closeout</p><div class="caps"><div class="cap"><h3>Model-Based Documentation</h3><p>Tie drawings and schedules to the coordinated model to support trade pricing, procurement and installation.</p><span class="o">Drawing support, finish schedules and quantities</span></div><div class="cap"><h3>Field Verification</h3><p>Animated construction details guide installation. We compare selected work with the model and document critical work before it is covered.</p><span class="o">Install animations, progress imagery, scan comparisons and as-builts</span></div></div>
+        <div class="coord"><h3>ACRE leads the coordination</h3><p>ACRE assembles the team and leads reviews of scope, budget and buildability. The architect and engineers direct design. When ACRE serves as general contractor, we direct the trades and verify critical work in the field.</p></div>
+        <p class="note">Coverage, tolerances and deliverables are defined for each project.</p>
+      </section>
 
       <Fragment set:html={handoffs} />
 
