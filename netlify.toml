@@ -21,6 +21,12 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Unlisted pages shared with selected recipients: keep out of search
+[[headers]]
+  for = "/share/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Retired remediation-era pages (Nov 2026 repositioning)
 [[redirects]]
   from = "/for-realtors/*"
