@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-20 | #39 | | 1 | Gallery: Amangani hillside image removed (not the log residence; per Marty). Log residence now 4 images |
 | 2026-12-20 | #37 | | 1 | Gallery: Log residence trimmed from 14 to 4 images (kept aerial at dusk, lodge exterior, great hall, great room, per Marty); hillside image (Amangani residence, not the log home) alt text corrected, filter placement pending |
 | 2026-12-20 | #36 | | 2 | Unlisted page /share/acre-method/ for selected recipients: how ACRE compares with design-build (four-page storyboard rebuilt in HTML: delivery model, owner experience, cost record, owner's choice); no site nav, noindex (meta and /share/* header); Print / Save PDF. Approved by Marty |
 | 2026-12-18 | #35 | | 2 | /partners/bim-plan/: information hub principle (model + Forma = what is built; JobTread = money and authority; one tag links both); selections specified in the model, signed off in JobTread; plan stamp Draft 0.4. Approved by Marty |
