@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-20 | #43 | | 1 | Idea to Reality: heading "Good bones, a long list of problems." becomes "Sentimental value, a long list of problems." (dictated by Marty) |
 | 2026-12-20 | #42 | | 1 | Home page: removed "Conceptual illustration, not measured data." from the capacity chart caption (Marty's request; overrides the CLAUDE.md rule that conceptual charts keep their label, for this chart) |
 | 2026-12-20 | #41 | | 1 | About page: Aspen paragraph rewritten as dictated by Marty (ranch resort construction and GM, own site development/landscape/masonry company, owner's rep, development manager) |
 | 2026-12-20 | #40 | | 1 | Experience page: lede "Every construction project teaches you something." becomes "Jackson Hole, Aspen, Now Bend" (dictated by Marty) |
