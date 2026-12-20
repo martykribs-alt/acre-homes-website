@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-20 | #41 | | 1 | About page: Aspen paragraph rewritten as dictated by Marty (ranch resort construction and GM, own site development/landscape/masonry company, owner's rep, development manager) |
 | 2026-12-20 | #40 | | 1 | Experience page: lede "Every construction project teaches you something." becomes "Jackson Hole, Aspen, Now Bend" (dictated by Marty) |
 | 2026-12-20 | #38 | | 2 | Gallery opens on the 3 Creek Ranch covered bridge alone, full width; any filter (incl. All work) shows the grid; bridge alt text corrected. Approved by Marty |
 | 2026-12-20 | #39 | | 1 | Gallery: Amangani hillside image removed (not the log residence; per Marty). Log residence now 4 images |
