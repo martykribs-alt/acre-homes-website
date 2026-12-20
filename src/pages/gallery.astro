@@ -38,7 +38,7 @@ const items: Item[] = [
   { file: '3cr-clubhouse-dusk', project: 'jackson', alt: 'Timber and stone clubhouse glowing at dusk beyond a putting green and a still pond.' },
   { file: '3cr-great-room-tetons', project: 'jackson', alt: 'Great room with leather seating, iron chandelier, and tall timber-framed windows facing the Tetons.' },
   { file: '3cr-terrace-firepit', project: 'jackson', alt: 'Stone terrace with a fire pit and wooden chairs in front of a lit lodge at twilight.' },
-  { file: '3cr-entrance-panorama', project: 'jackson', alt: 'Panorama of the timber entrance pavilion beside a pond among autumn foliage.' },
+  { file: '3cr-entrance-panorama', project: 'jackson', alt: 'Covered timber entrance bridge beside a pond among autumn foliage.' },
   { file: '3cr-timber-pavilion', project: 'jackson', alt: 'Heavy-timber pavilion with king-post trusses on stone piers.' },
   { file: '3cr-dining-room', project: 'jackson', alt: 'Dining room with stone fireplace, timber trusses, and candle chandeliers.' },
   { file: '3cr-great-hall', project: 'jackson', alt: 'Two-story great hall with a timber balcony, stone columns, and leather furniture.' },
@@ -90,6 +90,7 @@ const projects: Record<P, string> = {
   field: 'In the field',
 };
 
+const FEATURE = '3cr-entrance-panorama';
 const shown = await Promise.all(items.map(async it => {
   const s = src(it.file);
   const thumb = await getImage({ src: s, width: 800, format: 'webp' });
@@ -112,17 +113,17 @@ const shown = await Promise.all(items.map(async it => {
   <section style="padding-bottom: var(--section);">
     <div class="container">
       <div class="g-filters" role="toolbar" aria-label="Filter by project">
-        <button class="g-chip is-on" data-f="all" aria-pressed="true">All work <span>{shown.length}</span></button>
+        <button class="g-chip" data-f="all" aria-pressed="false">All work <span>{shown.length}</span></button>
         {(Object.entries(projects) as [P, string][]).map(([k, v]) => (
           <button class="g-chip" data-f={k} aria-pressed="false">{v} <span>{shown.filter(s => s.project === k).length}</span></button>
         ))}
       </div>
 
-      <ul class="g-grid" id="g-grid">
+      <ul class="g-grid is-feature" id="g-grid">
         {shown.map((s, i) => (
-          <li class="g-item" data-p={s.project} style={`--ar:${s.w}/${s.h}`}>
+          <li class="g-item" data-p={s.project} data-feature={s.file === FEATURE ? '' : undefined} hidden={s.file !== FEATURE} style={`--ar:${s.w}/${s.h}`}>
             <button class="g-open" data-i={i} aria-label="View larger">
-              <img src={s.thumb} alt={s.alt} width={s.w} height={s.h} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+              <img src={s.file === FEATURE ? s.full : s.thumb} alt={s.alt} width={s.w} height={s.h} loading={i < 6 || s.file === FEATURE ? 'eager' : 'lazy'} decoding="async" />
             </button>
           </li>
         ))}
@@ -164,6 +165,7 @@ const shown = await Promise.all(items.map(async it => {
 
   .g-grid { list-style: none; margin: 0; padding: 0; columns: 3 320px; column-gap: 12px; }
   .g-item { break-inside: avoid; margin-bottom: 12px; }
+  .g-grid.is-feature { columns: 1; }
   .g-item[hidden] { display: none; }
   .g-open { display: block; width: 100%; padding: 0; border: 0; background: var(--stone); cursor: zoom-in; position: relative; overflow: hidden; }
   .g-open img { width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; transition: transform 1s ease, opacity .3s; }
@@ -196,12 +198,14 @@ const shown = await Promise.all(items.map(async it => {
     const lb = document.getElementById('lb') as HTMLDialogElement;
     const img = document.getElementById('lb-img') as HTMLImageElement;
     const count = document.getElementById('lb-count')!;
-    let filter = 'all';
-    let order: number[] = data.map((_, i) => i);
+    const grid = document.getElementById('g-grid')!;
+    let filter = 'feature';
+    let order: number[] = items.map((li, i) => li.hasAttribute('data-feature') ? i : -1).filter(i => i >= 0);
     let pos = 0;
 
     const setFilter = (f: string) => {
       filter = f;
+      grid.classList.remove('is-feature');
       chips.forEach(c => { const on = c.dataset.f === f; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', String(on)); });
       items.forEach(li => { li.hidden = f !== 'all' && li.dataset.p !== f; });
       order = data.map((d, i) => i).filter(i => f === 'all' || data[i].p === f);
