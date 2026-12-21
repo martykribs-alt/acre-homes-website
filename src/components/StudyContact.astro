@@ -131,6 +131,7 @@ const scheduleUrl = STUDY.scheduleUrl;
           text.textContent = 'We have your details and will contact you to arrange a convenient time for a brief conversation about your home.';
         }
         done.hidden = false;
+        if (intent === 'schedule') document.dispatchEvent(new Event('acre:assessment-requested'));
         done.focus();
       } catch {
         btn.disabled = false; btn.textContent = label;

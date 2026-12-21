@@ -329,6 +329,7 @@ const total = questions.length;
       form.hidden = true;
       const done = document.querySelector<HTMLElement>('[data-done]')!;
       done.hidden = false;
+      document.dispatchEvent(new Event('acre:study-saved'));
       (window as any).acreStudySetRef?.(ref);
       done.querySelector<HTMLElement>('[data-done-title]')?.focus();
       done.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -1,0 +1,47 @@
+<!-- GTM version 2 owns the Google Ads and Analytics destinations. No second config/pageview. -->
+<script is:inline>
+  (() => {
+    // Keep deploy previews, local builds and visitors opting out of tracking out of reports.
+    if (location.hostname !== 'acre.homes' || navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === '1') return;
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', { ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M2FD8CLW';
+    document.head.appendChild(tag);
+
+    // Route these events to GA4 only. Never send form contents, phone numbers or study IDs.
+    const measure = (name) => gtag('event', name, { send_to: 'G-Z52QW1LNQ4' });
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest?.('a[href]');
+      if (!link) return;
+      if (link.protocol === 'tel:') measure('phone_click');
+      if (link.origin === location.origin && link.pathname === '/book/') measure('booking_click');
+    }, true);
+    document.addEventListener('acre:study-saved', () => measure('study_complete'));
+    document.addEventListener('acre:assessment-requested', () => measure('assessment_request'));
+
+    // The Netlify inquiry form posts to /thank-you/. Ignore bookmarks and reloads.
+    const marker = 'acre:inquiry-submitted';
+    if (location.pathname === '/contact/') {
+      document.addEventListener('submit', (event) => {
+        if (event.target.id !== 'inquiry' || event.defaultPrevented) return;
+        try { sessionStorage.setItem(marker, String(Date.now())); } catch {}
+      });
+    }
+    if (location.pathname === '/thank-you/') {
+      try {
+        const age = Date.now() - Number(sessionStorage.getItem(marker));
+        sessionStorage.removeItem(marker);
+        if (age >= 0 && age < 120000 && document.referrer.startsWith(location.origin + '/contact/')) {
+          measure('generate_lead');
+        }
+      } catch {}
+    }
+  })();
+</script>
