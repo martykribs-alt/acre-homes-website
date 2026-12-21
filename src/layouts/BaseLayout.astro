@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Measurement from '../components/Measurement.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -19,6 +20,8 @@ const ogImageURL = new URL(ogImage ?? '/og-default.jpg', Astro.site).toString();
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  {/* Assessment URLs contain a participant reference. Keep that page tag-free. */}
+  {!Astro.url.pathname.startsWith('/study/assessment') && <Measurement />}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="generator" content={Astro.generator} />
   <title>{fullTitle}</title>
