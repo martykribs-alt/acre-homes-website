@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| pending | #45 | | 2 | Homepage rework: Virtual Build headline and hero, shared understanding, named projects with roles, six-step sequence for lots and existing homes, owner's rep and GC services, project record and transfer to another builder, research wording limited to the sample with methods, weekly brief beside the hub, architect path, two clear contact paths. Footer tagline, title, description and sharing image updated. Previous production 92c3e25. |
 | 2026-12-21 | #44 | | 1 | Added one production GTM container (GTM-M2FD8CLW) for Ads and GA4 to public pages. Excluded the private assessment link, unlisted pages and opt-out visitors. Distinguish successful inquiries, study activity, and phone and booking clicks. Previous production 95ad706. |
 | 2026-12-20 | #43 | | 1 | Idea to Reality: heading "Good bones, a long list of problems." becomes "Sentimental value, a long list of problems." (dictated by Marty) |
 | 2026-12-20 | #42 | | 1 | Home page: removed "Conceptual illustration, not measured data." from the capacity chart caption (Marty's request; overrides the CLAUDE.md rule that conceptual charts keep their label, for this chart) |
