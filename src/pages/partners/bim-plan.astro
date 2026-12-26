@@ -79,6 +79,11 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
     .bep .hb.j { border-top-color: var(--clay); } .bep .hb b { color: var(--clay-dk); } .bep .hb p { margin: 4px 0 0; font-size: 15px; }
     .bep .hub .note { margin: 8px 0 0; }
 
+    .bep .wf { margin: 0 16px 14px; overflow-x: auto; } .bep .wf svg { display: block; width: 100%; min-width: 720px; height: auto; }
+    @media print { .bep .wf svg { min-width: 0; } }
+    .bep .stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0 16px 16px; }
+    .bep .stills img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
     .bep.sheetpage { margin-top: 0; margin-bottom: 2rem; }
     .bep .cap-hero { display: block; width: 100%; height: auto; margin: 20px 0 0; border-radius: 6px; }
     .bep .eyebrow-s { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); font-weight: 700; margin: 22px 0 6px; }
@@ -96,7 +101,7 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
       .bep .caps { grid-template-columns: 1fr; } .bep .big { font-size: 22px; }
       .bar nav { margin-left: 0; width: 100%; gap: .25rem 1rem; }
       .bep h2 { font-size: 24px; } .bep-head { flex-direction: column; align-items: flex-start; }
-      .bep ul, .bep ul.parties, .bep .flows, .bep .hub2 { grid-template-columns: 1fr; } .bep .bl { display: none; }
+      .bep ul, .bep ul.parties, .bep .flows, .bep .hub2, .bep .stills { grid-template-columns: 1fr; } .bep .bl { display: none; }
     }
     @media print {
       @page { size: letter; margin: .5in; }
@@ -107,7 +112,7 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
       .bep.sheetpage { break-after: page; margin: 0; } .bep .cap-hero { width: 100%; height: auto; break-inside: avoid; }
       .bep { margin-top: 0; padding: 0; border: 0; }
       .bep .grp { margin: 14px 0 6px; } .bep .cap { padding: 9px 12px; } .bep .cap p { font-size: 13px; margin-bottom: 4px; } .bep .cap h3 { font-size: 16px; } .bep .lead { font-size: 15px; margin-top: 10px; } .bep .coord { margin-top: 12px; padding: 12px 14px; } .bep .coord p { font-size: 13px; }
-      .bep .phase { break-inside: avoid; }
+      .bep .phase { break-inside: avoid; } .bep #vdc-meeting { break-inside: auto; } .bep .wf, .bep .stills { break-inside: avoid; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
