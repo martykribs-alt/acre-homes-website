@@ -4,6 +4,7 @@
 // meta tag and the /partners/* X-Robots-Tag header in netlify.toml.
 import '../../styles/global.css';
 import handoffs from '../../partials/bim-plan-handoffs.html?raw';
+import vdc from '../../partials/bim-plan-vdc.html?raw';
 
 const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM execution plan: trade partner comments');
 ---
@@ -145,6 +146,8 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
       </section>
 
       <Fragment set:html={handoffs} />
+
+      <Fragment set:html={vdc} />
 
       <section class="ask" aria-labelledby="ask">
         <h2 id="ask">Send your comments</h2>
