@@ -5,6 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
+| 2026-12-26 | #46 | | 2 | Partners BIM plan page: added How an ACRE Project Is Managed (org position of the model), Supplement 1 VDC Field Engineer (six sections, workflow diagram, three illustrative stills), hub box names the project system (JobTread when ACRE is GC) |
 | 2026-12-23 | #45 | | 2 | Homepage rework: Virtual Build headline and hero, shared understanding, named projects with roles, six-step sequence for lots and existing homes, owner's rep and GC services, project record and transfer to another builder, research wording limited to the sample with methods, weekly brief beside the hub, architect path, two clear contact paths. Footer tagline, title, description and sharing image updated. Approved by Marty. Previous production 92c3e25. |
 | 2026-12-21 | #44 | | 1 | Added one production GTM container (GTM-M2FD8CLW) for Ads and GA4 to public pages. Excluded the private assessment link, unlisted pages and opt-out visitors. Distinguish successful inquiries, study activity, and phone and booking clicks. Previous production 95ad706. |
 | 2026-12-20 | #43 | | 1 | Idea to Reality: heading "Good bones, a long list of problems." becomes "Sentimental value, a long list of problems." (dictated by Marty) |
