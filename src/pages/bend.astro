@@ -1,0 +1,180 @@
+---
+// Bend landing page (organic search and Google Ads). Local rules checked 2026-12-28 against
+// bendoregon.gov and deschutescounty.gov; recheck them whenever this page is edited.
+// Photos are real projects from Marty's earlier roles. None is in Bend, and the captions say where each one is.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import avr from '../assets/work/avr-residence-dusk.jpg';
+import lodge from '../assets/gallery/3cr-lodge-reflection.jpg';
+import foundation from '../assets/field/fiel-hillside-foundation.jpg';
+
+const cityRule = 'https://bendoregon.gov/news/city-of-bend-adopts-residential-wildfire-mitigation-building-code-effective-may-15/';
+const countyRule = 'https://deschutescounty.gov/cd/page/fire-hardening-requirements-r327';
+const countyChecklist = 'https://deschutescounty.gov/cd/page/research-checklist-1-2-family-dwelling-and-structural';
+const countyCriteria = 'https://deschutescounty.gov/node/11725';
+---
+<BaseLayout
+  title="Custom Home Builder in Bend, Oregon | ACRE"
+  description="Planning a custom home in Bend or Deschutes County? ACRE checks the lot, the rules and the cost first, then builds your home virtually before construction."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Custom home builder in Bend, Oregon</span>
+      <h1>Building a custom home in Bend starts with the lot.</h1>
+      <p class="lede">Where your lot sits decides who issues the permit, how much snow the roof has to carry and what it takes to dig a foundation. We find that out first. Then we build your home virtually, so you know what you're getting before construction starts.</p>
+      <div class="btn-row">
+        <a href="/contact/" class="btn">Send a message</a>
+        <a href="/book/" class="btn btn--ghost">Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <span class="eyebrow">City or county</span>
+      <h2 class="bend-h2">First question: is the lot inside the city?</h2>
+      <p class="bend-intro">A Bend mailing address doesn't always mean a City of Bend permit. The city handles permits inside its limits. Outside them, you're usually working with Deschutes County.</p>
+      <div class="duo">
+        <div class="duo__card">
+          <h3>Inside the City of Bend</h3>
+          <p>Your plans go to the city's Building Safety Division. If the permit application goes in on or after May 15, 2026, a new home has to meet the state's wildfire code for home hardening, known as Section R327.</p>
+          <a class="text-link bend-link" href={cityRule}>Read the city's announcement</a>
+        </div>
+        <div class="duo__card">
+          <h3>In unincorporated Deschutes County</h3>
+          <p>Your plans go to the county. Before you apply, it asks you to confirm that the property is a legal lot of record, that the project meets land use requirements, and whether you need septic and driveway permits. The same wildfire code has applied here, and in the City of Sisters, since April 1, 2026.</p>
+          <a class="text-link bend-link" href={countyChecklist}>See the county's checklist</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Before you design</span>
+      <h2 class="bend-h2">Four things to learn before anyone draws a plan.</h2>
+      <div class="split bend-split">
+        <figure class="portrait">
+          <Image src={foundation} alt="Crew placing concrete for stepped foundation walls cut into a steep hillside." widths={[500, 800, 1100]} sizes="(max-width: 960px) 100vw, 480px" loading="lazy" />
+          <figcaption>A hillside foundation from Marty's earlier work.</figcaption>
+        </figure>
+        <div class="bend-questions">
+          <h3>What does the wildfire code change?</h3>
+          <p>It calls for noncombustible or ignition-resistant materials on the outside of a new home: roofing, gutters, vents, windows and siding. That shapes how the house looks and what it costs, so it belongs in the first design conversation, not at plan review.</p>
+          <h3>How much snow does the roof have to carry?</h3>
+          <p>There isn't one number for the county. Snow load is set site by site, from location and elevation. It affects the roof structure, the overhangs and how far a room can span without a post.</p>
+          <h3>What's under the topsoil?</h3>
+          <p>Much of the Bend area sits on basalt. Where the rock is shallow, foundations, utility trenches and basements take longer and cost more. A few test holes early cost far less than finding out with an excavator on the clock.</p>
+          <h3>Does the community have its own rules?</h3>
+          <p>Some communities review the design themselves, and some limit which builders can work there. Ask for both in writing before you buy the lot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <span class="eyebrow">How a Bend project runs</span>
+      <h2 class="bend-h2">Three stages. You decide at the end of each one.</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar__num">1</div>
+          <h3>Feasibility</h3>
+          <p>Before you buy the lot or start design, learn what you can build on it, what stands in the way and an early range of cost.</p>
+          <p class="bend-decide">You decide: is this worth pursuing?</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar__num">2</div>
+          <h3>Virtual Build</h3>
+          <p>Develop the home on screen with your architect and our team. Settle the major choices, and get a scope, estimate and schedule you can read.</p>
+          <p class="bend-decide">You decide: build, change direction or pause?</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar__num">3</div>
+          <h3>Construction</h3>
+          <p>A separate agreement. If you choose ACRE, we become your general contractor and manage the trades, cost and schedule.</p>
+          <p class="bend-decide">You decide: is ACRE the right builder?</p>
+        </div>
+      </div>
+      <div class="btn-row"><a href="/approach/" class="btn btn--ghost">See how we work</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <span class="eyebrow">Cost</span>
+      <h2>What does a custom home cost in Bend?</h2>
+      <p>It depends on the lot, the size and the finishes. A price given before anyone has looked at those is a guess.</p>
+      <p>Here is one worked example. Our concept estimate for a great room and kitchen wing, about 1,160 square feet on a level Oregon lot, prices construction at $500 a square foot for standard finishes and $800 for luxury. Design, permits and contingency are added on top. Land isn't included.</p>
+      <p>It's an example, not a bid. On a Bend lot, rock, slope, snow load and wildfire materials can all move the number. That's what the feasibility stage is for.</p>
+      <a class="text-link" href="/approach/">Try the estimate</a>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <span class="eyebrow">Experience</span>
+      <h2 class="bend-h2">New to Bend. Not new to mountain building.</h2>
+      <p class="bend-intro">ACRE hasn't completed a home in Bend yet, and we'd rather say so than let a photo suggest otherwise. What Marty Kribs brings is more than 40 years in the field, much of it in Jackson Hole and Aspen, where snow, slope and short building seasons are part of the work. On your project, we plan to work with surveyors, engineers and trades who already know this ground.</p>
+      <div class="bend-photos">
+        <figure class="portrait">
+          <Image src={lodge} alt="Timber and stone lodge reflected in a pond at dusk." widths={[500, 800, 1200]} sizes="(max-width: 960px) 100vw, 580px" loading="lazy" />
+          <figcaption>3 Creek Ranch, Jackson, Wyoming. Marty was project director, 2003 to 2010.</figcaption>
+        </figure>
+        <figure class="portrait">
+          <Image src={avr} alt="Ranch residence with wood siding and a metal roof, lit from inside at dusk." widths={[500, 800, 1200]} sizes="(max-width: 960px) 100vw, 580px" loading="lazy" />
+          <figcaption>Aspen Valley Ranch, Aspen, Colorado. Marty was project and general manager, 2014 to 2021.</figcaption>
+        </figure>
+      </div>
+      <p class="credit">These projects are from Marty's earlier roles and were not ACRE contracts.</p>
+      <div class="btn-row"><a href="/work/" class="btn btn--ghost">See Marty's experience</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow bend-questions">
+      <span class="eyebrow">Common questions</span>
+      <h2>Before you call.</h2>
+      <h3>Can I talk to you before I own a lot?</h3>
+      <p>Yes, and it's often the best time. A feasibility study can look at a lot before you commit to buying it.</p>
+      <h3>Do I need an architect first?</h3>
+      <p>No. If you have one, your architect leads the design and we bring cost and buildability into the conversation early. If you don't, we can help you choose one.</p>
+      <h3>Can ACRE represent me and also build the home?</h3>
+      <p>Yes. We can start as your owner's representative and, if you choose us, become your general contractor under a separate agreement. You can also take the planning work to another builder.</p>
+      <h3>Which areas do you cover?</h3>
+      <p>Bend and the rest of Deschutes County, including Sisters, Redmond, Sunriver and Tumalo. We also work elsewhere in Oregon.</p>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container narrow">
+      <h2>Have a lot in mind?</h2>
+      <p>Send Marty the address or the listing, and tell him what you'd like to build. He answers personally, usually the same business day.</p>
+      <div class="btn-row">
+        <a href="/contact/" class="btn btn--light">Send a message</a>
+        <a href="/book/" class="btn btn--outline-light">Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bend-sources">
+    <div class="container narrow">
+      <p>Local rules were checked on December 28, 2026. They change, so confirm them with the permit office for your lot. Sources: <a href={cityRule}>City of Bend, wildfire building code</a>; <a href={countyRule}>Deschutes County, fire hardening requirements</a>; <a href={countyChecklist}>Deschutes County, new home checklist</a>; <a href={countyCriteria}>Deschutes County, design criteria</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bend-h2 { max-width: 24ch; }
+  .bend-intro { max-width: 46rem; }
+  .bend-link { align-self: flex-start; margin-top: 1rem; }
+  .bend-split { margin-top: 2.5rem; }
+  .bend-questions h3 { font-size: 1.35rem; margin: 2rem 0 .5rem; }
+  .bend-split .bend-questions h3:first-child { margin-top: 0; }
+  .bend-decide { color: var(--chocolate); font-style: italic; }
+  .bend-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  .bend-photos img { aspect-ratio: 3 / 2; }
+  .bend-sources { padding: 2.5rem 0; font-size: .95rem; color: var(--muted); }
+  .bend-sources p { margin: 0; }
+  @media (max-width: 960px) { .bend-photos { grid-template-columns: 1fr; } }
+</style>
