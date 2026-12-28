@@ -132,6 +132,61 @@ const mailto = 'mailto:marty@acre.homes?subject=' + encodeURIComponent('BIM exec
       .bep .phase { break-inside: avoid; } .bep #vdc-meeting { break-inside: auto; } .bep .wf, .bep .stills { break-inside: avoid; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* BIM execution plan Draft 0.6: field handoff tables, field procedure and worked example */
+    .bep .vdc-about p { margin:0 0 .75em; font-size:15px; }
+    .bep .vdc { margin:0 16px 16px; color:var(--ink); }
+    .bep .vdc-label { font-size:13px; font-weight:700; letter-spacing:.055em; text-transform:uppercase; color:#77452F; }
+    .bep .vdc h4 { font:700 19px/1.22 var(--font-sans); color:var(--clay-dk); margin:4px 0; }
+    .bep .vdc p { font-size:15px; margin:0 0 10px; }
+    .bep .vdc table { width:100%; border-collapse:collapse; text-align:left; font-size:14px; line-height:1.4; }
+    .bep .vdc th, .bep .vdc td { vertical-align:top; padding:8px 9px; border-bottom:1px solid var(--rule); }
+    .bep .vdc thead { background:var(--sand-2); color:var(--clay-dk); }
+    .bep .vdc thead th:first-child { width:18%; }
+    .bep .vdc thead th:nth-child(2) { width:33%; }
+    .bep .vdc tbody th { background:var(--sand); }
+    .bep .nav a:hover,.bep .nav a:focus-visible { background:var(--clay-dk); color:white; }
+    .bep .phase summary::after { content:'+'; color:var(--clay-dk); font-size:20px; margin-left:6px; }
+    .bep .phase[open] summary::after { content:'−'; }
+    .bep .phase .f, .bep .parties span, .bep .flow .who { color:#78462e; }
+    .bep .con .rel { background:#854F34; }
+    .bep .who, .bep .parties p { color:#505349; }
+    @media screen and (max-width:700px) {
+      .bep .vdc table, .bep .vdc tbody, .bep .vdc tr, .bep .vdc td, .bep .vdc th { display:block; }
+      .bep .vdc thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      .bep .vdc td::before { display:block; font-size:12px; font-weight:700; color:#77452F; }
+      .bep .vdc td:nth-child(2)::before { content:'To the Field Engineer'; }
+      .bep .vdc td:last-child::before { content:'From the Field Engineer'; }
+      .bep .vdc tr { margin-bottom:12px; }
+      .bep .phase { scroll-margin-top:160px; overflow-wrap:anywhere; }
+      .bep .phase summary { gap:8px; padding:10px; }
+      .bep .phase summary::after { margin-left:auto; }
+      .bep .vdc,.bep .rel { margin-inline:10px; }
+      .bep ul { padding-inline:10px; }
+    }
+    @media print {
+      #bim-execution-plan .phase, #bim-execution-plan .directory, #bim-execution-plan .exchange { break-before:page; margin-top:0; }
+      #bim-execution-plan .phase { border:none; break-inside:auto; }
+      #bim-execution-plan .phase summary::after, #bim-execution-plan .legend { display:none; }
+      #bim-execution-plan .phase summary { padding:0 0 8px; }
+      #bim-execution-plan .phase .rel, #bim-execution-plan .vdc { margin:0 0 8px; }
+      #bim-execution-plan .phase .rel { padding:6px 10px; }
+      #bim-execution-plan .vdc h4 { font-size:16px; }
+      #bim-execution-plan .vdc table { font-size:11.5px; line-height:1.22; }
+      #bim-execution-plan .vdc th,#bim-execution-plan .vdc td { padding:4px 6px; }
+      #bim-execution-plan .phase ul { padding:0; gap:6px; }
+      #bim-execution-plan .phase .ex { padding:5px 8px; font-size:12px; line-height:1.22; break-inside:avoid; }
+      #bim-execution-plan .phase .ex .who,#bim-execution-plan .phase .f,#bim-execution-plan .phase .to { font-size:11px; }
+      #bim-execution-plan .phase .ex p,#bim-execution-plan .phase .rel p,#bim-execution-plan .vdc p { font-size:12px; margin:2px 0 3px; }
+      #bim-execution-plan .flow p,#bim-execution-plan .vdc-about p,#bim-execution-plan .parties p,#bim-execution-plan .parties span { font-size:13px; line-height:1.32; }
+      #bim-execution-plan .parties li,#bim-execution-plan .flow { break-inside:avoid; }
+      #bim-execution-plan .note { font-size:11.5px; }
+    }
+    @media screen and (max-width:700px) { .bar nav a { display:none; } .bar .container { flex-wrap:nowrap; } .bar nav { width:auto; margin-left:auto; } .bar .btn { font-size:12px; padding:12px; } }
+    .bep .guide-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:18px 0}.bep .guide-links a,.field-guide a{color:#79442c;font-weight:600;text-decoration:underline;text-underline-offset:3px}.field-guide,#bim-execution-plan,#vdc-field-engineer{scroll-margin-top:110px}.field-guide{margin-top:36px}.field-guide h4{font-size:1.1rem;color:#553e3b;margin:1.2rem 0 .5rem}.field-guide dl{display:grid;grid-template-columns:23% 1fr;margin:0 0 1rem}.field-guide dt,.field-guide dd{border-top:1px solid #d9d4cc;padding:12px 12px 12px 0;margin:0;font-size:15px;line-height:1.5}.field-guide dt{color:#79442c;font-weight:700}
+    @media screen and (max-width:700px){.field-guide dl{display:block}.field-guide dd{border:0;padding-top:0}.field-guide dt{padding-bottom:4px}}
+    @media print { #vdc-field-engineer { break-before:page; } .bep .phase summary::after { display:none; } }
+    @media print{.field-guide{break-before:page}.field-guide a,.bep .guide-links{display:none}.field-guide dt,.field-guide dd{font-size:12px;padding:6px 6px 6px 0}.field-guide h4{font-size:14px}}
   </style>
 </head>
 <body>
