@@ -12,6 +12,7 @@ Static Astro 4 site, hosted on Netlify. Merging to `main` publishes to https://a
 | Page | File |
 | --- | --- |
 | Home | `src/pages/index.astro` |
+| Bend | `src/pages/bend.astro` |
 | Work | `src/pages/work.astro` |
 | Gallery | `src/pages/gallery.astro` |
 | How It Works | `src/pages/approach.astro` |
