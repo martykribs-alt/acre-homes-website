@@ -5,7 +5,7 @@ Rollback: revert the PR on GitHub, or republish an earlier production deploy in 
 
 | Date (PT) | PR | Commit | Lane | Change |
 | --- | --- | --- | --- | --- |
-| 2026-12-28 | #54 | | 1 | Retouched two photos on /idea-to-reality/. Requested by Marty. Previous production 5eccff3. |
+| 2026-12-28 | #54 | ee32a90 | 1 | Retouched two photos on /idea-to-reality/. Requested by Marty. Previous production 5eccff3. |
 | 2026-12-28 | #52 | 5eccff3 | 2 | New page /bend/ (custom homes in Bend and Deschutes County: city or county permits, wildfire code, snow load, rock, cost, experience), new /sitemap.xml with a pointer in robots.txt, Bend and Deschutes County added to the service area in structured data, footer link. Local rules rechecked against City of Bend and Deschutes County sources before release. Reviewed as draft #51. Approved by Marty. Previous production a0ff27e. |
 | 2026-12-28 | #50 | | 2 | Partners BIM plan page (Draft 0.7): record model is standard when ACRE is general contractor, architect and engineers review it before turnover, equipment list fields set at kickoff and filled in at purchase and installation, RFIs, supplemental instructions, sketches and change orders route back to the model, owner steps added in phases F and G. Approved by Marty. Previous production 6f46d94. |
 | 2026-12-28 | #49 | | 2 | Partners BIM plan page (Draft 0.6, web edition 2; Supplement 1 Draft 0.3): scanning through construction with conflicts resolved in the model, work can advance on a tape-verified measurement, general contractor of record signs off on layout, kitchen electrical example rewritten (solved in the model, confirmed on site), before cover defined. Approved by Marty. Previous production 4263f9f. |

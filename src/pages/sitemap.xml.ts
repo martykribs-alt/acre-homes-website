@@ -5,6 +5,7 @@ import type { APIRoute } from 'astro';
 const paths = [
   '/',
   '/bend/',
+  '/remodel/',
   '/work/',
   '/gallery/',
   '/approach/',

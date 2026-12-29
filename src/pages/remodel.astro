@@ -1,0 +1,208 @@
+---
+// Remodel landing page for Corvallis and Eugene (organic search). Custom homes stay the lead offer on the
+// home page; this page is linked from the footer only. Local rules checked 2026-12-28 against the sources
+// linked at the bottom; recheck them whenever this page is edited.
+// The house photos are real, from the 1940s house on /idea-to-reality/. Keep that house anonymous: no owner,
+// street or house number. The scanning image is illustrative.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import scan from '../assets/process-scan.jpg';
+import floor from '../assets/oregon-interior-framing-surgery.jpeg';
+import foundation from '../assets/oregon-house-foundation-extension.jpeg';
+import porch from '../assets/oregon-house-patio-detail.jpeg';
+
+const corvallisPermit = 'https://www.corvallisoregon.gov/node/9331';
+const corvallisHistoric = 'https://www.corvallisoregon.gov/node/10641';
+const bentonPermit = 'https://cd.bentoncountyor.gov/permits/';
+const eugenePermit = 'https://pdd.eugene-or.gov/EBuild/Help/FAQ';
+const eugeneHistoric = 'https://www.eugene-or.gov/823/Historic-Designation';
+const laneHazards = 'https://www.lanecountyor.gov/government/county_departments/public_works/land_management_division/building_safety/asbestos_and_your_remodel___demolition_project';
+const deqSurvey = 'https://www.oregon.gov/deq/Hazards-and-Cleanup/Pages/Asbestos-Survey-Resources.aspx';
+const lrapaSurvey = 'https://www.lrapa-or.gov/download/151/asbestos-factsheets/4723/factsheet-residential-building-asbestos-survey-requirement';
+const ccbLead = 'https://www.oregon.gov/ccb/Pages/specialty%20licenses.aspx';
+---
+<BaseLayout
+  title="Whole-House Remodels in Corvallis and Eugene | ACRE"
+  description="Planning a major remodel or addition in Corvallis or Eugene? ACRE scans your house, models the changes and prices them with you before demolition starts."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Major remodels and additions in Corvallis and Eugene</span>
+      <h1>See the remodel before anyone opens a wall.</h1>
+      <p class="lede">You know what bothers you about the house. What you don't know is what's behind the plaster, or what it will cost to change. We work on both before demolition: we scan the house as it stands, model the changes and price them with you.</p>
+      <div class="btn-row">
+        <a href="/contact/" class="btn">Send a message</a>
+        <a href="/book/" class="btn btn--ghost">Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Start with the real house</span>
+          <h2>Old drawings are rarely right.</h2>
+          <p>Houses move, and owners change them. Floors slope, walls lean, and the plan in the drawer leaves out what someone did in 1974. Design from that plan and the mistakes turn up during construction.</p>
+          <p>So we measure first. A 3D scan records the rooms we can reach, and we build a digital model from it. New work gets drawn against the house you actually have. You can compare before and after, and walk through the new rooms in virtual reality before you commit to them.</p>
+          <a class="text-link" href="/approach/">See how we work</a>
+        </div>
+        <figure class="portrait">
+          <Image src={scan} alt="Homeowner wearing a virtual reality headset in a living room, beside a 3D scanner on a tripod and a man holding a tablet." widths={[500, 800, 1200]} sizes="(max-width: 960px) 100vw, 580px" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Before demolition</span>
+      <h2 class="rem-h2">Four things to find out while changes are still on paper.</h2>
+      <div class="split rem-split">
+        <figure class="portrait">
+          <Image src={floor} alt="Carpenter working between exposed floor joists in a house with its walls and floors opened up." widths={[400, 600, 768]} sizes="(max-width: 960px) 100vw, 480px" loading="lazy" />
+          <figcaption>Rebuilding the floor framing in a 1940s house.</figcaption>
+        </figure>
+        <div class="rem-questions">
+          <h3>What's inside the walls?</h3>
+          <p>A scan sees surfaces. It can't see a notched joist or a patched drain. With your permission, and after any hazard testing the house needs, we can open a few small places early. What we find goes into the model and the estimate.</p>
+          <h3>Does it need an asbestos survey?</h3>
+          <p>If the house was built before 2004 and you're hiring a contractor, plan on it. The state requires an accredited inspector to survey the area before renovation starts. In Lane County, the rule comes from the regional air agency, LRAPA. The results can change the cost and the schedule, so get them during planning.</p>
+          <h3>Was it built before 1978?</h3>
+          <p>Then its painted surfaces are presumed to contain lead unless testing shows otherwise. A contractor needs a state lead-based paint renovation license to bid on or do work that disturbs them. We use certified contractors for it. Ask everyone you interview to show you their license.</p>
+          <h3>What else has to change once it's open?</h3>
+          <p>New work has to meet today's code. Moving one wall can mean new beams, wiring or plumbing in the room next door. We trace those connections in the model so the estimate includes them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <span class="eyebrow">Permits</span>
+      <h2 class="rem-h2">Which office reviews your plans?</h2>
+      <p class="rem-intro">It depends on which side of the city limits you're on. Paint, cabinets and flooring don't usually need a building permit. Moving a bearing wall, adding a bathroom, cutting in a new window or finishing an attic does.</p>
+      <div class="duo">
+        <div class="duo__card">
+          <h3>Corvallis and Benton County</h3>
+          <p>Inside the city, plans go to Corvallis Development Services. Elsewhere in the county, they go to Benton County's Building Division, unless you're inside Philomath or Albany.</p>
+          <p>Corvallis also has more than 700 designated historic properties. If yours is one, check before you design: many changes need a historic preservation permit first, and larger ones go to a public hearing.</p>
+          <a class="text-link rem-link" href={corvallisHistoric}>Read the city's historic rules</a>
+        </div>
+        <div class="duo__card">
+          <h3>Eugene and Lane County</h3>
+          <p>Inside the city, plans go through Eugene's online permit system, eBuild. Outside city limits, you're usually working with Lane County.</p>
+          <p>If your house is a city landmark or on the National Register, ask Eugene's planning staff about historic alteration review before you change the outside.</p>
+          <a class="text-link rem-link" href={eugeneHistoric}>See Eugene's historic applications</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">How a remodel runs</span>
+      <h2 class="rem-h2">Three stages. You decide at the end of each one.</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar__num">1</div>
+          <h3>Feasibility</h3>
+          <p>We walk the house with you, sort what you must have from what you'd like, and give you an early range of cost.</p>
+          <p class="rem-decide">You decide: is this worth pursuing?</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar__num">2</div>
+          <h3>Virtual Build</h3>
+          <p>We scan the house and build the model. The design develops in it, along with a scope, estimate and schedule you can read.</p>
+          <p class="rem-decide">You decide: build, change direction or pause?</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar__num">3</div>
+          <h3>Construction</h3>
+          <p>A separate agreement. If you choose ACRE, we become your general contractor and manage the trades, cost and schedule.</p>
+          <p class="rem-decide">You decide: is ACRE the right builder?</p>
+        </div>
+      </div>
+      <p class="rem-note">Planning is paid work, with its own agreement. If you'd rather build with someone else, you can take the plans and estimate with you.</p>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container narrow">
+      <span class="eyebrow">Cost</span>
+      <h2>What does a major remodel cost?</h2>
+      <p>It depends on how much of the structure moves, what the surveys find and the finishes you choose. A price given before anyone has looked at those is a guess.</p>
+      <p>Here is one worked example, for an addition. Our concept estimate for a great room and kitchen wing, about 1,160 square feet added to an existing home on a level Oregon lot, prices construction at $500 a square foot for standard finishes and $800 for luxury. With design, permits and contingency, that comes to roughly $705,000 to $1.1 million.</p>
+      <p>It's an example, not a bid. Remodeling the rooms you already have prices differently, because so much depends on what's there now.</p>
+      <a class="text-link" href="/approach/">Try the estimate</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Experience</span>
+      <h2 class="rem-h2">A worn-out 1940s house, rebuilt.</h2>
+      <p class="rem-intro">This house in the Willamette Valley had a sound shape and a great lot, but the siding, roof, foundation and much of the structure had worn out. Marty Kribs extended the foundation, rebuilt the framing from the floor up and kept the simple shape the house always had. He has more than 40 years in the field, much of it on demanding homes in Aspen and Jackson Hole.</p>
+      <div class="rem-photos">
+        <figure class="portrait">
+          <Image src={foundation} alt="Old house with siding stripped and new foundation forms set along one side." widths={[500, 800, 1024]} sizes="(max-width: 960px) 100vw, 580px" loading="lazy" />
+          <figcaption>During: the foundation extended to give the house more room.</figcaption>
+        </figure>
+        <figure class="portrait">
+          <Image src={porch} alt="Covered porch with white board-and-batten siding, timber posts, chairs and hanging flowers." widths={[500, 800, 1200]} sizes="(max-width: 960px) 100vw, 580px" loading="lazy" />
+          <figcaption>After: the covered porch, in use.</figcaption>
+        </figure>
+      </div>
+      <div class="btn-row"><a href="/idea-to-reality/" class="btn btn--ghost">See the whole story</a></div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container narrow rem-questions">
+      <span class="eyebrow">Common questions</span>
+      <h2>Before you call.</h2>
+      <h3>Is my project too small?</h3>
+      <p>We don't set a minimum. A scan and a model earn their cost when walls move, systems change or you're adding on. If your project is mostly finishes, you may not need them, and we'll tell you.</p>
+      <h3>Will we have to move out?</h3>
+      <p>On a whole-house remodel, usually for at least part of it. We talk about it early, because rent and storage belong in your budget too.</p>
+      <h3>Do I need an architect first?</h3>
+      <p>No. If you have one, your architect leads the design and we bring cost and buildability into the conversation early. If you don't, we can help you choose an architect or designer who suits the house.</p>
+      <h3>Which areas do you cover?</h3>
+      <p>Corvallis, Philomath, Eugene and the communities around them. For a new home, we also work in <a href="/bend/">Bend</a> and elsewhere in Oregon.</p>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container narrow">
+      <h2>What would you change first?</h2>
+      <p>Send Marty a few photos, the year the house was built and what isn't working. He answers personally, usually the same business day.</p>
+      <div class="btn-row">
+        <a href="/contact/" class="btn btn--light">Send a message</a>
+        <a href="/book/" class="btn btn--outline-light">Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rem-sources">
+    <div class="container narrow">
+      <p>Local rules were checked on December 28, 2026. They change, so confirm them with the permit office for your house. Sources: <a href={corvallisPermit}>Corvallis, building permits</a>; <a href={corvallisHistoric}>Corvallis, historic preservation permits</a>; <a href={bentonPermit}>Benton County, permits</a>; <a href={eugenePermit}>Eugene, eBuild permits</a>; <a href={eugeneHistoric}>Eugene, historic designation</a>; <a href={laneHazards}>Lane County, asbestos and lead paint</a>; <a href={deqSurvey}>Oregon DEQ, asbestos surveys</a>; <a href={lrapaSurvey}>LRAPA, asbestos surveys</a>; <a href={ccbLead}>Oregon CCB, lead paint licenses</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rem-h2 { max-width: 26ch; }
+  .rem-intro { max-width: 46rem; }
+  .rem-note { max-width: 46rem; margin-top: 2rem; }
+  .duo__card p { flex: 0 0 auto; }
+  .duo__card .rem-link { align-self: flex-start; margin-top: auto; }
+  .rem-split { margin-top: 2.5rem; }
+  .rem-questions h3 { font-size: 1.35rem; margin: 2rem 0 .5rem; }
+  .rem-split .rem-questions h3:first-child { margin-top: 0; }
+  .rem-decide { color: var(--chocolate); font-style: italic; }
+  .rem-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  .rem-photos img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .rem-sources { padding: 2.5rem 0; font-size: .95rem; color: var(--muted); }
+  .rem-sources p { margin: 0; }
+  @media (max-width: 960px) { .rem-photos { grid-template-columns: 1fr; } }
+</style>
