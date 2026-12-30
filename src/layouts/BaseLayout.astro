@@ -9,12 +9,39 @@ export interface Props {
   description: string;
   canonical?: string;
   ogImage?: string;
+  /** Extra schema.org objects for this page, added to the business record. */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, canonical, ogImage } = Astro.props;
+const { title, description, canonical, ogImage, schema = [] } = Astro.props;
 const fullTitle = title.includes('ACRE') ? title : `${title} | ACRE`;
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageURL = new URL(ogImage ?? '/og-default.jpg', Astro.site).toString();
+// One business record, repeated on every page, so search engines tie the site, the licence and Marty together.
+const place = (type: string, name: string) => ({ '@type': type, name });
+const business = {
+  '@type': 'GeneralContractor',
+  '@id': 'https://acre.homes/#business',
+  name: 'ACRE',
+  legalName: 'Aspen Custom Ranch Enterprises, LLC',
+  url: 'https://acre.homes/',
+  logo: 'https://acre.homes/acre-mark.png',
+  image: ogImageURL,
+  telephone: '+1-541-286-5416',
+  email: 'marty@acre.homes',
+  description: 'Custom home builder in Bend and across Oregon. ACRE builds your home virtually before building it in real life.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Philomath', addressRegion: 'OR', addressCountry: 'US' },
+  areaServed: [
+    place('City', 'Bend, Oregon'),
+    place('AdministrativeArea', 'Deschutes County, Oregon'),
+    place('City', 'Eugene, Oregon'),
+    place('City', 'Corvallis, Oregon'),
+    place('City', 'McMinnville, Oregon'),
+    place('State', 'Oregon'),
+  ],
+  founder: { '@type': 'Person', '@id': 'https://acre.homes/#marty-kribs', name: 'Marty Kribs', jobTitle: 'Founder', url: 'https://acre.homes/about/' },
+  hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: 'Oregon CCB #250993', recognizedBy: { '@type': 'Organization', name: 'Oregon Construction Contractors Board' } },
+};
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -40,21 +67,7 @@ const ogImageURL = new URL(ogImage ?? '/og-default.jpg', Astro.site).toString();
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
 
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "GeneralContractor",
-    "name": "ACRE",
-    "legalName": "Aspen Custom Ranch Enterprises, LLC",
-    "url": "https://acre.homes",
-    "logo": "https://acre.homes/acre-mark.png",
-    "image": ogImageURL,
-    "telephone": "+1-541-286-5416",
-    "email": "marty@acre.homes",
-    "description": "Custom home builder in Oregon offering 3D scanning and walk-through models, design priced at every stage, and open-book construction.",
-    "areaServed": ["Bend, OR", "Deschutes County, OR", "Eugene, OR", "Corvallis, OR", "Albany, OR", "Salem, OR", "McMinnville, OR", "Oregon Coast"],
-    "founder": { "@type": "Person", "name": "Marty Kribs" },
-    "hasCredential": "Oregon CCB #250993"
-  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": [business, ...schema] })} />
 </head>
 <body>
   <Header />
