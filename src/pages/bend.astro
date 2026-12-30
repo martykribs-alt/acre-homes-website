@@ -12,10 +12,28 @@ const cityRule = 'https://bendoregon.gov/news/city-of-bend-adopts-residential-wi
 const countyRule = 'https://deschutescounty.gov/cd/page/fire-hardening-requirements-r327';
 const countyChecklist = 'https://deschutescounty.gov/cd/page/research-checklist-1-2-family-dwelling-and-structural';
 const countyCriteria = 'https://deschutescounty.gov/node/11725';
+const schema = [
+  {
+    '@type': 'Service',
+    name: 'Custom home building in Bend, Oregon',
+    serviceType: 'Custom home builder',
+    url: 'https://acre.homes/bend/',
+    provider: { '@id': 'https://acre.homes/#business' },
+    areaServed: ['Bend', 'Sisters', 'Redmond', 'Sunriver', 'Tumalo'].map((n) => ({ '@type': 'Place', name: `${n}, Oregon` })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://acre.homes/' },
+      { '@type': 'ListItem', position: 2, name: 'Bend', item: 'https://acre.homes/bend/' },
+    ],
+  },
+];
 ---
 <BaseLayout
   title="Custom Home Builder in Bend, Oregon | ACRE"
   description="Planning a custom home in Bend or Deschutes County? ACRE checks the lot, the rules and the cost first, then builds your home virtually before construction."
+  schema={schema}
 >
   <section class="page-head">
     <div class="container">
